@@ -3,7 +3,16 @@
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be
  - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
- - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams.
+ - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams. Properties:
+   - `copy`: can be 0(default), 1 and 2.
+     - 0: (default) no copy. best performance.
+     - 1: lock decoded buffers to be accessible for CPU.
+     - 2: lock decoded buffers and copy to host memory. slowest.
+   - `async`: can be 1(default) or 0. enable async decoding or not
+   - `realTime`: 0 or 1(default)
+   - `threads`: number of decoding threads? I forgot my test results.
+   - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`
+
  - `MFT`: Win32, UWP hardware and software decoder. Properties:
    - `d3d`: can be 0, 9, 11.
      - 0: not using d3d, software decoder.

@@ -1,7 +1,11 @@
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be
- - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified.
+ - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties:
+   - `threads`: number of decoding threads. 0: logical cpu cores+1
+   - `codec`: force a codec name
+   - `hwaccel`: test only
+   - other ffmpeg avcodec properties.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
  - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams. Properties:
    - `copy`: can be 0(default), 1 and 2.

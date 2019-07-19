@@ -1,3 +1,22 @@
+- `setDecoderNames(const std::vector<std::string>& names)`
+
+Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be
+ - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified.
+ - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
+ - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams.
+ - `MFT`: Win32, UWP hardware and software decoder.
+ - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
+ - `DXVA`: Win32 hardware decoder(from ffmpeg).
+ - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
+ - `CUDA`: Win32 and linux hardware decoder for NVIDIA GPUs. MDK's own implementation.
+ - `VAAPI`: linux hardware decoder for intel and AMD GPUs(from ffmpeg)
+ - `VDPAU`: linux hardware decoder for NVIDIA GPUs(from ffmpeg)
+ - `MediaCodec`: android hardware decoder(from ffmpeg)
+ - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND)
+ - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
+ - `mmal`: raspberry pi hardware decoder. MDK's own implementation.
+ - `CedarX`: sunxi hardware decoder.
+
 - vo_opaque 参数：用于作为渲染器的id。目前用于外部提供的渲染(OpenGL)上下文。可以为nullptr。调用带有此参数的接口会保证创建了一个相应的渲染器
 
 To support multiple video outputs, mdk uses vo_opaque to identify a video output(maybe rendererId is a better name). vo_opaque is unique for an video output, but it can be any value. For example it's the widget ptr in https://github.com/wang-bin/mdk-examples/blob/master/Qt/QMDKRenderer.cpp#L64 

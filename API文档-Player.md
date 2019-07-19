@@ -19,13 +19,13 @@ Try video decoders by name(case sensitive) in the given order and select it if w
  - `DXVA`: Win32 hardware decoder(from ffmpeg).
  - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
  - `CUDA`: Win32 and linux hardware decoder for NVIDIA GPUs. MDK's own implementation. Properties:
-  - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
-  - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
-  - `surfaces`: (default=20) number of decoder surfaces
-  - `maxdelay`: (default=4) Max display queue delay. recommend is 2~4
-  - `lock`: (default=0) use cuvid lock or not
-  - `padding`: 0(default) or 1. Output has padding data.(test only)
-  - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
+   - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
+   - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
+   - `surfaces`: (default=20) number of decoder surfaces
+   - `maxdelay`: (default=4) Max display queue delay. recommend is 2~4
+   - `lock`: (default=0) use cuvid lock or not
+   - `padding`: 0(default) or 1. Output has padding data.(test only)
+   - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
  - `VAAPI`: linux hardware decoder for intel and AMD GPUs(from ffmpeg)
  - `VDPAU`: linux hardware decoder for NVIDIA GPUs(from ffmpeg)
  - `MediaCodec`: android hardware decoder(from ffmpeg)

@@ -4,7 +4,17 @@ Try video decoders by name(case sensitive) in the given order and select it if w
  - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
  - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams.
- - `MFT`: Win32, UWP hardware and software decoder.
+ - `MFT`: Win32, UWP hardware and software decoder. Properties:
+   - `d3d`: can be 0, 9, 11.
+     - 0: not using d3d, software decoder.
+     - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
+     - 11: (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
+   - `pool`: can be 0, 1. 1: use a pool for decoded samples to reduce memory copy.
+   - `copy`: can be 0, 1, 2.
+     - 0: default. for d3d=9/11. No GPU to host memory copy. Best performance
+     - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0
+     - 2: map and copy to host memory
+   - `adaptor`: d3d9/11 adaptor number. Used to select GPU for decoding
  - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
  - `DXVA`: Win32 hardware decoder(from ffmpeg).
  - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).

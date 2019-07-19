@@ -17,7 +17,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `threads`: number of decoding threads? I forgot my test results.
    - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`
 
- - `MFT`: Win32, UWP hardware and software decoder. Properties:
+ - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. Properties:
    - `d3d`: can be 0, 9, 11.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
@@ -77,6 +77,9 @@ Try video decoders by name(case sensitive) in the given order and select it if w
 - Recommended decoders for macOS and iOS: `player->setVideoDecoders({"VideoToolbox", "FFmpeg"});`
 - Recommended decoders for android: `player->setVideoDecoders({"AMediaCodec", "FFmpeg"});`
 - Recommended decoders for raspberry pi: `player->setVideoDecoders({"MMAL", "FFmpeg"});`
+
+
+### setAudioDecoders(const std::vector<std::string>& names)
 
 
 ### vo_opaque 参数

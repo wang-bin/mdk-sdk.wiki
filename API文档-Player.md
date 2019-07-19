@@ -5,7 +5,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: test only
-   - other ffmpeg avcodec properties.
+   - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
  - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams. Properties:
    - `copy`: can be 0(default), 1 and 2.
@@ -66,6 +66,18 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `extra_in`: (default 10) extra input buffers
    - `extra_out`: (default 0) extra output buffers
  - `CedarX`: sunxi hardware decoder.
+ - `V4L2`: NOT AVAILABLE for now
+ - `OMX`: NOT AVAILABLE for now
+
+`names` can contains decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
+
+#### Examples
+- Recommended decoders for win32: `player->setVideoDecoders({"MFT:d3d=11", "CUDA", "FFmpeg"});`
+- Recommended decoders for linux desktop: `player->setVideoDecoders({"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
+- Recommended decoders for macOS and iOS: `player->setVideoDecoders({"VideoToolbox", "FFmpeg"});`
+- Recommended decoders for android: `player->setVideoDecoders({"AMediaCodec", "FFmpeg"});`
+- Recommended decoders for raspberry pi: `player->setVideoDecoders({"MMAL", "FFmpeg"});`
+
 
 ### vo_opaque 参数
 用于作为渲染器的id。目前用于外部提供的渲染(OpenGL)上下文。可以为nullptr。调用带有此参数的接口会保证创建了一个相应的渲染器

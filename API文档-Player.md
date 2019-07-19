@@ -38,7 +38,20 @@ Try video decoders by name(case sensitive) in the given order and select it if w
  - `VAAPI`: linux hardware decoder for intel and AMD GPUs(from ffmpeg)
  - `VDPAU`: linux hardware decoder for NVIDIA GPUs(from ffmpeg)
  - `MediaCodec`: android hardware decoder(from ffmpeg)
- - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND)
+ - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
+   - `java`: can be 0(default) or 1. Use java or NDK api.
+     - 0: prefer NDK C API if available
+     - 1: always use java API
+   - `surface`: can be 0 or 1(default)
+     - 0: decode to host memory(ByteBuffer). slower
+     - 1: decode to a surface. Faster.
+   - `copy`: can be 0(default) or 1
+     - 0: no copy. faster
+     - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored
+   - `async`: can be 0 or 1(default).
+     - 0: sync mode
+     - 1: async mode if available. API 28(android P) and `java=0` is required.
+
  - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
  - `mmal`: raspberry pi hardware decoder. MDK's own implementation. Properties:
    - `copy`: 0(default), 1 or 2.

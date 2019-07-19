@@ -31,7 +31,14 @@ Try video decoders by name(case sensitive) in the given order and select it if w
  - `MediaCodec`: android hardware decoder(from ffmpeg)
  - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND)
  - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
- - `mmal`: raspberry pi hardware decoder. MDK's own implementation.
+ - `mmal`: raspberry pi hardware decoder. MDK's own implementation. Properties:
+   - `copy`: 0(default), 1 or 2.
+     - 0: decoded frame can be rendered without copy. Best performance
+     - 1: decode into host memory.
+     - 2: decode into host memory and copy. slowest.
+   - `format`: decoded pixel format name. Seems only `yuv420p` works.
+   - `extra_in`: (default 10) extra input buffers
+   - `extra_out`: (default 0) extra output buffers
  - `CedarX`: sunxi hardware decoder.
 
 ### vo_opaque 参数

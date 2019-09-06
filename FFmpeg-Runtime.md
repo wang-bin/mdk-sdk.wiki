@@ -8,7 +8,7 @@ FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and softw
 
 Since v0.4.0, a single ffmpeg share library is included in sdk, and will be loaded at runtime. You can use this if no special demand. MDK is compatible with ffmpeg 4.0 or later. To use system ffmpeg libraries, or the ones in your app,  you can
 - delete ffmpeg runtime in sdk
-- If existing ffmpeg libraries are in library loading search dirs, they will be loaded automatically.
+- If existing ffmpeg libraries are in library loading search dirs, and their names are standard, they will be loaded automatically.
 - Otherwise, you can
     - set environment vars `AVUTIL_LIB`, `AVCODEC_LIB`, `AVFORMAT_LIB`, `AVFILTER_LIB`, `SWRESAMPLE_LIB` and `SWSCALE_LIB` with ffmpeg module path.
     - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil_lib`, `avcodec_lib`, `avformat_lib`, `avfilter_lib`, `swresample_lib` and `swscale_lib`, value is corresponding path.

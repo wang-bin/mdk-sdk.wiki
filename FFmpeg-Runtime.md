@@ -1,4 +1,4 @@
-FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and software decoder. mdk main library does not depends on ffmpeg, and all modules can be implemented by platform dependent APIs. Previously, [ffmpeg](https://github.com/wang-bin/avbuild)(LGPL) static libraries are linked into mdk-avglue plugin. Since v0.4.0, ffmpeg is loaded dynamically by default, and avglue module is merged into main library(default). There are some benefits:
+FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and software decoder. mdk main library does not depends on ffmpeg, and all modules can be implemented by platform dependent APIs. Previously, [ffmpeg](https://github.com/wang-bin/avbuild)(LGPL) static libraries are linked into mdk-avglue plugin. Since v0.4.0, ffmpeg is loaded dynamically by default(except iOS), and avglue module is merged into main library(default). There are some benefits:
 
 1. Reduce the whole size. If FFmpeg exists in system, for example linux distributions, or already used somewhere else in your app, then the existing ffmpeg runtime can be reused. The size of app can be decreased considerably, from 5M to 40M.
 2. SDK can be used on more platforms. Linux library versioning and symbol versioning are not friendly to developers to make softwares compatible on different distributions. FFmpeg hardware accelerated codec VA-API depends on libva, whose major version changed before. On ubuntu 16.04 LTS, it's libva.so.1, but on 18.04 LTS, it becomes libva.so.2. So to support both OSes, there must be 2 mdk-avglue binaries. If ffmpeg is loaded at runtime, user can decide to build ffmpeg against each OS.
@@ -25,6 +25,9 @@ dir: current mdk module dir > mdk framework dir(apple) > system default search d
 file name: single ffmpeg library > ffmpeg modules w/ version > ffmpeg modules w/o version(last)
 
 For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
+
+#### macOS
+If sandbox is enabled in your app, libffmpeg.dylib or ffmpeg dylibs MUST be moved to `mdk.framework/Versions/Current/` 
 
 ### Build FFmpeg
 

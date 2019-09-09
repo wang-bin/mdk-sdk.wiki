@@ -1,3 +1,24 @@
+All SDKs depends on FFmpeg 4.0 compatible library, which is included in SDK package except for linux desktop.
+
+## Windows Desktop
+Vista~Win10
+
+- vcrt 14.0+
+- ucrt
+
+Optional:
+- ANGLE libEGL.dll, libGLESv2.dll
+
+## UWP
+- ANGLE libEGL.dll, libGLESv2.dll
+
+## macOS
+macOS 10.7+
+
+Optional:
+- X11(xquartz)
+- pulseaudio
+
 ## Linux Desktop
 
 ubuntu>=14.04
@@ -16,9 +37,8 @@ Optional:
 - libvdpau1: vdpau rendering. (required by ffmpeg decoder)
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1
-- libsdl2: sdlplay example
 
-# Raspberry Pi
+## Raspberry Pi
 - libc++: included in sdk
 - libasound2
 - libdrm2

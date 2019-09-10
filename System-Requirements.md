@@ -1,5 +1,11 @@
 All SDKs depends on FFmpeg 4.0 compatible library, which is included in SDK package except for linux desktop.
 
+## Android
+API level >= 16, i.e. android 4.1+
+
+## iOS
+iOS >= 5.0
+
 ## Windows Desktop
 Vista~Win10
 
@@ -16,8 +22,8 @@ Optional:
 macOS 10.7+
 
 Optional:
-- X11(xquartz)
-- pulseaudio
+- X11(xquartz): test only
+- pulseaudio: test only
 
 ## Linux Desktop
 
@@ -25,26 +31,27 @@ ubuntu>=14.04
 
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~9. previous sdks depend on glibc++ 3.4.22(g++6)
 - libva version 2 or 1: libva2, libva-x11-2, libva-drm2 or libva1, libva-x11-1, libva-drm1. Running `apt install vainfo` will install these
-- libasound2, libpulse0
+- libasound2: audio
 - libdrm2
-- libgbm1
+- libgbm1: gbm surface for egl context
 - libwayland-client0
 - libgl1-mesa-glx
 - ffmpeg>=4.0: you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning
 
 Optional:
 - libegl1-mesa: egl context
-- libvdpau1: vdpau rendering. (required by ffmpeg decoder)
+- libvdpau1: vdpau rendering. (and required by ffmpeg decoder)
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1
+- libpulse0
 
 ## Raspberry Pi
 - libc++: included in sdk
-- libasound2
+- libasound2: audio
 - libdrm2
-- libgbm1
+- libgbm1: gbm surface for egl context (VC4)
 - libwayland-client0
 - ffmpeg>=4.0: you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning
 
 Optional:
-- libwayland-egl1: wayland surface and egl context support
+- libwayland-egl1: wayland surface and egl context support (VC4)

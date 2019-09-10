@@ -12,4 +12,11 @@
 |VAIMAGE_DERIVE    | int   |    1    |  0/1  | use vaapi derived image if map to host memory |
 |VAIMAGE_FORMAT    | string|         |       | select a pixel format to get vaapi surface data. derived image is disabled |
 | GL_VAAPI         | string|         |x11/drm/drm2| how to convert vaapi surface to gl texture |
+| GL_VDPAU         | string|         |video/output/pixmap| how to convert vdpau surface to gl texture |
+| GL_MAJOR         |  int  |         | [2,4] | major version of opengl context to create |
+| GL_MINOR         |  int  |         | [0,6] | minor version of opengl context to create |
+| GL_PROFILE       | string|         |core/compat/no| profile of opengl context to create |
+| GL_ES            |  int  |         |  0/1  | create OpenGL Desktop or ES  |
+| GL_EGL           |  int  |         |  1/0  | prefer EGL or not |
+| EGL_LIB          | string|         |       | force libEGL path |
 

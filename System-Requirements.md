@@ -14,6 +14,7 @@ Vista~Win10
 
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll
+- cuda
 
 ## UWP
 - ANGLE libEGL.dll, libGLESv2.dll
@@ -44,6 +45,7 @@ Optional:
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1
 - libpulse0
+- cuda
 
 ## Raspberry Pi
 - libc++: included in sdk

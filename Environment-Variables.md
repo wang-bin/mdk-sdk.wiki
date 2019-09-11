@@ -20,7 +20,7 @@
 | GL_EGL           |  int  |         |  1/0  | prefer EGL or not |
 | EGL_LIB          | string|         |       | force libEGL path |
 | EGL_ANGLE        | string|         |d3d11,d3d11_fl9,d3d9,warp,vulkan,opengl,opengles| select ANGLE platform implementation to create an EGL context|
-| EGL_SURFACELESS  |  int  |    1    |  1/0  | use surfaceless context for an offscreen context and internal shared context |
+| EGL_SURFACELESS  |  int  |    1    |  1/0  | use surfaceless context for an offscreen context and internal shared context|
 | GL_TONE_MAP      |  int  |    1    |  1/0  | enable hdr tone map or not. can disable for hdr devices |
 | GL_VAO           |  int  |    1    |  1/0  | enable vao or not |
 | GL_VBO           |  int  |    1    |  1/0  | enable vbo or not |

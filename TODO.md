@@ -1,4 +1,5 @@
-This is personal plan. If there's 
-2019 Q4
+This is personal plan. If there are commercial demonds, contact me.
 
-2020 Q1
+# 2019 Q4
+
+# 2020 Q1

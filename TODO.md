@@ -25,8 +25,6 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - encoder
   - [ ] software encoder via ffmpeg
   - [ ] hardware encoder via ffmpeg
-  - [ ] MFT
-  - [ ] mediacodec
   - [ ] videotoolbox
   - [ ] apis
 - v4l2m2m
@@ -34,4 +32,10 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] 0-copy rendering via drm
 
 # 2020 Q2
+- encoder
+  - [ ] MFT
+  - [ ] mediacodec
+  - [ ] nvenc
+  - [ ] qsv
+  - [ ] zero copy
 - vulkan

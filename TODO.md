@@ -8,7 +8,6 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] yuv
   - [ ] zero copy rendering for gpu decoders
   - [ ] new apis for d3d11, opengl(es) selection
-  - [ ] images batch rendering
 - subtitle
   - [ ] ffmpeg decoder
   - [ ] internal subtitle tracks
@@ -20,6 +19,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] text encoding detect and convert
 - [ ] android new 0-copy rendering solution
 - [ ] HDR improve
+- [ ] reverse playback
 
 # 2020 Q1
 - encoder

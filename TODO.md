@@ -1,5 +1,30 @@
-This is personal plan. If there are commercial demonds, contact me.
+This is a personal plan of major tasks. If there are commercial demonds, contact me.
 
 # 2019 Q4
+- d3d11 renderer
+  - [ ] internal rendering context
+  - [ ] foreign context
+  - [ ] rgb rendering via hlsl
+  - [ ] yuv
+  - [ ] zero copy rendering for gpu decoders
+  - [ ] new apis for d3d11, opengl(es) selection
+  - [ ] images batch rendering
+- subtitle
+  - [ ] ffmpeg decoder
+  - [ ] internal subtitle tracks
+  - [ ] external tracks
+  - [ ] libass renderer
+  - [ ] image tracks
+  - [ ] opengl, d3d11 batch rendering
+  - [ ] text, render api for user
+  - [ ] text encoding detect and convert
+- [ ] android new 0-copy rendering solution
+- [ ] HDR improve
 
 # 2020 Q1
+- encoder
+- v4l2m2m
+  - [ ] decoder
+  - [ ] 0-copy rendering via drm
+- vulkan
+- 

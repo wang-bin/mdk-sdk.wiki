@@ -23,8 +23,15 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 
 # 2020 Q1
 - encoder
+  - [ ] software encoder via ffmpeg
+  - [ ] hardware encoder via ffmpeg
+  - [ ] MFT
+  - [ ] mediacodec
+  - [ ] videotoolbox
+  - [ ] apis
 - v4l2m2m
   - [ ] decoder
   - [ ] 0-copy rendering via drm
+
+# 2020 Q2
 - vulkan
-- 

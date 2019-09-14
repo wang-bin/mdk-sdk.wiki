@@ -27,6 +27,6 @@
 | GL_PBO           |  int  |    0    |  1/0  | enable pbo or not |
 | GL_IMMUTABLE_TEX |  int  |    0    |  1/0  | enable immutable textures or not |
 |GL_TEXTURE16_DEPTH|  int  |   16    |  16/8 | texel depth for 16bit images |
-| GL_DEPRECATED    |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
+| GL_LAGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
 | DRM_NUM          |  int  |    0    |  >=0  | drm device index |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |

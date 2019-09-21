@@ -21,7 +21,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - [ ] android new 0-copy rendering solution
 - [ ] HDR improve
 - [ ] reverse playback
-- Timed media tracks
+- Timed media tracks (win, w3c)
   - [ ] apis
 
 # 2020 Q1

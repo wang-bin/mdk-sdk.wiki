@@ -9,6 +9,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] zero copy rendering for gpu decoders
   - [ ] new apis for d3d11, opengl(es) selection
 - subtitle
+  - [x] decode loop
   - [ ] ffmpeg decoder
   - [ ] internal subtitle tracks
   - [ ] external tracks
@@ -20,8 +21,17 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - [ ] android new 0-copy rendering solution
 - [ ] HDR improve
 - [ ] reverse playback
+- Timed media tracks
+  - [ ] apis
 
 # 2020 Q1
+- Timed media tracks
+- metal
+  - [ ] internal rendering context
+  - [ ] foreign context
+  - [ ] rgb rendering
+  - [ ] yuv
+  - [ ] zero copy rendering for gpu decoders
 - encoder
   - [ ] software encoder via ffmpeg
   - [ ] hardware encoder via ffmpeg

@@ -56,3 +56,4 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - window capture
 - audio capture
 - MediaSource like api
+- offline cache

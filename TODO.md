@@ -10,7 +10,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] new apis for d3d11, opengl(es) selection
 - subtitle
   - [x] decode loop
-  - [ ] ffmpeg decoder
+  - [x] ffmpeg decoder
   - [ ] internal subtitle tracks
   - [ ] external tracks
   - [ ] libass renderer

@@ -22,7 +22,7 @@ Once ffmpeg is loaded, `SetGlobalOption(key, value)` can be called again if you 
 If ffmpeg any module is not set manually by environment vars or `SetGlobalOption(key, value)`, it's searched in the following order
 
 dir: current mdk module dir > mdk framework dir(apple) > system default search dir
-file name: single ffmpeg library > ffmpeg modules w/ version > ffmpeg modules w/o version(last)
+file name: single ffmpeg library w/ version > single ffmpeg library w/o version > ffmpeg modules w/ version > ffmpeg modules w/o version(last)
 
 For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
 

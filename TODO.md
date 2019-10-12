@@ -23,6 +23,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - [ ] reverse playback
 - Timed media tracks (win, w3c)
   - [ ] apis
+- avglue module (ffmpeg support in mdk) becomes open-source
 
 # 2020 Q1
 - Timed media tracks

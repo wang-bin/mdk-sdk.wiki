@@ -7,7 +7,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] rgb rendering via hlsl
   - [ ] yuv
   - [ ] zero copy rendering for gpu decoders
-  - [ ] new apis for d3d11, opengl(es) selection
+  - [x] new apis for d3d11, opengl(es) selection
 - subtitle
   - [x] decode loop
   - [x] ffmpeg decoder
@@ -49,6 +49,9 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] qsv
   - [ ] zero copy
 - vulkan
+- deinterlace
+  - [ ] sw
+  - [ ] gpu
 
 # 2020 Q3
 - camera

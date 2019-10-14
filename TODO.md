@@ -2,7 +2,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 
 # 2019 Q4
 - d3d11 renderer
-  - [ ] internal rendering context
+  - [x] internal rendering context
   - [ ] foreign context
   - [ ] rgb rendering via hlsl
   - [ ] yuv

@@ -28,6 +28,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
      - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0
      - 2: map and copy to host memory
    - `adaptor`: d3d9/11 adaptor number. Used to select GPU for decoding
+   - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled. 
  - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
  - `DXVA`: Win32 hardware decoder(from ffmpeg).
  - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).

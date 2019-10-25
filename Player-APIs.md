@@ -1,3 +1,15 @@
+### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
+
+set duration range of buffered data.
+- minMs: wait for buffered duration >= minMs when before popping a packet to decode
+- maxMs: max buffered duration
+- drop
+    - true: drop old non-key frame data to reduce buffered duration until less then maxMs.
+    - false: wait for buffered duration less than maxMs before buffering more data
+
+Usually you don't need to call this api. This api can be used for low latency live videos, for example `setBufferRange(0, 1000, true)` will decode as soon as possible when media data received, also it ensures the max delay of rendered video is 1s, and no accumulated delay.
+
+
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be

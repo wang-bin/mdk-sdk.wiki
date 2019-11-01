@@ -4,8 +4,10 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - d3d11 renderer
   - [x] internal rendering context
   - [x] foreign context
-  - [ ] rgb rendering via hlsl
-  - [ ] yuv
+  - [x] rgb rendering via hlsl
+  - [x] yuv
+  - [ ] hdr support
+  - [ ] device compatibility
   - [ ] zero copy rendering for gpu decoders
   - [x] new apis for d3d11, opengl(es) selection
 - subtitle

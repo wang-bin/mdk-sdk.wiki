@@ -30,3 +30,4 @@
 | GL_LAGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
 | DRM_NUM          |  int  |    0    |  >=0  | drm device index |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |
+|DXGI_ADAPTER_RENDER| int  |    0    |  >=0  | dxgi adaptor for renderer |

@@ -8,9 +8,12 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [x] yuv
   - [ ] hdr support
   - [ ] device compatibility
-  - [ ] zero copy rendering for gpu decoders
   - [x] new apis for d3d11, opengl(es) selection
   - [ ] uwp
+  - [x] d3d11 decoder 0-copy rendering
+  - [ ] dxva2 decoder 0-copy rendering
+  - [ ] cuda decoder 0-copy rendering
+
 - subtitle
   - [x] decode loop
   - [x] ffmpeg decoder

@@ -48,6 +48,7 @@ Optional:
 - cuda
 
 ## Raspberry Pi
+- legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment
 - libc++: included in sdk
 - libasound2: audio
 - libdrm2
@@ -57,3 +58,5 @@ Optional:
 
 Optional:
 - libwayland-egl1: wayland surface and egl context support (VC4)
+- x11 egl (VC4)
+- x11 glx (VC4)

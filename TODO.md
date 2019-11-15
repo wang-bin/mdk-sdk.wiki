@@ -7,11 +7,11 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [x] rgb rendering via hlsl
   - [x] yuv
   - [ ] hdr support
-  - [ ] device compatibility
+  - [x] device compatibility
   - [x] new apis for d3d11, opengl(es) selection
   - [ ] uwp
   - [x] d3d11 decoder 0-copy rendering
-  - [ ] dxva2 decoder 0-copy rendering
+  - [x] dxva2 decoder 0-copy rendering
   - [ ] cuda decoder 0-copy rendering
 
 - subtitle

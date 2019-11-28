@@ -6,7 +6,7 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [x] foreign context
   - [x] rgb rendering via hlsl
   - [x] yuv
-  - [ ] hdr support
+  - [x] hdr support
   - [x] device compatibility
   - [x] new apis for d3d11, opengl(es) selection
   - [x] uwp

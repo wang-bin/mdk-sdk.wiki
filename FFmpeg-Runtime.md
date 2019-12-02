@@ -12,6 +12,7 @@ Since v0.4.0, a single ffmpeg share library is included in sdk, and will be load
 - Otherwise, you can
     - set environment vars `AVUTIL_LIB`, `AVCODEC_LIB`, `AVFORMAT_LIB`, `AVFILTER_LIB`, `SWRESAMPLE_LIB` and `SWSCALE_LIB` with ffmpeg module path.
     - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil_lib`, `avcodec_lib`, `avformat_lib`, `avfilter_lib`, `swresample_lib` and `swscale_lib`, value is corresponding path. For example `SetGlobalOption("avutil_lib", "/opt/lib/libavutil.so.56")
+    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil`, `avcodec`, `avformat`, `avfilter`, `swresample` and `swscale`, value is corresponding module hande(from `dlopen()` or `LoadLibrary()`) of type `void*`. For example `SetGlobalOption("avutil", (void*)avutil_handle)`. This is the only way to select ffmpeg runtime modules on macOS 10.15+.
 
 
 Once ffmpeg is loaded, `SetGlobalOption(key, value)` can be called again if you need.

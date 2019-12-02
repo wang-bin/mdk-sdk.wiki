@@ -29,12 +29,12 @@ For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dl
 
 
 ### Minimal Module Sets
-The following modules are required
+The following modules are always required
 - avutil
 - avcodec
 - avformat
 
-Depending on the features(resample, filter) you need, other ffmpeg modules can be added
+Depending on the features(resample, filter) you need, other ffmpeg modules can be added.
 
 ### Build FFmpeg
 

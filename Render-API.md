@@ -49,5 +49,9 @@ examples:
 - https://github.com/wang-bin/mdk-examples/tree/master/WindowsStore/XamlCx
 
 ## Render On a Surface Created Internally
+Use `Player.createSurface()` to create variant kinds of surface supported by current OS.
+
+To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members MUST be set via `setRenderAPI()` before `createSurface()`
+
 examples:
 - https://github.com/wang-bin/mdk-examples/blob/master/Native/mdkplay.cpp

@@ -2,7 +2,7 @@ MDK supports rendering video via OpenGL and D3D11. You can choose which api to u
 
 OpenGL is the default api if you don't call `setRenderAPI()`. To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
 
-```
+```cpp
     D3D11RenderAPI ra;
     // set ra.context and ra.rtv if provided by app
     player.setRenderAPI(&ra);
@@ -23,12 +23,12 @@ For a foreign OpenGL context, you need to call only
 
 To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required. For example a D3D11RenderAPI requires `context` and `rtv` member are valid
 
-`
+```cpp
     D3D11RenderAPI ra;
     ra.context = immediateContext; // immediateContext is provied by app, can not be null
     ra.rtv = renderTargetView; // renderTargetView is provided by app, can not be null
     player.setRenderAPI(&ra);
-`
+```
 
 examples:
 - https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp
@@ -45,7 +45,7 @@ No need to call `setRenderCallback()` and `renderVideo()`.
 
 To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is required. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. And `setRenderAPI()` MUST be called before the first `Player.updateNativeSurface()`
 
-```
+```cpp
     D3D11RenderAPI ra;
     player.setRenderAPI(&ra);
     // ...

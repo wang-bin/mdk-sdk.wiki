@@ -2,11 +2,11 @@ MDK supports rendering video via OpenGL and D3D11. You can choose which api to u
 
 OpenGL is the default api if you don't call `setRenderAPI()`. To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
 
-`
+```
     D3D11RenderAPI ra;
     // set ra.context and ra.rtv if provided by app
     player.setRenderAPI(&ra);
-`
+```
 
 ## Render in a User Provided Context
 It's named "Foreign Context". Usually you have to render a frame in a correct rendering thread of the gui toolkit or app. For example, call `Player.renderVideo()` in `QOpenGLWidget::paintGL()` or similar events for Qt Apps, in `GLSurfaceView.RendereronDrawFrame(GL10 gl)` for android apps. The callback of `Player.setRenderCallback(callback)` will be called if a new frame is ready to display, you can notify your gui toolkit or app in this callback.
@@ -35,12 +35,12 @@ No need to call `setRenderCallback()` and `renderVideo()`.
 
 To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is required. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. And `setRenderAPI()` MUST be called before the first `Player.updateNativeSurface()`
 
-`
+```
     D3D11RenderAPI ra;
     player.setRenderAPI(&ra);
     // ...
     player.updateNativeSurface(....); 
-`
+```
 
 examples:
 - https://github.com/wang-bin/mdk-examples/blob/master/Native/x11play.cpp

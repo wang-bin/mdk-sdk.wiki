@@ -1,3 +1,0 @@
-mdk can render video on a platform native surface. It's `HWND` on windows, `ANativeWindow*` on android, `CALayer*` or `UIView*` on iOS, `ICoreWindow*` or `ISwapChainPanel*` on UWP/WinRT. call `updateNativeSurface()` with such a platform surface value when surface changes, or a null value to create internally. A null value also works for X11 `Window` or `wl_egl_window*` or `gbm_surface*` on linux, `EGL_DISPMANX_WINDOW_T*` on raspberry pi(legacy driver).
-
-`setRenderCallback()` and `renderVideo()` is not required.

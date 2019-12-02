@@ -33,7 +33,7 @@ examples:
 
 
 ## Render On a Platform Surface
-MDK use another project [UGS](https://github.com/wang-bin/ugs) to create and drive a rendering loop for a platform native surface. A platform native surface is `HWND` on windows, `ANativeWindow*` on android, `CALayer*` or `UIView*` on iOS, `ICoreWindow*` or `ISwapChainPanel*` on UWP/WinRT. Call `updateNativeSurface()` with such a surface value when surface changes, or a null value to create internally. A null value also works for X11 `Window` or `wl_egl_window*` or `gbm_surface*` on linux, `EGL_DISPMANX_WINDOW_T*` on raspberry pi(legacy driver).
+MDK use another project [UGS](https://github.com/wang-bin/ugs) to create and drive a rendering loop for a [platform native surface](https://github.com/wang-bin/mdk-sdk/wiki/OpenGL-Support-Matrix#native-surface-to-create-a-context). Call `updateNativeSurface()` with such a surface value when surface changes, or a null value to create internally. A null value also works for X11 `Window` or `wl_egl_window*` or `gbm_surface*` on linux, `EGL_DISPMANX_WINDOW_T*` on raspberry pi(legacy driver).
 
 No need to call `setRenderCallback()` and `renderVideo()`.
 

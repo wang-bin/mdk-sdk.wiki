@@ -31,6 +31,7 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object wit
 ```
 
 examples:
+- https://github.com/wang-bin/obs-mdk/blob/master/mdkvideo.cpp
 - https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp
 - https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm
 - https://github.com/wang-bin/mdk-examples/blob/master/WindowsStore/CoreWindowCx/App.cpp

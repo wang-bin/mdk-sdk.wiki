@@ -15,6 +15,12 @@ OpenGL is the default api if you don't call `setRenderAPI()`. To use another api
 ## Render in a User Provided Context
 It's named "Foreign Context". Usually you have to render a frame in a correct rendering thread of the gui toolkit or app. For example, call `Player.renderVideo()` in `QOpenGLWidget::paintGL()` or similar events for Qt Apps, in `GLSurfaceView.RendereronDrawFrame(GL10 gl)` for android apps. The callback of `Player.setRenderCallback(callback)` will be called if a new frame is ready to display, you can notify your gui toolkit or app in this callback.
 
+For a foreign OpenGL context, you need to call only
+- setVideoSurfaceSize(): frame buffer size. usually the window/surface size. call it when window is resized
+- setRenderCallback(): the callback is called when a new frame can be rendered. you can notify your rendering thread to render a video
+- renderVideo(): rendering thread is notified and draw the frame. A valid context is requred.
+
+
 To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required. For example a D3D11RenderAPI requires `context` and `rtv` member are valid
 
 `

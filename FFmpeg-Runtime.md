@@ -27,8 +27,6 @@ file name: single ffmpeg library w/ version > single ffmpeg library w/o version 
 
 For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
 
-#### macOS
-If sandbox is enabled in your app, libffmpeg.dylib or ffmpeg dylibs MUST be moved to `mdk.framework/Versions/Current/` 
 
 ### Build FFmpeg
 

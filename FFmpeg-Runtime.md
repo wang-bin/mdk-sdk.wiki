@@ -28,6 +28,14 @@ file name: single ffmpeg library w/ version > single ffmpeg library w/o version 
 For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
 
 
+### Minimal Module Sets
+The following modules are required
+- avutil
+- avcodec
+- avformat
+
+Depending on the features(resample, filter) you need, other ffmpeg modules can be added
+
 ### Build FFmpeg
 
 https://github.com/wang-bin/avbuild

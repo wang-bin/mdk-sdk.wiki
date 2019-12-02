@@ -31,3 +31,6 @@
 | DRM_NUM          |  int  |    0    |  >=0  | drm device index |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |
 |DXGI_ADAPTER_RENDER| int  |    0    |  >=0  | dxgi adaptor for renderer |
+|D3D_FEATURE_LEVEL_RENDER| string| "12.1" | "9.1"~"12.1" | feature level for renderer | 
+|    GPU_DEBUG     |  int  |    0    |   0/1 | d3d11 debug layer | 
+|SWAPCHAIN_BUFFERS |  int  |    2    |   >1  | number of swapchain buffers |

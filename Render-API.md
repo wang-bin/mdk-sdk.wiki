@@ -8,6 +8,8 @@ OpenGL is the default api if you don't call `setRenderAPI()`. To use another api
     player.setRenderAPI(&ra);
 ```
 
+MDK supports 3 Rendering Modes:
+
 ## Render in a User Provided Context
 It's named "Foreign Context". Usually you have to render a frame in a correct rendering thread of the gui toolkit or app. For example, call `Player.renderVideo()` in `QOpenGLWidget::paintGL()` or similar events for Qt Apps, in `GLSurfaceView.RendereronDrawFrame(GL10 gl)` for android apps. The callback of `Player.setRenderCallback(callback)` will be called if a new frame is ready to display, you can notify your gui toolkit or app in this callback.
 

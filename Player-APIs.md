@@ -1,3 +1,6 @@
+### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
+see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
+
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
 set duration range of buffered data.
@@ -40,6 +43,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
      - 0: default. for d3d=9/11. No GPU to host memory copy. Best performance
      - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0
      - 2: map and copy to host memory
+   - `feature_level`: d3d11 device feature level to create. from "9.1" to "12.1"(default)
    - `adaptor`: d3d9/11 adaptor number. Used to select GPU for decoding
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`

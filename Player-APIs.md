@@ -1,17 +1,35 @@
+### `void setMedia(const char* url, MediaType type)`
+Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.
+
+If url is empty, use 'type' tracks in MediaType::Video url.
+
+TODO: default type is Unknown
+
+### `void setNextMedia(const char* url, int64_t startPosition = 0, SeekFlag flags = SeekFlag::FromStart)`
+Gapless play the next media after current media playback end.
+setState(State::Stopped) only stops current media. Call setNextMedia(nullptr, -1) first to disable next media.
+- **startPosition**: start milliseconds of next media
+- **flags**: seek flag if `startPosition` > 0
+
 ### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
 see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
 
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
 set duration range of buffered data.
-- minMs: wait for buffered duration >= minMs when before popping a packet to decode
-- maxMs: max buffered duration
-- drop
+- **minMs**: wait for buffered duration >= minMs when before popping a packet to decode
+- **maxMs**: max buffered duration
+- **drop**
     - true: drop old non-key frame data to reduce buffered duration until less then maxMs.
     - false: wait for buffered duration less than maxMs before buffering more data
 
 Usually you don't need to call this api. This api can be used for low latency live videos, for example `setBufferRange(0, 1000, true)` will decode as soon as possible when media data received, also it ensures the max delay of rendered video is 1s, and no accumulated delay.
 
+### `void setVolume(float value)`
+- **value**: >=0. 1.0 is original volume.
+
+### `void setMute(bool value = true)`
+mute or not
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
@@ -98,7 +116,27 @@ Try video decoders by name(case sensitive) in the given order and select it if w
 - Recommended decoders for raspberry pi: `player->setVideoDecoders({"MMAL", "FFmpeg"});`
 
 
-### setAudioDecoders(const std::vector<std::string>& names)
+### `setAudioDecoders(const std::vector<std::string>& names)`
+
+### `void setTimeout(int64_t ms, std::function<bool(int64_t ms)> cb = nullptr)`
+- ms(default 10s): timeout value in milliseconds. Negative is infinit.
+- cb: callback to be invoked when time is out
+    - return true to abort current operation on timeout
+    - A null callback can abort current operation
+
+### `void prepare(int64_t startPosition = 0, PrepareCallback cb = nullptr, SeekFlag flags = SeekFlag::FromStart)`
+Preload a media.
+
+To play a media from a given position, call prepare(ms) then setState(State::Playing)
+
+- **startPosition** start from position, relative to media start position(i.e. `MediaInfo.start_time`)
+- **flags** seek flag if startPosition != 0.
+
+For fast seek(has flag `SeekFlag::Fast`), the first frame is a key frame whose timestamp >= startPosition
+
+For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest frame whose timestamp <= startPosition, but the position passed to callback is the key frame position <= startPosition
+
+### `const MediaInfo& mediaInfo() const`
 
 
 ### vo_opaque 参数

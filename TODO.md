@@ -1,4 +1,4 @@
-This is a personal plan of major tasks. If there are commercial demonds, contact me.
+This is a personal plan of major tasks. Keep in touch with me if any commercial demonds are expected.
 
 # 2019 Q4
 - d3d11 renderer
@@ -29,9 +29,14 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
 - [ ] reverse playback
 - Timed media tracks (win, w3c)
   - [ ] apis
-- avglue module (ffmpeg support in mdk) becomes open-source
+- encoder
+  - [ ] software encoder via ffmpeg
+  - [ ] save snapshot to file
+- study metal (WIP)
 
 # 2020 Q1
+- dart ffi example for flutter. (**opensource**)
+- more platform native examples (**opensource**)
 - Timed media tracks
 - metal
   - [ ] internal rendering context
@@ -39,14 +44,17 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] rgb rendering
   - [ ] yuv
   - [ ] zero copy rendering for gpu decoders
+- RHI (**maybe another opensource project**)
+  - [ ] unified render pipeline
+  - [ ] shaders
 - encoder
   - [ ] software encoder via ffmpeg
   - [ ] hardware encoder via ffmpeg
   - [ ] videotoolbox
-  - [ ] apis
 - v4l2m2m
   - [ ] decoder
   - [ ] 0-copy rendering via drm
+- avglue module (ffmpeg support in mdk) becomes open-source
 
 # 2020 Q2
 - encoder
@@ -56,14 +64,29 @@ This is a personal plan of major tasks. If there are commercial demonds, contact
   - [ ] qsv
   - [ ] zero copy
 - vulkan
+  - [ ] RHI implementation
+  - [ ] d3d11=>vk
+  - [ ] cuda=>vk
+  - [ ] drm=>vk
 - deinterlace
   - [ ] sw
   - [ ] gpu
+- refactor 0-copy rendering
 
 # 2020 Q3
+- transcoder
+- media edit
+    - [ ] apis (ms, apple)
+- filter graph (**maybe another opensource project**)
+    - [ ] graph, like sg
+    - [ ] sw filters
+    - [ ] hw filters
 - camera
 - screen capture
 - window capture
 - audio capture
 - MediaSource like api
 - offline cache
+
+# 2020 Q4
+- media edit

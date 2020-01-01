@@ -30,7 +30,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - Timed media tracks (win, w3c)
   - [ ] apis
 - encoder
-  - [ ] software encoder via ffmpeg
+  - [x] software encoder via ffmpeg
   - [ ] save snapshot to file
 - study metal (WIP)
 

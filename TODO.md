@@ -13,7 +13,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] d3d11 decoder 0-copy rendering
   - [x] dxva2 decoder 0-copy rendering
   - [x] cuda decoder 0-copy rendering
-
+- [x] QuickSync(via dxva) + 0-copy rendering
 - subtitle
   - [x] decode loop
   - [x] ffmpeg decoder
@@ -30,9 +30,10 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - Timed media tracks (win, w3c)
   - [ ] apis
 - encoder
-  - [x] software encoder via ffmpeg
-  - [ ] save snapshot to file
-- study metal (WIP)
+  - [x] software video encoder via ffmpeg
+  - [x] save snapshot to file
+- [x] study metal (WIP)
+- [x] obs plugin
 
 # 2020 Q1
 - dart ffi example for flutter. (**opensource**)
@@ -48,7 +49,9 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] unified render pipeline
   - [ ] shaders
 - encoder
-  - [ ] software encoder via ffmpeg
+  - [x] software video encoder via ffmpeg
+  - [ ] software audio encoder via ffmpeg
+  - [ ] frame writer
   - [ ] hardware encoder via ffmpeg
   - [ ] videotoolbox
 - v4l2m2m

@@ -41,6 +41,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `drop`: 0 or 1(default). control frame drop when seeking.
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
+    - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
  - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams. Properties:
    - `copy`: can be 0(default), 1 and 2.
      - 0: (default) no copy. best performance.
@@ -126,7 +127,7 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `format`: decoded pixel format name. Seems only `yuv420p` works.
    - `extra_in`: (default 10) extra input buffers
    - `extra_out`: (default 0) extra output buffers
- - `QSV`: Intel QuickSync (tested on windows) (from ffmpeg)
+ - `QSV`: Intel QuickSync (tested on windows) (from ffmpeg). Properties:
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"

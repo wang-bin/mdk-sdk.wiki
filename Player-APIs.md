@@ -1,3 +1,6 @@
+NOT FINISHED. SEE SDK HEADERS.
+
+
 ### `void setMedia(const char* url, MediaType type)`
 Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.
 

@@ -34,7 +34,7 @@ mute or not
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be
- - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties:
+ - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: test only
@@ -67,8 +67,19 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `ignore_profile`
    - `ignore_level`
  - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice`: dxgi adaptor index
+    - `debug`: debug layer
+    - `share_texture`: 0 or 1(default). set share and srv flags to AVD3D11VAFramesContext so can be shared with renderer
  - `DXVA`: Win32 hardware decoder(from ffmpeg).
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice`: d3d9 adaptor index
  - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice`: cuda device index
  - `CUDA`: Win32 and linux hardware decoder for NVIDIA GPUs. MDK's own implementation. Properties:
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
@@ -78,8 +89,19 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
  - `VAAPI`: linux hardware decoder for intel and AMD GPUs(from ffmpeg)
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
  - `VDPAU`: linux hardware decoder for NVIDIA GPUs(from ffmpeg)
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice`: `XOpenDisplay()` parameter
+    - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
+    - `kernel_driver`: NOT IMPLEMENTED
+    - `driver`: NOT IMPLEMENTED
  - `MediaCodec`: android hardware decoder(from ffmpeg)
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
  - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api.
      - 0: prefer NDK C API if available
@@ -94,7 +116,9 @@ Try video decoders by name(case sensitive) in the given order and select it if w
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
  - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
- - `mmal`: raspberry pi hardware decoder. MDK's own implementation. Properties:
+     - `copy`: 0(default) or 1
+     - `threads`: number of decoding threads. 0: logical cpu cores+1
+- `mmal`: raspberry pi hardware decoder. MDK's own implementation. Properties:
    - `copy`: 0(default), 1 or 2.
      - 0: decoded frame can be rendered without copy. Best performance
      - 1: decode into host memory.
@@ -102,6 +126,10 @@ Try video decoders by name(case sensitive) in the given order and select it if w
    - `format`: decoded pixel format name. Seems only `yuv420p` works.
    - `extra_in`: (default 10) extra input buffers
    - `extra_out`: (default 0) extra output buffers
+ - `QSV`: Intel QuickSync (tested on windows) (from ffmpeg)
+    - `copy`: 0(default) or 1
+    - `threads`: number of decoding threads. 0: logical cpu cores+1
+    - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
  - `CedarX`: sunxi hardware decoder.
  - `V4L2`: NOT AVAILABLE for now
  - `OMX`: NOT AVAILABLE for now

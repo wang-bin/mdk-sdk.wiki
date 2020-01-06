@@ -36,7 +36,13 @@ mute or not
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
-Try video decoders by name(case sensitive) in the given order and select it if works for current video. Decoder name can be
+Try video decoders by name(case sensitive) in the given order and select it if works for current video. 
+
+
+`names` can contain decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
+
+Decoder name and properties are:
+
  - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
@@ -138,7 +144,6 @@ Try video decoders by name(case sensitive) in the given order and select it if w
  - `V4L2`: NOT AVAILABLE for now
  - `OMX`: NOT AVAILABLE for now
 
-`names` can contains decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
 
 #### Examples
 - Recommended decoders for win32: `player->setVideoDecoders({"MFT:d3d=11", "CUDA", "FFmpeg"});`

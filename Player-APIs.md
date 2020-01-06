@@ -146,7 +146,7 @@ Decoder name and properties are:
 
 
 #### Examples
-- Recommended decoders for win32: `player->setVideoDecoders({"MFT:d3d=11", "CUDA", "FFmpeg"});`
+- Recommended decoders for win32: `player->setVideoDecoders({"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg"});`
 - Recommended decoders for linux desktop: `player->setVideoDecoders({"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
 - Recommended decoders for macOS and iOS: `player->setVideoDecoders({"VideoToolbox", "FFmpeg"});`
 - Recommended decoders for android: `player->setVideoDecoders({"AMediaCodec", "FFmpeg"});`

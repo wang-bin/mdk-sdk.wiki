@@ -36,7 +36,7 @@ mute or not
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
-Try video decoders by name(case sensitive) in the given order and select it if works for current video. 
+Try video decoders by name(case sensitive) in the given order and select it if works for current video. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.
 
 
 `names` can contain decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.

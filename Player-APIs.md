@@ -176,6 +176,11 @@ For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest fram
 ### `const MediaInfo& mediaInfo() const`
 Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::Loaded` flag. You can call it in `prepare()` callback which is called when loaded or load failed.
 
+### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
+Add a callback for MediaStatus change.
+- **cb**: the callback
+- **token**: 
+
 ### vo_opaque 参数
 用于作为渲染器的id。目前用于外部提供的渲染(OpenGL)上下文。可以为nullptr。调用带有此参数的接口会保证创建了一个相应的渲染器
 

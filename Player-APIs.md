@@ -179,7 +179,7 @@ Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::
 ### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
 Add a callback for MediaStatus change.
 - **cb**: the callback
-- **token**: 
+- **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
 ### vo_opaque 参数
 用于作为渲染器的id。目前用于外部提供的渲染(OpenGL)上下文。可以为nullptr。调用带有此参数的接口会保证创建了一个相应的渲染器

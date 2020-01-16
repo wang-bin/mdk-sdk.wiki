@@ -14,8 +14,8 @@ Defines the io status of a media stream, Use `flags_added/removed()` to check th
 - Loaded: media is loaded and parsed. player is stopped state. `mediaInfo()` is available now.
 - Prepared: all tracks are buffered and ready to decode frames. tracks failed to open decoder are ignored
 - Stalled: insufficient buffering or other interruptions (timeout, user interrupt)
-- Buffering:
-- Buffered:
+- Buffering: when buffering starts
+- Buffered: when buffering ends
 - End: reached the end of the current media, no more data to read
-- Seeking: can be used with Buffering, Loaded. FIXME: NOT IMPLEMENTED
-- Invalid: invalid media source, failed to load media
+- Seeking:
+- Invalid: failed to load media because of unsupport format or invalid media source

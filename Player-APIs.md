@@ -186,8 +186,8 @@ Since 0.7.0.
 Set additional properties. Can be used to store user data, or change player behavior if the property is defined internally.
 
   Predefined properties are:
-  - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately
-  - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately
+  - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**
+  - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
 
 
 ### vo_opaque 参数

@@ -36,6 +36,11 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - [x] obs plugin
 
 # 2020 Q1
+- avfilter
+    - [x] api
+    - [x] video filters
+    - [x] audio filters
+    - [x] complex filters for a single track
 - dart ffi example for flutter. (**opensource**)
 - more platform native examples (**opensource**)
 - Timed media tracks

@@ -194,6 +194,18 @@ Add a callback for MediaStatus change.
 - **cb**: the callback
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
+### `double renderVideo(void* vo_opaque = nullptr)`
+Render the next or current(redraw) frame. Foreign render context only (i.e. not created by createSurface()/updateNativeSurface()).
+
+OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
+
+- **return**: timestamp of rendered frame, or < 0 if no frame is rendered
+
+
+### `void setPlaybackRate(float value)`
+set playback speed. FFmpeg `atempo` filter is required.
+
+- **value**: >= 0.5. 1.0 is original speed
 
 ### `void snapshot(SnapshotRequest* request, SnapshotCallback cb, void* vo_opaque = nullptr)`
 ```cpp

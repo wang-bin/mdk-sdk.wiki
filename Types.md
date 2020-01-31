@@ -44,7 +44,7 @@ Defines the io status of a media stream, Use `flags_added/removed()` to check th
 - Seeking:
 - Invalid: failed to load media because of unsupport format or invalid media source
 
-## enum class SeekFlag
+## enum SeekFlag (flags)
 ```cpp
 enum class SeekFlag {
     /// choose one of FromX

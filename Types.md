@@ -59,6 +59,34 @@ enum class SeekFlag {
 };
 ```
 
+## class MediaEvent
+```cpp
+class MediaEvent {
+public:
+    int64_t error = 0; // result <0: error code(fourcc?). >=0: special value depending on event
+    std::string category;
+    std::string detail; // if error, detail can be error string
+
+    union {
+        struct {
+            int stream;
+        } decoder;
+    };
+};
+```
+
+Predefined events are:
+
+- `{timestamp(ms), "render.video", "1st_frame"}`: when the first frame is rendererd
+- `{error, "decoder.audio", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
+- `{error, "decoder.video", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
+- `{error, "decoder.subtitle", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
+- `{progress 0~100, "reader.buffering"}`: error is buffering progress
+- `{0/1, "thread.audio", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
+- `{0/1, "thread.video", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
+- `{0/1, "thread.subtitle", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
+- `{error, "snapshot", saved_file if no error and error string if error < 0}`: if `snapshot()` called
+
 
 ## struct SnapshotRequest
 ```cpp

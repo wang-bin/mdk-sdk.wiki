@@ -162,9 +162,9 @@ Decoder name and properties are:
     - A null callback can abort current operation
 
 ### `void prepare(int64_t startPosition = 0, PrepareCallback cb = nullptr, SeekFlag flags = SeekFlag::FromStart)`
-Preload a media.
+Preload a media and then becomes `State::Paused`.
 
-To play a media from a given position, call prepare(ms) then setState(State::Playing)
+To play a media from a given position, call `prepare(ms)` then `setState(State::Playing)`.
 
 - **startPosition** start from position, relative to media start position(i.e. `MediaInfo.start_time`)
 - **flags** seek flag if startPosition != 0.
@@ -176,6 +176,19 @@ For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest fram
 ### `const MediaInfo& mediaInfo() const`
 Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::Loaded` flag. You can call it in `prepare()` callback which is called when loaded or load failed.
 
+### `void setState(PlaybackState value)`
+request a new state. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-state
+
+`setState(State::Stopped)` only stops current media. Call `setNextMedia(nullptr, -1)` before stop to disable next media.
+
+`setState(State::Stopped)` will release all resouces and clear video renderer viewport. While a normal playback end will keep renderer resources and the last video frame. Manually call `setState(State::Stopped)` to clear them.
+
+NOTE: the requested state is not queued. so set one state immediately after another may have no effect.
+  e.g. State::Playing after State::Stopped may have no effect if playback have not been stopped and still in Playing state
+  so the final state is State::Stopped. Current solution is waitFor(State::Stopped) before setState(State::Playing).
+  Usually no waitFor(State::Playing) because we want async load
+
+
 ### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
 Add a callback for MediaStatus change.
 - **cb**: the callback
@@ -184,7 +197,7 @@ Add a callback for MediaStatus change.
 
 ### `void snapshot(SnapshotRequest* request, SnapshotCallback cb, void* vo_opaque = nullptr)`
 ```cpp
-    using SnapshotCallback = std::function<std::string(SnapshotRequest*, double frameTime)>;
+using SnapshotCallback = std::function<std::string(SnapshotRequest*, double frameTime)>;
 ```
 
 Take a snapshot from current renderer. The result is in bgra format, or null on failure.

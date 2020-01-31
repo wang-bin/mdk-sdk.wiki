@@ -200,7 +200,7 @@ Add a callback for MediaStatus change.
 using SnapshotCallback = std::function<std::string(SnapshotRequest*, double frameTime)>;
 ```
 
-Take a snapshot from current renderer. The result is in bgra format, or null on failure.
+Take a snapshot from current renderer. The result is in bgra format, or null on failure. An `MediaEvent` may be fired. see https://github.com/wang-bin/mdk-sdk/wiki/Types#class-mediaevent
 
 When `snapshot()` is called, redraw is scheduled for `vo_opaque`'s renderer, then renderer will take a snapshot in rendering thread. So for a foreign context, if renderer's surface/window/widget is invisible or minimized, snapshot may do nothing because of system or gui toolkit painting optimization.
 

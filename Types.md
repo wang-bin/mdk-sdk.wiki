@@ -5,7 +5,31 @@
 - Null callback + non-null token: can remove the callback of given token.
 - Null callback + null token: clear all callbacks.
 
-## enum MediaStatus
+## enum MediaType
+```cpp
+enum class MediaType : int8_t {
+    Unknown = -1,
+    Video = 0,
+    Audio = 1,
+    Subtitle = 3,
+};
+```
+
+## enum State
+
+```cpp
+enum class State : int8_t {
+    NotRunning,
+    Stopped = NotRunning,
+    Running,
+    Playing = Running, /// start/resume to play
+    Paused,
+};
+typedef State PlaybackState;
+```
+Current playback state. Set/Get by user.
+
+## enum MediaStatus (flags)
 Defines the io status of a media stream, Use `flags_added/removed()` to check the change, for example buffering after seek is `Loaded|Prepared|Buffering`, and changes to `Loaded|Prepared|Buffered` when seek completed.
 
 - NoMedia = 0: initial status, not invalid. // what if set an empty url and closed?
@@ -19,6 +43,22 @@ Defines the io status of a media stream, Use `flags_added/removed()` to check th
 - End: reached the end of the current media, no more data to read
 - Seeking:
 - Invalid: failed to load media because of unsupport format or invalid media source
+
+## enum class SeekFlag
+```cpp
+enum class SeekFlag {
+    /// choose one of FromX
+    From0       = 1,    /// relative to time 0
+    FromStart   = 1<<1, /// relative to media start position
+    FromNow     = 1<<2, /// relative to current position, the seek position can be negative
+    /// combine the above values with one of the following
+    KeyFrame    = 1<<8, // fast key-frame seek, forward if Backward is not set. If not set, it's accurate seek but slow, implies backward seek internally
+    Fast        = KeyFrame,
+
+    Default     = KeyFrame|FromStart
+};
+```
+
 
 ## struct SnapshotRequest
 ```cpp

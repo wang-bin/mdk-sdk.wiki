@@ -36,6 +36,6 @@ Defines the io status of a media stream, Use `flags_added/removed()` to check th
    if both requested width and height are < 0, then result image is scaled image of current frame with ratio=width/height. no renderer transform.
    if only one of width and height < 0, then the result size is video renderer viewport size, and all transforms will be applied.
 - **stride**: bytes per line
-- ** subtitle**: NOT IMPLEMENTED
+- **subtitle**: NOT IMPLEMENTED
 
 

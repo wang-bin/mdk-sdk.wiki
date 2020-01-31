@@ -181,6 +181,16 @@ Add a callback for MediaStatus change.
 - **cb**: the callback
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
+
+### `void snapshot(SnapshotRequest* request, SnapshotCallback cb, void* vo_opaque = nullptr)`
+Take a snapshot from current renderer. The result is in bgra format, or null on failure.
+
+When `snapshot()` is called, redraw is scheduled for `vo_opaque`'s renderer, then renderer will take a snapshot in rendering thread. So for a foreign context, if renderer's surface/window/widget is invisible or minimized, snapshot may do nothing because of system or gui toolkit painting optimization.
+
+- **request**: 
+- **cb**: the callback called when video frame is captured, with result request and captured frame time. return a file path to save as file, or empty to do nothing
+
+
 ### `void setProperty(const std::string& key, const std::string& value)`
 Since 0.7.0.
 Set additional properties. Can be used to store user data, or change player behavior if the property is defined internally.

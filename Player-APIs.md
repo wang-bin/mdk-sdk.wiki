@@ -236,7 +236,7 @@ Example:
   player.onFrame<VideoFrame>([&](auto& frame, int){
     // read frame info. or edit the frame and set as output like a filter
     return 0; // usually it's 0, unless you need to output multiple frames
-  }
+  });
 ```
 
 ### `void setProperty(const std::string& key, const std::string& value)`

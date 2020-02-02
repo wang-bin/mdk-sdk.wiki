@@ -220,6 +220,25 @@ When `snapshot()` is called, redraw is scheduled for `vo_opaque`'s renderer, the
 - **cb**: the callback called when video frame is captured, with result request and captured frame time. return a file path to save as file, or empty to do nothing
 
 
+### `template<class Frame> Player& onFrame(std::function<int(Frame&, int/*track*/)> cb)`
+
+Set a callback to be invoked before delivering a decoded and avfilter processed(if exists) frame to renderers. Frame can be VideoFrame and AudioFrame(NOT IMPLEMENTED).
+
+The callback can be used as a filter.
+
+- **cb**: callback to be invoked. returns pendding number of frames. callback parameter is input and output frame. if input frame is an invalid frame, output a pendding frame.
+
+For most filters, 1 input frame generates 1 output frame, then return 0.
+
+Example:
+
+```cpp
+  player.onFrame<VideoFrame>([&](auto& frame, int){
+    // read frame info. or edit the frame and set as output like a filter
+    return 0; // usually it's 0, unless you need to output multiple frames
+  }
+```
+
 ### `void setProperty(const std::string& key, const std::string& value)`
 Since 0.7.0.
 Set additional properties. Can be used to store user data, or change player behavior if the property is defined internally.

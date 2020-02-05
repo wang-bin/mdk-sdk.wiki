@@ -20,8 +20,8 @@ see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
 set duration range of buffered data.
-- **minMs**: wait for buffered duration >= minMs when before popping a packet to decode
-- **maxMs**: max buffered duration
+- **minMs**: default 4000. wait for buffered duration >= minMs when before popping a packet to decode
+- **maxMs**: default 16000. max buffered duration
 - **drop**
     - true: drop old non-key frame data to reduce buffered duration until less then maxMs.
     - false: wait for buffered duration less than maxMs before buffering more data

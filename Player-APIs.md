@@ -51,7 +51,7 @@ Decoder name and properties are:
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
     - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
- - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Currently not works for annexb streams. Properties:
+ - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Async mode(default) has better performance than VideoToolbox decoder in ffmpeg. Properties:
    - `copy`: can be 0(default), 1 and 2.
      - 0: (default) no copy. best performance.
      - 1: lock decoded buffers to be accessible for CPU.

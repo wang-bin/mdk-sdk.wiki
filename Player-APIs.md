@@ -34,6 +34,16 @@ Usually you don't need to call this api. This api can be used for low latency li
 ### `void setMute(bool value = true)`
 mute or not
 
+### `void setBackgroundColor(float r, float g, float b, float a, void* vo_opaque = nullptr)`
+Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range or a == 0, background color will not be filled.
+
+### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
+Set video frame display aspect ratio
+- **value**: aspect ratio. can be any value >= 0, or one of predfined value.
+    - `IgnoreAspectRatio`: 0, ignore aspect ratio and scale to fit renderer viewport.
+    - `KeepAspectRatio`: -1, default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
+    - `KeepAspectRatio`: -2, keep frame aspect ratio and scale as small as possible outside renderer viewport.
+
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.

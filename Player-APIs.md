@@ -61,7 +61,7 @@ Decoder name and properties are:
    - `threads`: number of decoding threads? I forgot my test results.
    - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`
 
- - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. Properties:
+ - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. Performance is better than D3D11 decoder in ffmpeg. But may still have bugs. Properties:
    - `d3d`: can be 0, 9, 11.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.

@@ -38,7 +38,7 @@ Depending on the features(resample, filter) you need, other ffmpeg modules can b
 
 ### macOS
 Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg(libffmpeg.4.dylib). If you want to use your own ffmpeg libraries, you have to choices:
-- [Use `SetGlobalOptions()` to select your ffmpeg modules](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime), usually before any mdk object.
+- [Use `SetGlobalOptions()` to select your ffmpeg modules](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime), usually before any mdk object. Then libffmpeg.4.dylib can be safely removed from sdk.
 
 ```cpp
     auto avutil = dlopen("libavutil.56.dylib", RTLD_NOLOAD|RTLD_LOCAL|RTLD_NOW); // RTLD_NOLOAD: libavutil.56.dylib is already loaded by linker if your app links against ffmpeg libraries

@@ -36,6 +36,11 @@ The following modules are always required
 
 Depending on the features(resample, filter) you need, other ffmpeg modules can be added.
 
+### macOS
+Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg(libffmpeg.4.dylib). If you want to use your own ffmpeg libraries, you have to choices:
+- [Use `SetGlobalOptions()` to select your ffmpeg modules](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime), usually before any mdk object.
+- Build your own libffmpeg and replace the one in mdk sdk, then make symbolic links to standard ffmpeg modules such as libavutil, libavcodec if your app depends on these.
+
 ### Build FFmpeg
 
 https://github.com/wang-bin/avbuild

@@ -41,8 +41,9 @@ Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)
 - [Use `SetGlobalOptions()` to select your ffmpeg modules](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime), usually before any mdk object.
 
 ```cpp
-    auto avutil = dlopen("libavutil.56.dylib", RTLD_NOLOAD|RTLD_LOCAL|RTLD_NOW); // RTLD_NOLOAD: libavutil.56.dylib is already loaded by linker
+    auto avutil = dlopen("libavutil.56.dylib", RTLD_NOLOAD|RTLD_LOCAL|RTLD_NOW); // RTLD_NOLOAD: libavutil.56.dylib is already loaded by linker if your app links against ffmpeg libraries
     SetGlobalOptions("avutil", avutil);
+    // set other ffmpeg modules
 ```
 
 - Build your own libffmpeg and replace the one in mdk sdk, then make symbolic links to standard ffmpeg modules such as libavutil, libavcodec if your app depends on these.

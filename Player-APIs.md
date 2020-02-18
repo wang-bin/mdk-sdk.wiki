@@ -35,7 +35,7 @@ Usually you don't need to call this api. This api can be used for low latency li
 mute or not
 
 ### `void setBackgroundColor(float r, float g, float b, float a, void* vo_opaque = nullptr)`
-Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range or a == 0, background color will not be filled.
+Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range, background color will not be filled.
 
 ### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
 Set video frame display aspect ratio

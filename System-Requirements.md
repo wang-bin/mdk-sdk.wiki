@@ -28,7 +28,7 @@ Optional:
 
 ## Linux Desktop
 
-ubuntu>=14.04
+ubuntu>=14.04(or glibc >= 2.14)
 
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~9. previous sdks depend on glibc++ 3.4.22(g++6)
 - libva version 2 or 1: libva2, libva-x11-2, libva-drm2 or libva1, libva-x11-1, libva-drm1. Running `apt install vainfo` will install these
@@ -48,6 +48,8 @@ Optional:
 - cuda
 
 ## Raspberry Pi
+all devices (or glibc >= 2.4)
+
 - legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment
 - libc++: included in sdk
 - libasound2: audio

@@ -38,11 +38,13 @@ mute or not
 Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range, background color will not be filled.
 
 ### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
-Set video frame display aspect ratio
-- **value**: aspect ratio. can be any value >= 0, or one of predfined value.
+Set video frame display aspect ratio.
+- **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop(mdk>0.7.0 or nightly).
     - `IgnoreAspectRatio`: 0, ignore aspect ratio and scale to fit renderer viewport.
     - `KeepAspectRatio`: default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
     - `KeepAspectRatio`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
+    - other value > 0: like KeepAspectRatio, but keep given aspect ratio and scale as large as possible inside renderer viewport
+    - other value < 0(mdk>0.7.0 or nightly): like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 

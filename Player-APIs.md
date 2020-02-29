@@ -41,8 +41,8 @@ Set background color. r, g, b, a range is [0, 1], and default is 0. If out of ra
 Set video frame display aspect ratio
 - **value**: aspect ratio. can be any value >= 0, or one of predfined value.
     - `IgnoreAspectRatio`: 0, ignore aspect ratio and scale to fit renderer viewport.
-    - `KeepAspectRatio`: -1, default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
-    - `KeepAspectRatio`: -2, keep frame aspect ratio and scale as small as possible outside renderer viewport.
+    - `KeepAspectRatio`: default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
+    - `KeepAspectRatio`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 

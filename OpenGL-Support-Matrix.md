@@ -8,7 +8,7 @@ OpenGL context aslo can be created internally from native surface handle, and va
 |-----------|--------------|-------------|
 |   Win32   |      WGL     |   WGL/EGL   |
 |   WinRT   |              |     EGL     |
-|   Linux   |      GLX     |   GLX/EGL   |
+|   Linux   |    GLX/EGL   |   GLX/EGL   |
 |   macOS   | CGL/NSGL/GLX |     EGL     |
 |    iOS    |              |     EAGL    |
 |  Android  |      EGL     |     EGL     |

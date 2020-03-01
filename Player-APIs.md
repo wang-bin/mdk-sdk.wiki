@@ -8,11 +8,21 @@ If url is empty, use 'type' tracks in MediaType::Video url.
 
 TODO: default type is Unknown
 
+
+### `const char* url() const`
+
+
+### `void currentMediaChanged(std::function<void()> cb)`
+
+
 ### `void setNextMedia(const char* url, int64_t startPosition = 0, SeekFlag flags = SeekFlag::FromStart)`
 Gapless play the next media after current media playback end.
 setState(State::Stopped) only stops current media. Call setNextMedia(nullptr, -1) first to disable next media.
 - **startPosition**: start milliseconds of next media
 - **flags**: seek flag if `startPosition` > 0
+
+Usually call `currentMediaChanged()` first and `setNextMedia()` is called in the callback, then call `setMedia()`
+
 
 ### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
 see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
@@ -251,6 +261,18 @@ NOTE: the requested state is not queued. so set one state immediately after anot
   e.g. State::Playing after State::Stopped may have no effect if playback have not been stopped and still in Playing state
   so the final state is State::Stopped. Current solution is waitFor(State::Stopped) before setState(State::Playing).
   Usually no waitFor(State::Playing) because we want async load
+
+
+### `PlaybackState state() const`
+
+
+### `Player& onStateChanged(std::function<void(State)> cb)`
+
+
+### `bool waitFor(State value, long timeout = -1)`
+
+
+### `MediaStatus mediaStatus() const`
 
 
 ### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`

@@ -37,6 +37,13 @@ mute or not
 ### `void setBackgroundColor(float r, float g, float b, float a, void* vo_opaque = nullptr)`
 Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range, background color will not be filled.
 
+
+### `void setVideoSurfaceSize(int width, int height, void* vo_opaque = nullptr)`
+Window size, surface size or drawable size. Render callback(if exists) will be invoked if width and height > 0.
+ 
+If width or heigh < 0, corresponding video renderer (for vo_opaque) will be removed. But subsequence call with this vo_opaque will create renderer again. So it can be used before destroying the renderer.
+
+
 ### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
 Set video frame display aspect ratio.
 - **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop(mdk>0.7.0 or nightly).
@@ -45,6 +52,26 @@ Set video frame display aspect ratio.
     - `KeepAspectRatio`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
     - other value > 0: like KeepAspectRatio, but keep given aspect ratio and scale as large as possible inside renderer viewport
     - other value < 0(mdk>0.7.0 or nightly): like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
+
+
+### `void mapPoint(MapDirection dir, float* x, float* y, float* z = nullptr, void* vo_opaque = nullptr)`
+Map a point from one coordinates to another. a frame must be rendered. coordinates is normalized to [0, 1].
+- dir: value of
+```cpp
+    enum MapDirection {
+        FrameToViewport, // left-hand
+        ViewportToFrame, // left-hand
+    };
+```
+- x, y, z: points to x/y/z coordinate of viewport or currently rendered video frame. z is not used.
+
+
+### `void setVideoViewport(float x, float y, float w, float h, void* vo_opaque = nullptr)`
+The rectangular viewport where the scene will be drawn relative to surface viewport.
+
+x, y, w, h are normalized to [0, 1]
+
+
 
 ### `setDecoderNames(const std::vector<std::string>& names)`
 
@@ -205,6 +232,13 @@ NOTE: the requested state is not queued. so set one state immediately after anot
 Add a callback for MediaStatus change.
 - **cb**: the callback
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
+
+
+### `void setRenderCallback(std::function<void(void* vo_opaque)> cb)`
+Set a callback which is invoked when the vo coresponding to `vo_opaque` needs to update/draw content, e.g. when a new frame is received in the renderer. Also invoked in `setVideoSurfaceSize()`, `setVideoViewport()`, `setAspectRatio()` and `rotate()`.
+
+With vo_opaque, user can know which vo/renderer is rendering, useful for multiple renderers
+
 
 ### `double renderVideo(void* vo_opaque = nullptr)`
 Render the next or current(redraw) frame. Foreign render context only (i.e. not created by createSurface()/updateNativeSurface()).

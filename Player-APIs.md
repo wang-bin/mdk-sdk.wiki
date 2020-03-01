@@ -17,6 +17,11 @@ setState(State::Stopped) only stops current media. Call setNextMedia(nullptr, -1
 ### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
 see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
 
+
+### `RenderAPI* renderAPI(void* vo_opaque = nullptr) const`
+Get render api. For offscreen rendering, may only api type be valid in `setRenderAPI()`, and other members are filled internally, and used by user after `renderVideo()`
+
+
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
 set duration range of buffered data.
@@ -273,6 +278,27 @@ set playback speed. FFmpeg `atempo` filter is required.
 
 - **value**: >= 0.5. 1.0 is original speed
 
+
+### `float playbackRate() const`
+
+
+### `void setLoop(int count)`
+Set A-B loop repeat count.
+- **param**: repeat count. 0 to disable looping and stop when out of range(B)
+
+
+### `void setRange(int64_t a, int64_t b = INT64_MAX)`
+Set A-B loop range, or playback range.
+- **a**: loop position begin, in ms.
+- **b**: loop position end, in ms. -1, INT64_MAX or numeric_limit<int64_t>::max() indicates b is the end of media
+
+
+### `Player& onLoop(std::function<void(int)> cb, CallbackToken* token = nullptr)`
+Add/Remove a callback which will be invoked right before a new A-B loop.
+- **cb**: callback with current loop count elapsed
+
+
+
 ### `void snapshot(SnapshotRequest* request, SnapshotCallback cb, void* vo_opaque = nullptr)`
 ```cpp
 using SnapshotCallback = std::function<std::string(SnapshotRequest*, double frameTime)>;
@@ -284,6 +310,12 @@ When `snapshot()` is called, redraw is scheduled for `vo_opaque`'s renderer, the
 
 - **request**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#struct-snapshotrequest
 - **cb**: the callback called when video frame is captured, with result request and captured frame time. return a file path to save as file, or empty to do nothing
+
+
+### `void record(const char* url = nullptr, const char* format = nullptr)`
+Start to record or stop recording current media by remuxing packets read. If media is not loaded, recorder will start when playback starts
+- **url**: destination. null or the same value as recording one to stop recording
+- **format**: forced format if unable to guess from url suffix
 
 
 ### `template<class Frame> Player& onFrame(std::function<int(Frame&, int/*track*/)> cb)`
@@ -304,6 +336,13 @@ Example:
     return 0; // usually it's 0, unless you need to output multiple frames
   });
 ```
+
+
+### `Player& onEvent(std::function<bool(const MediaEvent&)> cb, CallbackToken* token = nullptr)`
+Add/Remove a [MediaEvent](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-mediaevent) listener, or remove listeners.
+- **cb**: the callback. return true if event is processed and should stop dispatching.
+- **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
+
 
 ### `void setProperty(const std::string& key, const std::string& value)`
 Since 0.7.0.

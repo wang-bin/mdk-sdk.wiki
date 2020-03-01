@@ -28,6 +28,12 @@ set duration range of buffered data.
 
 Usually you don't need to call this api. This api can be used for low latency live videos, for example `setBufferRange(0, 1000, true)` will decode as soon as possible when media data received, also it ensures the max delay of rendered video is 1s, and no accumulated delay.
 
+
+### `int64_t buffered(int64_t* bytes = nullptr) const`
+Get buffered undecoded data duration and size.
+- **bytes**: buffered bytes
+- return: buffered data(packets) duration in milliseconds
+
 ### `void setVolume(float value)`
 - **value**: >=0. 1.0 is original volume.
 
@@ -44,6 +50,12 @@ Window size, surface size or drawable size. Render callback(if exists) will be i
 If width or heigh < 0, corresponding video renderer (for vo_opaque) will be removed. But subsequence call with this vo_opaque will create renderer again. So it can be used before destroying the renderer.
 
 
+### `void setVideoViewport(float x, float y, float w, float h, void* vo_opaque = nullptr)`
+The rectangular viewport where the scene will be drawn relative to surface viewport.
+
+x, y, w, h are normalized to [0, 1]
+
+
 ### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
 Set video frame display aspect ratio.
 - **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop(mdk>0.7.0 or nightly).
@@ -54,22 +66,25 @@ Set video frame display aspect ratio.
     - other value < 0(mdk>0.7.0 or nightly): like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
 
 
+### `void rotate(int degree, void* vo_opaque = nullptr)`
+rotate around video frame center
+- **degree**: 0, 90, 180, 270, counterclockwise
+
+
+### `void scale(float x, float y, void* vo_opaque = nullptr)`
+scale frame size. x, y can be < 0, means scale and flip.
+
 ### `void mapPoint(MapDirection dir, float* x, float* y, float* z = nullptr, void* vo_opaque = nullptr)`
 Map a point from one coordinates to another. a frame must be rendered. coordinates is normalized to [0, 1].
-- dir: value of
+- **dir**: value of
 ```cpp
     enum MapDirection {
         FrameToViewport, // left-hand
         ViewportToFrame, // left-hand
     };
 ```
-- x, y, z: points to x/y/z coordinate of viewport or currently rendered video frame. z is not used.
+- **x, y, z**: points to x/y/z coordinate of viewport or currently rendered video frame. z is not used.
 
-
-### `void setVideoViewport(float x, float y, float w, float h, void* vo_opaque = nullptr)`
-The rectangular viewport where the scene will be drawn relative to surface viewport.
-
-x, y, w, h are normalized to [0, 1]
 
 
 
@@ -212,6 +227,11 @@ For fast seek(has flag `SeekFlag::Fast`), the first frame is a key frame whose t
 
 For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest frame whose timestamp <= startPosition, but the position passed to callback is the key frame position <= startPosition
 
+
+### `int64_t position() const`
+Current playback time in milliseconds. Relative to media's first timestamp. i.e. `mediaInfo().start_time`, which usually is 0.
+
+
 ### `const MediaInfo& mediaInfo() const`
 Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::Loaded` flag. You can call it in `prepare()` callback which is called when loaded or load failed.
 
@@ -294,6 +314,7 @@ Set additional properties. Can be used to store user data, or change player beha
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
   - "continue_at_end": do not stop playback when decode and render to end of stream. only setState(State::Stopped) can stop playback
 
+### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 
 ### vo_opaque 参数
 用于作为渲染器的id。目前用于外部提供的渲染(OpenGL)上下文。可以为nullptr。调用带有此参数的接口会保证创建了一个相应的渲染器

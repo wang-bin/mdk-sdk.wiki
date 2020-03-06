@@ -36,6 +36,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - [x] obs plugin
 
 # 2020 Q1
+- more linux target archs
 - avfilter
     - [x] api
     - [x] video filters

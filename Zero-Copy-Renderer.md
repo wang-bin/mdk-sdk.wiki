@@ -1,15 +1,17 @@
+All hardware decoders in mdk supports interop with at least 1 gpu render api. It's the most effecient way to render video.
+
 ## Supported Hardware Decoder and GPU Renderer API Interop
 
-|                    |       OpenGL      |      OpenGL ES    |     D3D11   |
-|--------------------|-------------------|-------------------|-------------|
-|   VideoToolbox     |        Y          | Y(macOS ANGLE,iOS)|             |
+|    Decode\Render   |       OpenGL      |      OpenGL ES    |     D3D11   | Metal | Vulkan |
+|--------------------|-------------------|-------------------|-------------|-------|--------|
+|   VideoToolbox     |        Y          | Y(macOS ANGLE,iOS)|     N/A     |
 |     QSV(dxva)      |        Y          |     Y             |      Y      |
 |  D3D11,MFT:d3d=11  |   Y(wgl ext)      | Y(eglpbuf,stream) |      Y      |
 |   DXVA,MFT:d3d=9   |   Y(wgl ext)      |     Y(eglpbuf)    |   Y(dxgi)   |
-|      CUDA,NVDEC    |         Y         |     Y(linux)      |      Y      |
-|       VAAPI X11    |     Y(pixmap)     |     Y(pixmap)     |             |
-|       VAAPI DRM    |                   |     Y             |             |
-|       VDPAU        |Y(video,output,x11)|     Y(x11 egl)    |             |
-|     MediaCodec     |       ?           | Y(surfacetexture) |             |          
-|       MMAL         |                   |     Y             |             |
-|      CedarV        |                   |     Y(UMP)        |             |
+|      CUDA,NVDEC    |        Y          |     Y(linux)      |      Y      |
+|       VAAPI X11    |     Y(pixmap)     |     Y(pixmap)     |     N/A     |
+|       VAAPI DRM    |                   |     Y             |     N/A     |
+|       VDPAU        |Y(video,output,x11)|     Y(x11 egl)    |     N/A     |
+|     MediaCodec     |        ?          | Y(surfacetexture) |     N/A     |          
+|       MMAL         |                   |     Y             |     N/A     |
+|      CedarV        |                   |     Y(UMP)        |     N/A     |

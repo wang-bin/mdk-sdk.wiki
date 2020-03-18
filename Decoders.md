@@ -1,4 +1,6 @@
 ## Video Decoders
+Decoders are selected by [`Player.setVideoDecoders()`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setvideodecodersconst-stdvectorstdstring-names).
+
 Available builtin decoder names and properties are:
 
  - `FFmpeg`: All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):

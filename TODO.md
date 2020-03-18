@@ -63,7 +63,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] hardware encoder via ffmpeg
   - [ ] videotoolbox
 - v4l2m2m
-  - [ ] decoder
+  - [x] decoder
   - [ ] 0-copy rendering via drm
 - avglue module (ffmpeg support in mdk) becomes open-source
 

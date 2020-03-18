@@ -320,6 +320,9 @@ Add/Remove a callback which will be invoked right before a new A-B loop.
 - **cb**: callback with current loop count elapsed
 
 
+## `Player& onSync(std::function<double()> cb, int minInterval = 10)`
+Set custom sync callback as clock
+- **cb**: called when about to render a frame. return expected current playback position(seconds). sync callback clock should handle pause, resume, seek and seek finish events.
 
 ### `void snapshot(SnapshotRequest* request, SnapshotCallback cb, void* vo_opaque = nullptr)`
 ```cpp

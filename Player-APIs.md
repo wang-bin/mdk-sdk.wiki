@@ -103,7 +103,7 @@ Map a point from one coordinates to another. a frame must be rendered. coordinat
 
 
 
-### `setDecoderNames(const std::vector<std::string>& names)`
+### `void setVideoDecoders(const std::vector<std::string>& names)`
 
 Try video decoders by name(case sensitive) in the given order and select it if works for current video. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.
 

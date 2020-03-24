@@ -175,7 +175,7 @@ NOTE: the requested state is not queued. so set one state immediately after anot
 
 ### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
 Add a callback for MediaStatus change.
-- **cb**: the callback
+- **cb**: the callback. return true.
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
 

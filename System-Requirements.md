@@ -62,3 +62,8 @@ Optional:
 - libwayland-egl1: wayland surface and egl context support (VC4)
 - x11 egl (VC4)
 - x11 glx (VC4)
+
+## SUNXI
+Same as Linux Desktop, plus
+- https://linux-sunxi.org/CedarX
+- https://linux-sunxi.org/Cedrus/libvdpau-sunxi

@@ -47,8 +47,8 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - Timed media tracks
 - metal
   - [x] RenderAPI
-  - [ ] internal rendering context
-  - [ ] foreign context
+  - [x] internal rendering context
+  - [x] foreign context
   - [ ] shader
   - [ ] rgb rendering
   - [ ] yuv

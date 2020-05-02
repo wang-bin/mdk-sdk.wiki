@@ -58,7 +58,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] shaders
 - encoder
   - [x] software video encoder via ffmpeg
-  - [ ] software audio encoder via ffmpeg
+  - [x] software audio encoder via ffmpeg
   - [ ] frame writer
   - [ ] hardware encoder via ffmpeg
   - [ ] videotoolbox

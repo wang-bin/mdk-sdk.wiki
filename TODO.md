@@ -42,16 +42,16 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
     - [x] video filters
     - [x] audio filters
     - [x] complex filters for a single track
-- dart ffi example for flutter. (**opensource**)
-- more platform native examples (**opensource**)
-- Timed media tracks
+- [ ] dart ffi example for flutter. (**opensource**)
+- [ ] more platform native examples (**opensource**)
+- [ ] Timed media tracks
 - metal
   - [x] RenderAPI
   - [x] internal rendering context
   - [x] foreign context
-  - [ ] shader
+  - [x] shader
   - [ ] rgb rendering
-  - [ ] yuv
+  - [x] yuv
   - [ ] zero copy rendering for gpu decoders
 - RHI (**maybe another opensource project**)
   - [ ] unified render pipeline

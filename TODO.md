@@ -54,6 +54,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] yuv
   - [x] zero copy rendering for gpu decoders
   - [x] hdr
+  - [x] iOS
 - RHI (**maybe another opensource project**)
   - [ ] unified render pipeline
   - [ ] shaders

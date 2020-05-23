@@ -49,11 +49,11 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] RenderAPI
   - [x] internal rendering context
   - [x] foreign context
-  - [ ] shader
-  - [ ] rgb rendering
+  - [x] shader
+  - [x] rgb rendering
   - [x] yuv
   - [x] zero copy rendering for gpu decoders
-  - [ ] hdr
+  - [x] hdr
 - RHI (**maybe another opensource project**)
   - [ ] unified render pipeline
   - [ ] shaders

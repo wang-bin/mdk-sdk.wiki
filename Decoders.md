@@ -8,6 +8,8 @@ Available builtin decoder names and properties are:
    - `codec`: force a codec name
    - `hwaccel`: test only
    - `drop`: 0 or 1(default). control frame drop when seeking.
+   - `sw_fallback`: 0 or 1(default). fallback to sw dec if hw dec error occured
+   - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
     - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.

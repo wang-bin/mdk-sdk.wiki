@@ -154,6 +154,7 @@ request a new state. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-sta
 `setState(State::Stopped)` only stops current media. Call `setNextMedia(nullptr, -1)` before stop to disable next media.
 
 `setState(State::Stopped)` will release all resouces and clear video renderer viewport. While a normal playback end will keep renderer resources and the last video frame. Manually call `setState(State::Stopped)` to clear them.
+>call `SetGlobalOption("videoout.clear_on_stop", 0)` to keep renderer resource and the last frame
 
 NOTE: the requested state is not queued. so set one state immediately after another may have no effect.
   e.g. State::Playing after State::Stopped may have no effect if playback have not been stopped and still in Playing state

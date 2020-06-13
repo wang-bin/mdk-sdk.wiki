@@ -7,10 +7,13 @@ API level >= 16, i.e. android 4.1+
 iOS >= 5.0
 
 ## Windows Desktop
-Vista~Win10
+Vista~Win10.
 
 - vcrt 14.0+
 - ucrt
+- [x64] vcruntime140_1.dll. If not exists, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
+
+They can also be installed via install.bat in mdk-sdk
 
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll

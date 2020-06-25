@@ -53,7 +53,10 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] iOS
 - [x] more platform native examples (**opensource**)
 - [x] HDR improve
+  - [x] consistent result for all decoders and renderers
+  - [x] bt2390
 - vulkan
+  - [ ] loader
   - [ ] RenderAPI
   - [ ] WSI
     - [ ] win32

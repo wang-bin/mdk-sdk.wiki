@@ -34,3 +34,5 @@
 |D3D_FEATURE_LEVEL_RENDER| string| "12.1" | "9.1"~"12.1" | feature level for renderer | 
 |    GPU_DEBUG     |  int  |    0    |   0/1 | d3d11 debug layer | 
 |SWAPCHAIN_BUFFERS |  int  |    2    |   >1  | number of swapchain buffers |
+|USE_METADATA_PRIMARIES| int |  1    |   0/1 | use frame level mastering metadata if available |
+| GPU_TONE_MAP     |string | 2390    | 2390/hable | hdr tone map curve |

@@ -59,13 +59,13 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] loader
   - [ ] RenderAPI
   - [ ] WSI
-    - [ ] win32
-    - [ ] apple
+    - [x] win32
+    - [x] apple
     - [ ] android
     - [ ] xlib
     - [ ] wayland
-  - [ ] internal render context
-  - [ ] foreign context
+  - [x] internal render context
+  - [x] foreign context
 
 # 2020 Q3
 - Vulkan

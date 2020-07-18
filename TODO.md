@@ -94,7 +94,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] unified render pipeline
   - [ ] shaders
 - [ ] android new 0-copy rendering solution
-- [ ] sub pictures (water mark etc.)
+- [ ] sub pictures (watermark etc.)
 - subtitle
   - [ ] internal subtitle tracks
   - [ ] external tracks

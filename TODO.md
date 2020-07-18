@@ -63,6 +63,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
     - [x] apple
     - [ ] android
     - [ ] xlib
+    - [ ] xcb
     - [ ] wayland
   - [x] internal render context
   - [x] foreign context
@@ -93,7 +94,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] unified render pipeline
   - [ ] shaders
 - [ ] android new 0-copy rendering solution
-
+- [ ] sub pictures (water mark etc.)
 - subtitle
   - [ ] internal subtitle tracks
   - [ ] external tracks

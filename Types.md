@@ -60,6 +60,16 @@ enum class SeekFlag {
 };
 ```
 
+## enum VideoEffect
+```cpp
+enum class VideoEffect {
+    Brightness,   /* [-1.0f, 1.0f], default 0 */
+    Contrast,     /* [-1.0f, 1.0f], default 0 */
+    Hue,          /* [-1.0f, 1.0f], default 0 */
+    Saturation,   /* [-1.0f, 1.0f], default 0 */
+};
+```
+
 ## class MediaEvent
 ```cpp
 class MediaEvent {

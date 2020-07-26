@@ -58,6 +58,8 @@ mute or not
 ### `void setBackgroundColor(float r, float g, float b, float a, void* vo_opaque = nullptr)`
 Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range, background color will not be filled.
 
+### `Player& set(VideoEffect effect, const float& values, void* vo_opaque = nullptr)`
+See https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videoeffect
 
 ### `void setVideoSurfaceSize(int width, int height, void* vo_opaque = nullptr)`
 Window size, surface size or drawable size. Render callback(if exists) will be invoked if width and height > 0.

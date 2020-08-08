@@ -44,7 +44,7 @@ Available builtin decoder names and properties are:
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: dxgi adaptor index
     - `debug`: debug layer
-    - `share_texture`: 0 or 1(default). set share and srv flags to AVD3D11VAFramesContext so can be shared with renderer
+    - `shader_resource`: 0(default) or 1. set srv flags to AVD3D11VAFramesContext so can be used by renderer
  - `DXVA`: Win32 hardware decoder(from ffmpeg).
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1

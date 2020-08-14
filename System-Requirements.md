@@ -1,12 +1,17 @@
 All SDKs depends on FFmpeg 4.0 compatible library, which is included in SDK package except for linux desktop.
 
 ## Android
+sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-android.7z/download)
 API level >= 16, i.e. android 4.1+
 
 ## iOS
+sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download)
+
 iOS >= 5.0
 
 ## Windows Desktop
+sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download) or [mdk-sdk-windows-clang](https://sourceforge.net/projects/mdk-sdk/files/mdk-sdk-windows-clang.7z/download)
+
 Vista~Win10.
 
 - vcrt 14.0+
@@ -20,16 +25,22 @@ Optional:
 - cuda
 
 ## UWP
+sdk package: [mdk-sdk-windows-store.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-store.7z/download) or [mdk-sdk-uwp](https://sourceforge.net/projects/mdk-sdk/files/mdk-sdk-uwp.7z/download)
+
 - ANGLE libEGL.dll, libGLESv2.dll
 
 ## macOS
+sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download)
+
 macOS 10.7+
 
 Optional:
 - X11(xquartz): test only
 - pulseaudio: test only
 
-## Linux Desktop
+## Linux Desktop, Raspberry Pi 64bit
+
+sdk package: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download)
 
 ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
@@ -51,6 +62,8 @@ Optional:
 - cuda
 
 ## Raspberry Pi
+sdk package: [mdk-sdk-raspberry-pi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download)
+
 all devices (or glibc >= 2.4)
 
 - legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment
@@ -67,6 +80,8 @@ Optional:
 - x11 glx (VC4)
 
 ## SUNXI
+sdk package: [mdk-sdk-sunxi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-sunxi.tar.xz/download)
+
 Same as Linux Desktop, plus
 - https://linux-sunxi.org/CedarX
 - https://linux-sunxi.org/Cedrus/libvdpau-sunxi

@@ -76,7 +76,7 @@ Available builtin decoder names and properties are:
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
  - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
-   - `java`: can be 0(default) or 1. Use java or NDK api.
+   - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available
      - 1: always use java API
    - `surface`: can be 0 or 1(default)

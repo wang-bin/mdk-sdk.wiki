@@ -88,6 +88,7 @@ Available builtin decoder names and properties are:
    - `async`: can be 0 or 1(default).
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
+   - `wait_eos`: can be 0(default) or 1. async mode only. in async mode, mediacodec may never output EOS buffer, wait_eos=1 may result in endless wait(android bug?)
  - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
      - `copy`: 0(default) or 1
      - `threads`: number of decoding threads. 0: logical cpu cores+1

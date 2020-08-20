@@ -4,7 +4,7 @@ All hardware decoders in mdk supports interop with at least 1 gpu render api. It
 
 |    Decode\Render   |       OpenGL      |      OpenGL ES    |     D3D11   | Metal | Vulkan |
 |--------------------|-------------------|-------------------|-------------|-------|--------|
-|   VideoToolbox     |        Y          | Y(macOS ANGLE,iOS)|     N/A     |
+|   VideoToolbox     |        Y          | Y(macOS ANGLE,iOS)|     N/A     |  Y    |
 |     QSV(dxva)      |        Y          |     Y             |      Y      |
 |  D3D11,MFT:d3d=11  |   Y(wgl ext)      | Y(eglpbuf,stream) |      Y      |
 |   DXVA,MFT:d3d=9   |   Y(wgl ext)      |     Y(eglpbuf)    |   Y(dxgi)   |

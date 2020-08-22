@@ -104,5 +104,5 @@ Available builtin decoder names and properties are:
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
  - `CedarX`: sunxi hardware decoder.
- - `V4L2`: NOT AVAILABLE for now
+ - `V4L2M2M`: from ffmpeg.
  - `OMX`: NOT AVAILABLE for now

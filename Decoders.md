@@ -24,7 +24,7 @@ Available builtin decoder names and properties are:
    - `threads`: number of decoding threads? I forgot my test results.
    - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`
 
- - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. **RECOMMENDED** for windows platforms. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). Properties:
+ - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. **RECOMMENDED** for windows platforms. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
    - `d3d`: can be 0, 9, 11.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.

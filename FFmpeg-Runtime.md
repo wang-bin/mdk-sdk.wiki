@@ -25,7 +25,7 @@ If ffmpeg any module is not set manually by environment vars or `SetGlobalOption
 dir: current mdk module dir > mdk framework dir(apple) > system default search dir
 file name: single ffmpeg library w/ version > single ffmpeg library w/o version > ffmpeg modules w/ version > ffmpeg modules w/o version(last)
 
-For example, on windows, mdk will search avutil like this: `ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
+For example, on windows, mdk will search avutil like this: `ffmpeg-4.dll and ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg-4.dll and ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
 
 
 ### Minimal Module Sets

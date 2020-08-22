@@ -22,7 +22,7 @@ Vista~Win10.
 They can also be installed via install.bat in mdk-sdk
 
 Optional:
-- ANGLE libEGL.dll, libGLESv2.dll
+- ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - cuda
 
 ## UWP
@@ -30,7 +30,7 @@ sdk package: [mdk-sdk-windows-store.7z](https://sourceforge.net/projects/mdk-sdk
 
 
 Optional:
-- ANGLE libEGL.dll, libGLESv2.dll
+- ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 
 ## macOS
 sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download)

@@ -73,7 +73,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] shaders
   - [x] rgb renderer
   - [x] yuv renderer
-  - [ ] hdr
+  - [x] hdr
   - [ ] swdec direct rendering
   - [ ] interop
     - [ ] d3d11=>vk

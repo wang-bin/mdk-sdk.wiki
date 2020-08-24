@@ -57,7 +57,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] bt2390
 - vulkan
   - [x] loader
-  - [ ] RenderAPI
+  - [x] RenderAPI
   - [ ] WSI
     - [x] win32
     - [x] apple
@@ -70,9 +70,9 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 
 # 2020 Q3
 - Vulkan
-  - [ ] shaders
-  - [ ] rgb renderer
-  - [ ] yuv renderer
+  - [x] shaders
+  - [x] rgb renderer
+  - [x] yuv renderer
   - [ ] hdr
   - [ ] swdec direct rendering
   - [ ] interop

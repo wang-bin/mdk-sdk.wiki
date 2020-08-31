@@ -58,18 +58,19 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
 - vulkan
   - [x] loader
   - [x] RenderAPI
-  - [ ] WSI
-    - [x] win32
-    - [x] apple
-    - [ ] android
-    - [ ] xlib
-    - [ ] xcb
-    - [ ] wayland
   - [x] internal render context
   - [x] foreign context
 
 # 2020 Q3
+
 - Vulkan
+  - [ ] WSI
+    - [x] win32
+    - [x] apple
+    - [x] android
+    - [ ] xlib
+    - [ ] xcb
+    - [ ] wayland
   - [x] shaders
   - [x] rgb renderer
   - [x] yuv renderer
@@ -89,6 +90,8 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] nvenc
   - [ ] qsv
   - [ ] zero copy
+
+# 2020 Q4
 - transcoder
 - RHI (**maybe another opensource project**)
   - [ ] unified render pipeline
@@ -103,17 +106,10 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] opengl, d3d11 batch rendering
   - [ ] text, render api for user
   - [ ] text encoding detect and convert
-
-# 2020 Q4
 - camera
 - screen capture
 - window capture
 - audio capture
-- deinterlace
-  - [ ] sw
-  - [ ] gpu
-- refactor 0-copy rendering
-- MediaSource like api
 - offline cache
 - Timed media tracks (win, w3c)
   - [ ] apis
@@ -123,4 +119,11 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
     - [ ] graph, like sg
     - [ ] sw filters
     - [ ] hw filters
+
+# 2021 Q1
 - [ ] reverse playback
+- refactor 0-copy rendering
+- MediaSource like api
+- deinterlace
+  - [ ] sw
+  - [ ] gpu

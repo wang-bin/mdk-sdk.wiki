@@ -11,8 +11,18 @@ OpenGL context aslo can be created internally from native surface handle, and va
 |   Linux   |    GLX/EGL   |   GLX/EGL   |
 |   macOS   | CGL/NSGL/GLX |     EGL     |
 |    iOS    |              |     EAGL    |
-|  Android  |      EGL     |     EGL     |
+|  Android  |    EGL(?)    |     EGL     |
 
+
+android may not support Desktop GL on EGL.
+
+- EGL+OpenGL: must no OpenGLES
+- Disable EGL: must no EGL
+- EGL is preferred if Context::EGL is set
+- OpenGLES is preferred if EGL and OpenGLES are set
+- Desktop OpenGL is preferred if EGL is not set and OpenGL is set
+- OpenGL from WGL/GLX: Context::OpenGL.
+- OpenGLES from WGL/GLX: Context::OpenGLES
 
 ## Native surface to create a context
 

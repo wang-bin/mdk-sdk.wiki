@@ -67,7 +67,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [ ] WSI
     - [x] win32
     - [x] apple
-    - [x] android
+    - [x] android (bug)
     - [ ] xlib
     - [ ] xcb
     - [ ] wayland
@@ -75,6 +75,7 @@ This is a personal plan of major tasks. Keep in touch with me if any commercial 
   - [x] rgb renderer
   - [x] yuv renderer
   - [x] hdr
+  - [x] snapshot
   - [ ] swdec direct rendering
   - [ ] interop
     - [ ] d3d11=>vk

@@ -1,5 +1,9 @@
 NOT FINISHED. SEE SDK HEADERS.
 
+Functions with callback(s) are async.
+
+### `void setMedia(const char* url)`
+Set a new media url. Current playback is not affected.
 
 ### `void setMedia(const char* url, MediaType type)`
 Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.
@@ -13,6 +17,9 @@ TODO: default type is Unknown
 
 
 ### `void currentMediaChanged(std::function<void()> cb)`
+Set a callback which is invoked when current media is stopped and a new media is about to play, or when setMedia() is called.
+
+Call before setMedia() to take effect.
 
 
 ### `void setNextMedia(const char* url, int64_t startPosition = 0, SeekFlag flags = SeekFlag::FromStart)`
@@ -21,8 +28,7 @@ setState(State::Stopped) only stops current media. Call setNextMedia(nullptr, -1
 - **startPosition**: start milliseconds of next media
 - **flags**: seek flag if `startPosition` > 0
 
-Usually call `currentMediaChanged()` first and `setNextMedia()` is called in the callback, then call `setMedia()`
-
+Usually you can call `currentMediaChanged()` to set a callback which invokes `setNextMedia()`, then call `setMedia()`.
 
 ### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
 see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
@@ -151,7 +157,7 @@ Current playback time in milliseconds. Relative to media's first timestamp. i.e.
 Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::Loaded` flag. You can call it in `prepare()` callback which is called when loaded or load failed.
 
 ### `void setState(PlaybackState value)`
-request a new state. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-state
+Request a new state. It's async and may take effect later. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-state
 
 `setState(State::Stopped)` only stops current media. Call `setNextMedia(nullptr, -1)` before stop to disable next media.
 

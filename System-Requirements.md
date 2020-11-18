@@ -6,9 +6,9 @@ sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files
 API level >= 16, i.e. android 4.1+
 
 ## iOS
-sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download)
+sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
-iOS >= 5.0
+iOS >= 5.0, arm64
 
 ## Windows Desktop
 sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download) or [mdk-sdk-windows-clang](https://sourceforge.net/projects/mdk-sdk/files/mdk-sdk-windows-clang.7z/download)
@@ -33,13 +33,13 @@ Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 
 ## macOS
-sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download)
+sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
-macOS 10.7+
+macOS 10.7+, x86_64 or arm64
 
 Optional:
-- X11(xquartz): test only
-- pulseaudio: test only
+- X11(xquartz): test only, x86_64 only
+- pulseaudio: test only, x86_64 only
 
 ## Linux Desktop, Raspberry Pi 64bit
 

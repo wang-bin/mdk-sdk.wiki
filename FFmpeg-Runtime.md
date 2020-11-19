@@ -27,7 +27,7 @@ file name: single ffmpeg library w/ version > single ffmpeg library w/o version 
 For example, on windows, mdk will search avutil like this: `ffmpeg-4.dll and ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg-4.dll and ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
 
 #### macOS
-Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg(libffmpeg.4.dylib) and standard ffmpeg 4.x libraries. Make sure ffmpeg libs are in mdk's rpath list(@loader_path, @loader_path/lib, @executable_path/../Frameworks, @loader_path/../lib, /usr/local/lib) so they will be automatically loaded, or you can [load manually](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime)
+Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg(libffmpeg.4.dylib) and standard ffmpeg 4.x libraries. Make sure ffmpeg libs are in mdk's rpath list(@loader_path/Libraries, @loader_path, @executable_path/../Frameworks, /usr/local/lib) so they will be automatically loaded, or you can [load manually](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime)
 
 
 ### Minimal Module Sets

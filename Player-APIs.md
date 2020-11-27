@@ -283,7 +283,7 @@ Set additional properties. Can be used to store user data, or change player beha
   Predefined properties are:
   - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
-  - "continue_at_end": do not stop playback when decode and render to end of stream. only setState(State::Stopped) can stop playback
+  - "continue_at_end": do not stop playback when decode and render to end of stream. Useful for timeline preview. only setState(State::Stopped) can stop playback
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

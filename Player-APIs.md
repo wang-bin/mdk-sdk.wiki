@@ -2,6 +2,10 @@ NOT FINISHED. SEE SDK HEADERS.
 
 Functions with callback(s) are async.
 
+### `void* javaVM(void* vm = nullptr)`
+Android only. Set a `JavaVM*` or get current value if `vm` is null.
+
+
 ### `void setMedia(const char* url)`
 Set a new media url. Current playback is not affected.
 

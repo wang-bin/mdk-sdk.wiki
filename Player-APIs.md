@@ -7,7 +7,11 @@ Android only. Set a `JavaVM*` or get current value if `vm` is null. Required by 
 
 
 ### `void setMedia(const char* url)`
-Set a new media url. Current playback is not affected.
+Set a new media url. Current playback is not affected. Supported protocols/schemes are:
+- FFmpeg protocols
+- Android: `content`, `android.resource`
+- iOS: `assets-library`
+- UWP/WinRT: `winrt`. It's a custom protocol, the url format is `winrt:IStorageItem@ADDRESS` and `winrt:IStorageFile@ADDRESS`, where `ADDRESS` is the object address, and the object needs to be alive before media loaded.
 
 ### `void setMedia(const char* url, MediaType type)`
 Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.

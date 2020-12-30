@@ -37,3 +37,5 @@
 |SWAPCHAIN_BUFFERS |  int  |    2    |   >1  | number of swapchain buffers |
 |USE_METADATA_PRIMARIES| int |  1    |   0/1 | use frame level mastering metadata if available |
 | GPU_TONE_MAP     |string | 2390    | 2390/hable | hdr tone map curve |
+|MIN_SEEK_FREQUENCY|  int  |    1    |   0/1 | enable frequently seek optimizations or not |
+| KEY_FRAMES_ONLY  |  int  |    0    |   0/1 | decode only key-frames or not |

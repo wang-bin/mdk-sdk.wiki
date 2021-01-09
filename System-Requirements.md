@@ -8,10 +8,10 @@ API level >= 16, i.e. android 4.1+
 ## iOS
 sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
-iOS >= 5.0, arm64
+iOS >= 8.0, arm64
 
 ## Windows Desktop
-sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download) or [mdk-sdk-windows-clang](https://sourceforge.net/projects/mdk-sdk/files/mdk-sdk-windows-clang.7z/download)
+sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download)
 
 Vista~Win10.
 
@@ -26,7 +26,7 @@ Optional:
 - cuda
 
 ## UWP
-sdk package: [mdk-sdk-windows-store.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-store.7z/download) or [mdk-sdk-uwp](https://sourceforge.net/projects/mdk-sdk/files/mdk-sdk-uwp.7z/download)
+sdk package: [mdk-sdk-uwp.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download)
 
 
 Optional:

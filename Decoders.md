@@ -7,7 +7,7 @@ Available builtin decoder names and properties are:
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: test only
-   - `drop`: 0, 1(default), 2, 3. control frame drop when seeking.
+   - `drop`: 0, 1(default), 2, 3. control frame drop in decoder
      - 0: never drop
      - 1: drop non-ref frames when seeking
      - 2: drop non-ref frames

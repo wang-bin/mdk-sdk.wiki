@@ -7,7 +7,11 @@ Available builtin decoder names and properties are:
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: test only
-   - `drop`: 0 or 1(default). control frame drop when seeking.
+   - `drop`: 0, 1(default), 2, 3. control frame drop when seeking.
+     - 0: never drop
+     - 1: drop non-ref frames when seeking
+     - 2: drop non-ref frames
+     - 3: only decode I-frames
    - `sw_fallback`: 0 or 1(default). fallback to sw dec if hw dec error occured
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on

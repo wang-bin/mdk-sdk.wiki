@@ -24,6 +24,7 @@ Available builtin decoder names and properties are:
      - 1: lock decoded buffers to be accessible for CPU.
      - 2: lock decoded buffers and copy to host memory. slowest.
    - `async`: can be 1(default) or 0. enable async decoding or not
+   - `hardware`: 0 or 1(default). enable hardware decoding(1) or not(0)
    - `realTime`: 0 or 1(default)
    - `threads`: number of decoding threads? I forgot my test results.
    - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`

@@ -1,5 +1,5 @@
 ## Video Decoders
-Decoders are selected by [`Player.setVideoDecoders()`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setvideodecodersconst-stdvectorstdstring-names).
+Decoders are selected by [`Player.setVideoDecoders()`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setvideodecodersconst-stdvectorstdstring-names), or `-c:v name` option for examples(glfwplay, mdkplay etc.)
 
 Available builtin decoder names and properties are:
 
@@ -18,7 +18,7 @@ Available builtin decoder names and properties are:
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
  - `VideoToolbox`: macOS and iOS hardware decoder(from ffmpeg).
     - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
- - `VT`: macOS and iOS hardware decoder. MDK's own implementation. Async mode(default) has better performance than VideoToolbox decoder in ffmpeg. Properties:
+ - `VT`: **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs(VP9) and output formats(10~16bit yuv 422/444). Properties:
    - `copy`: can be 0(default), 1 and 2.
      - 0: (default) no copy. best performance.
      - 1: lock decoded buffers to be accessible for CPU.
@@ -32,7 +32,7 @@ Available builtin decoder names and properties are:
     - `width`: desired output width in pixels
     - `height`: desired output height in pixels
 
- - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. **RECOMMENDED** for windows platforms. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
+ - **`MFT`**: **RECOMMENDED** for windows. Win32, UWP hardware and software decoder via Media Foundation. **MDK's own implementation**. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
    - `d3d`: can be 0, 9, 11.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
@@ -61,7 +61,7 @@ Available builtin decoder names and properties are:
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: cuda device index
- - `CUDA`: Win32 and linux hardware decoder for NVIDIA GPUs. MDK's own implementation. Properties:
+ - **`CUDA`**: Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
    - `surfaces`: (default=20) number of decoder surfaces
@@ -83,7 +83,7 @@ Available builtin decoder names and properties are:
  - `MediaCodec`: android hardware decoder(from ffmpeg)
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
- - `AMediaCodec`: android hardware decoder. MDK's own implementation. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
+ - **`AMediaCodec`**: **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available
      - 1: always use java API
@@ -99,7 +99,7 @@ Available builtin decoder names and properties are:
  - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
      - `copy`: 0(default) or 1
      - `threads`: number of decoding threads. 0: logical cpu cores+1
-- `mmal`: raspberry pi hardware decoder. MDK's own implementation. Properties:
+- **`mmal`**: raspberry pi hardware decoder. **MDK's own implementation**. Properties:
    - `copy`: 0(default), 1 or 2.
      - 0: decoded frame can be rendered without copy. Best performance
      - 1: decode into host memory.
@@ -111,6 +111,6 @@ Available builtin decoder names and properties are:
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
- - `CedarX`: sunxi hardware decoder.
+ - `CedarX`: sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
  - `V4L2M2M`: from ffmpeg.
  - `OMX`: NOT AVAILABLE for now

@@ -27,7 +27,10 @@ Available builtin decoder names and properties are:
    - `hardware`: 0 or 1(default). enable hardware decoding(1) or not(0)
    - `realTime`: 0 or 1(default)
    - `threads`: number of decoding threads? I forgot my test results.
-   - `format`: decoded frame pixel format. can be `nv12`(default and fastest), `p010le`, `rgba`, `uyvy422` and `yuv420p`
+   - `format`: decoded frame pixel format. default is the closest supported format(same chroma subsample size) of the optimal output, usually it's a semi-planar format, e.g. `nv12` for 8bit yuv 420, `p010le` for 10bit yuv 420. It also can be packed formats, e.g. uyvy422 for 8bit yuv 422. Some optimal formats are not supported in mdk, for example 10bit yuv422 is 'v216', mdk choose 'p210'. Apple silicon may produce r10g10b10a2 for 10bit yuv420 Y plane, mdk choose `p010le`.
+    - `hardware`: 0 or 1(default). enable hardware acceleration.
+    - `width`: desired output width in pixels
+    - `height`: desired output height in pixels
 
  - `MFT`: Win32, UWP hardware and software decoder via Media Foundation. **RECOMMENDED** for windows platforms. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
    - `d3d`: can be 0, 9, 11.

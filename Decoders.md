@@ -113,4 +113,8 @@ Available builtin decoder names and properties are:
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
  - `CedarX`: sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
  - `V4L2M2M`: from ffmpeg.
+ - `dav1d`: via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll for windows and libdav1d.so for android.
+    - `threads`: default 0(logical cores)
+    - `tile_threads`: tile threads. default is 0(`sqrt(threads)`)
+    - `frame_threads`: frame threads. default is 0(`threads/tile_threads`)
  - `OMX`: NOT AVAILABLE for now

@@ -138,6 +138,10 @@ Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk
 
 ### `setAudioDecoders(const std::vector<std::string>& names)`
 
+### `void setActiveTracks(MediaType type, const std::set<int>& tracks)`
+Enable given tracks of a type to decode and render. The first track of each type is active by default.
+- track: set of active track number, from 0~N. Invalid track numbers will be ignored. An empty set will disable all tracks of given type
+
 ### `void setTimeout(int64_t ms, std::function<bool(int64_t ms)> cb = nullptr)`
 - ms(default 10s): timeout value in milliseconds. Negative is infinit.
 - cb: callback to be invoked when time is out

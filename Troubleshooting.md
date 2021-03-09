@@ -1,3 +1,6 @@
+## Mosaic in rtsp
+Use FFmpeg decoder if occurs in other decoders
+
 ## qt quick example render incorrectly on macOS
 
 You may see video is upside down, and lots of qt errors

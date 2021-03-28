@@ -1,1 +1,1 @@
-Source code: https://github.com/wang-bin/swiftMDK
+Source code: https://github.com/wang-bin/mdkSwift

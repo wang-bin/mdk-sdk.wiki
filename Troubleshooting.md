@@ -1,3 +1,6 @@
+## Crash in Log Handler
+It's a known issue. The reason is unknown. You can `setLogHandler(nullptr)` to disable log completely.
+
 ## Mosaic in rtsp
 Use FFmpeg decoder if occurs in other decoders
 

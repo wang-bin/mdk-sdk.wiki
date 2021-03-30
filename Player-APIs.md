@@ -18,6 +18,8 @@ Set individual source for **type**, e.g. audio track file. If url is not empty, 
 
 If url is empty, use 'type' tracks in MediaType::Video url.
 
+A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example `some_url?mdkopt=avformat&fflags=+nobuffer` will set fflags option.
+
 TODO: default type is Unknown
 
 

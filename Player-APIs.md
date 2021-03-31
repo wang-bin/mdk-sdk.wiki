@@ -4,6 +4,7 @@ Functions with callback(s) are async.
 
 ### `void* javaVM(void* vm = nullptr)`
 _**Deprecated, use SetGlobalOption("jvm", vm) instead**_
+
 Android only. Set a `JavaVM*` or get current value if `vm` is null. Required by AMediaCodec, MediaCodec, AudioTrack and android IO.
 
 

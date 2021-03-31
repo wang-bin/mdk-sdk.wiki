@@ -3,7 +3,7 @@ NOT FINISHED. SEE SDK HEADERS.
 Functions with callback(s) are async.
 
 ### `void* javaVM(void* vm = nullptr)`
-_**Deprecated since 0.11.0, use SetGlobalOption("jvm", vm) instead**_
+_**Deprecated since 0.11.0, use [`SetGlobalOption("jvm", vm)`](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) instead**_
 
 Android only. Set a `JavaVM*` or get current value if `vm` is null. Required by AMediaCodec, MediaCodec, AudioTrack and android IO.
 
@@ -136,10 +136,10 @@ Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk
 - Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg"});`
 
 ### `void setVideoDecoders(const std::vector<std::string>& names)`
-_**Deprecated since 0.11.0, use `setDecoders(MediaType::Video, names)` instead**_
+_**Deprecated since 0.11.0, use [`setDecoders(MediaType::Video, names)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names) instead**_
 
 ### `setAudioDecoders(const std::vector<std::string>& names)`
-_**Deprecated since 0.11.0, use `setDecoders(MediaType::Audio, names)` instead**_
+_**Deprecated since 0.11.0, use [`setDecoders(MediaType::Audio, names)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names) instead**_
 
 ### `void setActiveTracks(MediaType type, const std::set<int>& tracks)`
 Enable given tracks of a type to decode and render. The first track of each type is active by default.

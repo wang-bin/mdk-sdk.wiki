@@ -1,5 +1,5 @@
 ## Video Decoders
-Decoders are selected by [`Player.setVideoDecoders()`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setvideodecodersconst-stdvectorstdstring-names), or `-c:v name` option for examples(glfwplay, mdkplay etc.)
+Decoders are selected by [`Player.setDecoders(MediaType::Video, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setvideodecodersconst-stdvectorstdstring-names), or `-c:v name` option for examples(glfwplay, mdkplay etc.)
 
 Available builtin decoder names and properties are:
 

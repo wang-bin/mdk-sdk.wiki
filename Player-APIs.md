@@ -121,26 +121,25 @@ Map a point from one coordinates to another. a frame must be rendered. coordinat
 - **x, y, z**: points to x/y/z coordinate of viewport or currently rendered video frame. z is not used.
 
 
-
-
-### `void setVideoDecoders(const std::vector<std::string>& names)`
-
-Try video decoders by name(case sensitive) in the given order and select it if works for current video. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.
+### `void setDecoders(MediaType type, const std::vector<std::string>& names)`
+Try decoders by name(case sensitive) in the given order and select it if works for current media. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.
 
 `names` can contain decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
 
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 
-
 #### Examples
-- Recommended decoders for win32: `player->setVideoDecoders({"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg"});`
-- Recommended decoders for linux desktop: `player->setVideoDecoders({"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
-- Recommended decoders for macOS and iOS: `player->setVideoDecoders({"VideoToolbox", "FFmpeg"});`
-- Recommended decoders for android: `player->setVideoDecoders({"AMediaCodec", "FFmpeg"});`
-- Recommended decoders for raspberry pi: `player->setVideoDecoders({"MMAL", "FFmpeg"});`
+- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg"});`
+- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
+- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VideoToolbox", "FFmpeg"});`
+- Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg"});`
+- Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg"});`
 
+### `void setVideoDecoders(const std::vector<std::string>& names)`
+_**Deprecated since 0.11.0, use `setDecoders(MediaType::Video, names)` instead**_
 
 ### `setAudioDecoders(const std::vector<std::string>& names)`
+_**Deprecated since 0.11.0, use `setDecoders(MediaType::Audio, names)` instead**_
 
 ### `void setActiveTracks(MediaType type, const std::set<int>& tracks)`
 Enable given tracks of a type to decode and render. The first track of each type is active by default.

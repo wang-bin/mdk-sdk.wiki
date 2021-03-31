@@ -81,9 +81,12 @@ See https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videoeffect
 
 ### `void setVideoSurfaceSize(int width, int height, void* vo_opaque = nullptr)`
 Window size, surface size or drawable size. Render callback(if exists) will be invoked if width and height > 0.
- 
+
+Usually for foreign contexts, i.e. not use `updateNativeSurface()`.
+
 If width or heigh < 0, corresponding video renderer (for vo_opaque) will be removed. But subsequence call with this vo_opaque will create renderer again. So it can be used before destroying the renderer.
 
+OpenGL: resources will never be released if setVideoSurfaceSize(-1, -1) is not called or not called in correct context.
 
 ### `void setVideoViewport(float x, float y, float w, float h, void* vo_opaque = nullptr)`
 The rectangular viewport where the scene will be drawn relative to surface viewport.

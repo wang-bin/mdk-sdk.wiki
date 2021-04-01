@@ -53,16 +53,6 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism
 
-### `CUDA`
-Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
-   - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
-   - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
-   - `surfaces`: (default=20) number of decoder surfaces
-   - `maxdelay`: (default=4) Max display queue delay. recommend is 2~4
-   - `lock`: (default=0) use cuvid lock or not
-   - `padding`: 0(default) or 1. Output has padding data.(test only)
-   - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
-
 ### `AMediaCodec`
 **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
@@ -77,6 +67,17 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `async`: can be 0 or 1(default).
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
+
+### `CUDA`
+Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
+   - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
+   - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
+   - `surfaces`: (default=20) number of decoder surfaces
+   - `maxdelay`: (default=4) Max display queue delay. recommend is 2~4
+   - `lock`: (default=0) use cuvid lock or not
+   - `padding`: 0(default) or 1. Output has padding data.(test only)
+   - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
+
 
 ### `VAAPI`
 Linux hardware decoder for intel and AMD GPUs(from ffmpeg)

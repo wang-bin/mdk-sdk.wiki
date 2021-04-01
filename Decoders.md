@@ -52,6 +52,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `nthandle`: 0(default) or 1. resource sharing via nthandle. (not confirmed)
    - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism
+   - `debug`: 0(default) or 1. enable d3d11 debug layer
 
 ### `AMediaCodec`
 **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:

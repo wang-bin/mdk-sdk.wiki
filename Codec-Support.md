@@ -12,10 +12,10 @@
 | MediaCodec(FFmpeg) |     Y      |     Y         |      Y      |     Y     |         |    Y    |        |   Y   |   Y   |       |
 |  VAAPI(FFmpeg)     |     Y      |     Y         |      Y      |     Y     |         |    Y    |    Y   |   Y   |   Y   |   Y   |
 |  VDPAU(FFmpeg)     |            |     Y         |      Y      |     Y     |         |    Y    |    Y   |   Y   |   Y   |   Y   |
-|   V4L2(FFmpeg)     |            |     Y         |      Y      |     Y     |         |    Y    |    Y   |   Y   |   Y   |       |
+| V4L2M2M(FFmpeg)    |            |     Y         |      Y      |     Y     |         |    Y    |    Y   |   Y   |   Y   |       |
 |   mmal             |            |               |             | Y(10bit)  |         |    Y    |    Y   |   Y   |   Y   |   Y   |
 |   MMAL(FFmpeg)     |            |               |             | Y(10bit)  |         |    Y    |    Y   |   Y   |   Y   |   Y   |
 |   CedarX           |            |               |             |     Y     |         |    Y    |    Y   |   Y   |   Y   |   Y   |
-
+|   QSV(FFmpeg)      |            |               |             |     Y     |         |         |        |       |       |   Y   |
 
 

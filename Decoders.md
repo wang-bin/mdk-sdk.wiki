@@ -52,21 +52,29 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `nthandle`: 0(default) or 1. resource sharing via nthandle. (not confirmed)
    - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism
- - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
+
+### D3D11
+Win32, UWP hardware decoder(from ffmpeg).
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: dxgi adaptor index
     - `debug`: debug layer
     - `shader_resource`: 0(default) or 1. set srv flags to AVD3D11VAFramesContext so can be used by renderer
- - `DXVA`: Win32 hardware decoder(from ffmpeg).
+
+### DXVA
+Win32 hardware decoder(from ffmpeg).
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: d3d9 adaptor index
- - `NVDEC`: Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
+
+### NVDEC
+Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: cuda device index
- - **`CUDA`**: Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
+
+### `CUDA`
+Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
    - `surfaces`: (default=20) number of decoder surfaces
@@ -74,21 +82,28 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `lock`: (default=0) use cuvid lock or not
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
- - `VAAPI`: linux hardware decoder for intel and AMD GPUs(from ffmpeg)
+
+### `VAAPI`
+Linux hardware decoder for intel and AMD GPUs(from ffmpeg)
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
- - `VDPAU`: linux hardware decoder for NVIDIA GPUs(from ffmpeg)
+
+### `VDPAU`
+Linux hardware decoder for NVIDIA GPUs(from ffmpeg)
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: `XOpenDisplay()` parameter
     - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
     - `kernel_driver`: NOT IMPLEMENTED
     - `driver`: NOT IMPLEMENTED
- - `MediaCodec`: android hardware decoder(from ffmpeg)
+
+### MediaCodec
+Android hardware decoder(from ffmpeg)
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
- - **`AMediaCodec`**: **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
+### `AMediaCodec`
+**RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available
      - 1: always use java API
@@ -101,10 +116,14 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `async`: can be 0 or 1(default).
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
- - `MMAL`: raspberry pi hardware decoder(from ffmpeg)
+
+### `MMAL`
+Raspberry pi hardware decoder(from ffmpeg)
      - `copy`: 0(default) or 1
      - `threads`: number of decoding threads. 0: logical cpu cores+1
-- **`mmal`**: raspberry pi hardware decoder. **MDK's own implementation**. Properties:
+
+### `mmal`
+Raspberry pi hardware decoder. **MDK's own implementation**. Properties:
    - `copy`: 0(default), 1 or 2.
      - 0: decoded frame can be rendered without copy. Best performance
      - 1: decode into host memory.
@@ -112,14 +131,21 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `format`: decoded pixel format name. Seems only `yuv420p` works.
    - `extra_in`: (default 10) extra input buffers
    - `extra_out`: (default 0) extra output buffers
- - `QSV`: Intel QuickSync (tested on windows) (from ffmpeg). Properties:
+
+### `QSV`
+Intel QuickSync (tested on windows) (from ffmpeg). Properties:
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
- - `CedarX`: sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
- - `V4L2M2M`: from ffmpeg.
- - `dav1d`: via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll for windows and libdav1d.so for android.
+
+### `CedarX`
+Sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
+
+### `V4L2M2M`
+From ffmpeg.
+
+### `dav1d`
+software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll for windows and libdav1d.so for android.
     - `threads`: default 0(logical cores)
     - `tile_threads`: tile threads. default is 0(`sqrt(threads)`)
     - `frame_threads`: frame threads. default is 0(`threads/tile_threads`)
- - `OMX`: NOT AVAILABLE for now

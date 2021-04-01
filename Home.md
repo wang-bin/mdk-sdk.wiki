@@ -61,6 +61,7 @@ https://github.com/wang-bin/mdk-sdk/wiki/TODO
 - swift: https://github.com/wang-bin/swiftMDK
 - Android java wrapper and example: https://github.com/wang-bin/mdk-android
 - MFT decoder module: https://github.com/wang-bin/mdk-mft
+- av1 decoder module: https://github.com/wang-bin/mdk-dav1d
 - sunxi decoder + renderer: https://github.com/wang-bin/mdk-sunxi
 - obs plugin: https://github.com/wang-bin/obs-mdk
 - examples for different platforms and gui toolkits: https://github.com/wang-bin/mdk-examples

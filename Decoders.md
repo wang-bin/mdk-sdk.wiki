@@ -137,19 +137,22 @@ Win32 hardware decoder(from ffmpeg).
 
 ### `QSV`
 Intel QuickSync (tested on windows) (from ffmpeg). Properties:
+
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
 
 ### NVDEC
 Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg).
+
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
     - `hwdevice`: cuda device index
 
 ### VideoToolbox
 macOS and iOS hardware decoder(from ffmpeg).
-    - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
+    
+- `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
 
 ### MediaCodec
 Android hardware decoder(from ffmpeg)

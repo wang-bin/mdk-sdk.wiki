@@ -47,6 +47,9 @@ Available builtin decoder names and properties are:
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`
    - `ignore_level`
+   - `nthandle`: 0(default) or 1. resource sharing via nthandle. (not confirmed)
+   - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`
+   - `shared`: 0 or 1(default). resource sharing via legacy mechanism
  - `D3D11`: Win32, UWP hardware decoder(from ffmpeg).
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
@@ -83,7 +86,7 @@ Available builtin decoder names and properties are:
  - `MediaCodec`: android hardware decoder(from ffmpeg)
     - `copy`: 0(default) or 1
     - `threads`: number of decoding threads. 0: logical cpu cores+1
- - **`AMediaCodec`**: **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both NDK(default if available) and java implementation. Supports async mode. (https://github.com/wang-bin/AND). Properties:
+ - **`AMediaCodec`**: **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available
      - 1: always use java API

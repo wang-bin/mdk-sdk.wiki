@@ -80,24 +80,24 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
 
 
 ### `VAAPI`
-Linux hardware decoder for intel and AMD GPUs(from ffmpeg)
-    - `copy`: 0(default) or 1
-    - `threads`: number of decoding threads. 0: logical cpu cores+1
-    - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
+Linux hardware decoder for intel and AMD GPUs(from ffmpeg). Properties:
+- `copy`: 0(default) or 1
+- `threads`: number of decoding threads. 0: logical cpu cores+1
+- `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
 
 ### `VDPAU`
-Linux hardware decoder for NVIDIA GPUs(from ffmpeg)
-    - `copy`: 0(default) or 1
-    - `threads`: number of decoding threads. 0: logical cpu cores+1
-    - `hwdevice`: `XOpenDisplay()` parameter
-    - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
-    - `kernel_driver`: NOT IMPLEMENTED
-    - `driver`: NOT IMPLEMENTED
+Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
+- `copy`: 0(default) or 1
+- `threads`: number of decoding threads. 0: logical cpu cores+1
+- `hwdevice`: `XOpenDisplay()` parameter
+- `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
+- `kernel_driver`: NOT IMPLEMENTED
+- `driver`: NOT IMPLEMENTED
 
 ### `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:
-     - `copy`: 0(default) or 1
-     - `threads`: number of decoding threads. 0: logical cpu cores+1
+ - `copy`: 0(default) or 1
+ - `threads`: number of decoding threads. 0: logical cpu cores+1
 
 ### `mmal`
 Raspberry pi hardware decoder. **MDK's own implementation**. Properties:
@@ -154,5 +154,5 @@ macOS and iOS hardware decoder(from ffmpeg).
 
 ### MediaCodec
 Android hardware decoder(from ffmpeg) Properties:
-    - `copy`: 0(default) or 1
-    - `threads`: number of decoding threads. 0: logical cpu cores+1
+- `copy`: 0(default) or 1
+- `threads`: number of decoding threads. 0: logical cpu cores+1

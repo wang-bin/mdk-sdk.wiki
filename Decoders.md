@@ -19,7 +19,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
 
 ### `VT`
-**RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs(**VP9 and H264 10bit on M1, ProRes**) and output formats(10~16bit yuv 422/444). Properties:
+**RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+** and **H264 10bit on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:
    - `copy`: can be 0(default), 1 and 2.
      - 0: (default) no copy. best performance.
      - 1: lock decoded buffers to be accessible for CPU.

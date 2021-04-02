@@ -7,18 +7,22 @@
 [Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md)
 
 ## Features
+
 - Simple and powerful API set
 - Cross platform: Windows, UWP, Linux, macOS, Android, iOS, Raspberry Pi
-- Hardware accelerated decoding and 0-copy GPU rendering for all platforms
-- OpenGL, D3D11, Vulkan and Metal rendering w/ or w/o user provided context
-- Integrated with any gui toolkits or apps via OpenGL, D3D11, Vulkan and Metal (OBS, Qt, SDL, glfw, SFML etc.) easily
+- [Hardware accelerated decoders](https://github.com/wang-bin/mdk-sdk/wiki/Decoders)
+- 0-copy GPU rendering for all platforms and all renderers(Vulkan is WIP.)
+- [Dynamic OpenGL](https://github.com/wang-bin/mdk-sdk/wiki/OpenGL-Support-Matrix)
+- [OpenGL, D3D11, Vulkan and Metal rendering w/ or w/o user provided context](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
+- Integrated with any platform native ui apps, gui toolkits or other apps via OpenGL, D3D11, Vulkan and Metal ([OBS](https://github.com/wang-bin/obs-mdk), Qt, SDL, glfw, SFML etc.) easily
 - Seamless/Gapless media and bitrate switch for any media
 - HDR rendering in GPU
 - Optimized Continuous seeking. As fast as mpv, but much lower cpu, memory and gpu load. Suitable for timeline preview
 - Smart FFmpeg runtime. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime
 
 ## [API Levels](https://github.com/wang-bin/mdk-sdk/wiki/%E9%80%9A%E7%94%A8ABI%E7%9A%84CPP%E5%BA%93API%E8%AE%BE%E8%AE%A1)
-- ABI level APIs(not public): the implementation, in abi namespace. depends on c++ abi. build and runtime abi must be matched.
+
+- ABI level APIs(not public): the implementation, in abi namespace. depends on c++ abi. build and runtime abi must be matched. Used internally and for plugins.
 - C APIs: No C++ ABI restriction.
 - C++ APIs: a header only thin wrapper for C APIs. No C++ ABI restriction. No user code change to switch between ABI level APIs and C++ APIs.
 
@@ -27,6 +31,7 @@
 ## Install
 
 ### CMake
+
 ```
 	include(mdk-sdk-dir/lib/cmake/FindMDK.cmake)
 	target_link_libraries(your_target PRIVATE mdk)
@@ -37,6 +42,10 @@
 > For macOS and iOS
 
 ` pod 'mdk'`
+
+Optionally you can use [mdk.xcframework](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+
+If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with content `[ -n "$CODE_SIGN_IDENTITY" ] && find "$BUILT_PRODUCTS_DIR" -depth -name "libffmpeg*.dylib" -exec codesign -i mdk.framework.ffmpeg -f -vvvv -s"${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements,flags {} \;`
 
 ### Nuget
 
@@ -58,7 +67,8 @@ https://github.com/wang-bin/mdk-sdk/wiki/TODO
 
 
 ## Open Source Modules and Examples
-- swift: https://github.com/wang-bin/swiftMDK
+
+- swift: https://github.com/wang-bin/mdkSwift
 - Android java wrapper and example: https://github.com/wang-bin/mdk-android
 - MFT decoder module: https://github.com/wang-bin/mdk-mft
 - av1 decoder module: https://github.com/wang-bin/mdk-dav1d
@@ -84,6 +94,7 @@ https://github.com/wang-bin/mdk-sdk/wiki/TODO
 
 
 ## License
+
 - Use for free: make sure your sdk is updated, otherwise you may see an QR image in the last frame. sdk will be released every month.
 - Free for GPL softwares, opensource projects, QtAV donors and contributors, no commercial softwares: you can acquire a key from me.
 - Commercial license: a key for an app for a single platform or multiple platforms.

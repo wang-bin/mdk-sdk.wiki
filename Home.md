@@ -1,8 +1,12 @@
-## MDK: Multimedia Development Kit
+[![Build status github](https://github.com/wang-bin/mdk-sdk/workflows/Build/badge.svg)](https://github.com/wang-bin/mdk-sdk/actions)
 
-### [Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md)
+[![Build Status](https://dev.azure.com/kb137035/mdk/_apis/build/status/mdk-CI-yaml?branchName=master)](https://dev.azure.com/kb137035/mdk/_build/latest?definitionId=2&branchName=master)
 
-### Features
+**Download **[Nightly Build SDK](https://sourceforge.net/projects/mdk-sdk/files/nightly/)
+
+[Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md)
+
+## Features
 
 - [Simple and powerful API set](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs)
 - [Cross platform: Windows, UWP, Linux, macOS, Android, iOS, Raspberry Pi](https://github.com/wang-bin/mdk-sdk/wiki/System-Requirements)
@@ -16,60 +20,68 @@
 - Optimized Continuous seeking. As fast as mpv, but much lower cpu, memory and gpu load. Suitable for timeline preview
 - [Smart FFmpeg runtime](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime)
 
-## About SDK for Windows Desktop & UWP
+## [API Levels](https://github.com/wang-bin/mdk-sdk/wiki/%E9%80%9A%E7%94%A8ABI%E7%9A%84CPP%E5%BA%93API%E8%AE%BE%E8%AE%A1)
 
-SDK is built by clang-cl 12.0 + lld with
+- ABI level APIs(not public): the implementation, in abi namespace. depends on c++ abi. build and runtime abi must be matched. Used internally and for plugins.
+- C APIs: No C++ ABI restriction.
+- C++ APIs: a header only thin wrapper for C APIs. No C++ ABI restriction. No user code change to switch between ABI level APIs and C++ APIs.
 
--  [FFmpeg master](https://sourceforge.net/projects/avbuild/files/windows-desktop/ffmpeg-master-windows-desktop-clang-lite.tar.xz/download)
--  Windows SDK 10.0.19041.0
--  MSVC CRT 14.28.29333
 
-SDK can be used by any C or C++11 compiler, e.g. vs2015, vs2019, mingw g++, clang
 
-### [Runtime Requirements](https://github.com/wang-bin/mdk-sdk/wiki/System-Requirements#windows-desktop)
+## Install
 
-- Vista+
-- ucrt, vc140+ runtime
-
-Optional:
-
-- libEGL.dll, libGLESv2.dll, D3DCompiler_47/43.dll. Qt apps can use qt's dlls
-
-### [Supported Graphics APIs:](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
-
-- D3D11: recommended
-- [OpenGL(No UWP)](https://github.com/wang-bin/mdk-sdk/wiki/OpenGL-Support-Matrix): via WGL. The default if EGL runtime is not found.
-- [OpenGL ES2/3](https://github.com/wang-bin/mdk-sdk/wiki/OpenGL-Support-Matrix): via ANGLE or others. The default if EGL runtime is found.
-- Vulkan(No UWP)
-
-### [Supported Decoders:](https://github.com/wang-bin/mdk-sdk/wiki/Decoders)
-
-- [FFmpeg](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#ffmpeg). options: threads=N. e.g. -c:v FFmpeg. -c:v FFmpeg:threads=4
-- [MFT](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#mft). options: d3d=0/9/11, pool=0/1. e.g. -c:v MFT(software), -c:v MFT:d3d=11(hardware).
-- [CUDA](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#cuda)(No UWP)
-- [D3D11](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#d3d11): via FFmpeg
-- [DXVA](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#dxva)(No UWP): via FFmpeg
-- [NVDEC](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#nvdec)(No UWP): via FFmpeg
-- CUVID(No UWP): via FFmpeg
-- [QSV](https://github.com/wang-bin/mdk-sdk/wiki/Decoders#qsv)(No UWP): via FFmpeg
-
-[Codec Support Details](https://github.com/wang-bin/mdk-sdk/wiki/Codec-Support)
-
-### Use in CMake Projects
+### CMake
 
 ```
 	include(mdk-sdk-dir/lib/cmake/FindMDK.cmake)
 	target_link_libraries(your_target PRIVATE mdk)
 ```
 
+### CocoaPods
 
-## Source code:
+> For macOS and iOS
 
-- [some examples using mdk sdk](https://github.com/wang-bin/mdk-examples)
-- [OBS Studio plugin](https://github.com/wang-bin/obs-mdk)
-- [QtMultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
-- [MFT decoder module](https://github.com/wang-bin/mdk-mft)
-- [dav1d decoder module](https://github.com/wang-bin/mdk-dav1d)
+` pod 'mdk'`
+
+Optionally you can use [mdk.xcframework](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+
+If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with content `[ -n "$CODE_SIGN_IDENTITY" ] && find "$BUILT_PRODUCTS_DIR" -depth -name "libffmpeg*.dylib" -exec codesign -i mdk.framework.ffmpeg -f -vvvv -s"${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements,flags {} \;`
+
+### Nuget
+
+Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for both Windows desktop and UWP
+
+
+
+# Documents
+
+- [wiki](https://github.com/wang-bin/mdk-sdk/wiki)
+- sdk headers
+
+
+
+## TODO:
+
+https://github.com/wang-bin/mdk-sdk/wiki/TODO
+
+
+
+## Open Source Modules and Examples
+
+- swift: https://github.com/wang-bin/mdkSwift
+- Android java wrapper and example: https://github.com/wang-bin/mdk-android
+- MFT decoder module: https://github.com/wang-bin/mdk-mft
+- av1 decoder module: https://github.com/wang-bin/mdk-dav1d
+- sunxi decoder + renderer: https://github.com/wang-bin/mdk-sunxi
+- obs plugin: https://github.com/wang-bin/obs-mdk
+- examples for different platforms and gui toolkits: https://github.com/wang-bin/mdk-examples
+- as a qtmultimedia plugin: https://github.com/wang-bin/qtmultimedia-plugins-mdk
+- GFX surface: https://github.com/wang-bin/ugs
+- Java support: https://github.com/wang-bin/JMI
+- Android APIs in C++: https://github.com/wang-bin/AND
+- C++ TLS: https://github.com/wang-bin/ThreadLocal
+- C++ compatibility layer: https://github.com/wang-bin/cppcompat
+- cmake: https://github.com/wang-bin/cmake-tools
 
 ## Users
 
@@ -81,5 +93,8 @@ Optional:
 
 
 
-Copyright (c) 2016-2021 WangBin(the author of QtAV) <wbsecg1 at gmail.com>
-Free for opensource softwares, non-commercial softwares, QtAV donors and contributors.
+## License
+
+- Use for free: make sure your sdk is updated, otherwise you may see an QR image in the last frame. sdk will be released every month.
+- Free for GPL softwares, opensource projects, QtAV donors and contributors, no commercial softwares: you can acquire a key from me.
+- Commercial license: a key for an app for a single platform or multiple platforms.

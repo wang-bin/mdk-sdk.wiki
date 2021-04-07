@@ -254,12 +254,16 @@ Set custom sync callback as clock
 using SnapshotCallback = std::function<std::string(SnapshotRequest*, double frameTime)>;
 ```
 
-Take a snapshot from current renderer. The result is in bgra format, or null on failure. An [`MediaEvent`](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-mediaevent) may be fired. see 
+Take a snapshot from current renderer. The result is in bgra format, or null on failure. An [`MediaEvent`](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-mediaevent) may be fired.
 
 When `snapshot()` is called, redraw is scheduled for `vo_opaque`'s renderer, then renderer will take a snapshot in rendering thread. So for a foreign context, if renderer's surface/window/widget is invisible or minimized, snapshot may do nothing because of system or gui toolkit painting optimization.
 
+If no on-screen renderer, an offscreen OpenGL(or other RenderAPI) context is required, and `setRenderCallback()` must schedule a task to call `renderVideo()` in the offscreen context.
+
 - **request**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#struct-snapshotrequest
 - **cb**: the callback called when video frame is captured, with result request and captured frame time. return a file path to save as file, or empty to do nothing
+
+> BUG: to capture the first frame, must call snapshot() twice because there is no frame rendered when the 1st snapshot is called
 
 
 ### `void record(const char* url = nullptr, const char* format = nullptr)`

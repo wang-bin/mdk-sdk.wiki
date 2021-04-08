@@ -134,7 +134,7 @@ Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk
 #### Examples
 - Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg"});`
 - Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
-- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VideoToolbox", "FFmpeg"});`
+- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "FFmpeg"});`
 - Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg"});`
 - Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg"});`
 

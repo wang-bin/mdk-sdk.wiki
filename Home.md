@@ -59,23 +59,28 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 
 
-## Open Source Modules and Examples
-
-- [mdk license generator and validator](https://github.com/wang-bin/appkey)
-- [swift binding](https://github.com/wang-bin/mdkSwift)
+## Open Source
+### Modules and Dependencies
+- [License generator and validator](https://github.com/wang-bin/appkey)
 - [Android java wrapper and example](https://github.com/wang-bin/mdk-android)
 - [MediaFoundation decoder module](https://github.com/wang-bin/mdk-mft)
 - [av1 software decoder module](https://github.com/wang-bin/mdk-dav1d)
 - [sunxi decoder + renderer](https://github.com/wang-bin/mdk-sunxi)
-- [obs video source plugin](https://github.com/wang-bin/obs-mdk)
-- [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)
-- [as a qtmultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
 - [GFX surface and render loop](https://github.com/wang-bin/ugs)
 - [Java support](https://github.com/wang-bin/JMI)
 - [Android java and jni APIs in C++](https://github.com/wang-bin/AND)
 - [C++ TLS](https://github.com/wang-bin/ThreadLocal)
 - [C++ compatibility layer](https://github.com/wang-bin/cppcompat)
 - [cmake tools](https://github.com/wang-bin/cmake-tools)
+
+### Examples and Plugins for Other Frameworks
+- [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)
+- [Swift player for macOS](https://github.com/wang-bin/SPV)
+- [obs-studio video source plugin](https://github.com/wang-bin/obs-mdk)
+- [as a qtmultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
+
+### Language Bindings
+- [swift binding](https://github.com/wang-bin/mdkSwift)
 
 ## Users
 

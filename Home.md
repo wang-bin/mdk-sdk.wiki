@@ -2,7 +2,7 @@
 
 [![Build Status](https://dev.azure.com/kb137035/mdk/_apis/build/status/mdk-CI-yaml?branchName=master)](https://dev.azure.com/kb137035/mdk/_build/latest?definitionId=2&branchName=master)
 
-**Download **[Nightly Build SDK](https://sourceforge.net/projects/mdk-sdk/files/nightly/)
+**Download** [Nightly Build SDK](https://sourceforge.net/projects/mdk-sdk/files/nightly/)
 
 [Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md)
 

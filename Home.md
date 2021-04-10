@@ -52,7 +52,6 @@ If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with conten
 Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for both Windows desktop and UWP
 
 
-
 # Documents
 
 - [wiki](https://github.com/wang-bin/mdk-sdk/wiki)
@@ -60,28 +59,23 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 
 
-## TODO:
-
-https://github.com/wang-bin/mdk-sdk/wiki/TODO
-
-
-
 ## Open Source Modules and Examples
 
-- swift: https://github.com/wang-bin/mdkSwift
-- Android java wrapper and example: https://github.com/wang-bin/mdk-android
-- MFT decoder module: https://github.com/wang-bin/mdk-mft
-- av1 decoder module: https://github.com/wang-bin/mdk-dav1d
-- sunxi decoder + renderer: https://github.com/wang-bin/mdk-sunxi
-- obs plugin: https://github.com/wang-bin/obs-mdk
-- examples for different platforms and gui toolkits: https://github.com/wang-bin/mdk-examples
-- as a qtmultimedia plugin: https://github.com/wang-bin/qtmultimedia-plugins-mdk
-- GFX surface: https://github.com/wang-bin/ugs
-- Java support: https://github.com/wang-bin/JMI
-- Android APIs in C++: https://github.com/wang-bin/AND
-- C++ TLS: https://github.com/wang-bin/ThreadLocal
-- C++ compatibility layer: https://github.com/wang-bin/cppcompat
-- cmake: https://github.com/wang-bin/cmake-tools
+- [mdk license generator and validator](https://github.com/wang-bin/appkey)
+- [swift binding](https://github.com/wang-bin/mdkSwift)
+- [Android java wrapper and example](https://github.com/wang-bin/mdk-android)
+- [MediaFoundation decoder module](https://github.com/wang-bin/mdk-mft)
+- [av1 software decoder module](https://github.com/wang-bin/mdk-dav1d)
+- [sunxi decoder + renderer](https://github.com/wang-bin/mdk-sunxi)
+- [obs video source plugin](https://github.com/wang-bin/obs-mdk)
+- [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)
+- [as a qtmultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
+- [GFX surface and render loop](https://github.com/wang-bin/ugs)
+- [Java support](https://github.com/wang-bin/JMI)
+- [Android java and jni APIs in C++](https://github.com/wang-bin/AND)
+- [C++ TLS](https://github.com/wang-bin/ThreadLocal)
+- [C++ compatibility layer](https://github.com/wang-bin/cppcompat)
+- [cmake tools](https://github.com/wang-bin/cmake-tools)
 
 ## Users
 
@@ -96,5 +90,7 @@ https://github.com/wang-bin/mdk-sdk/wiki/TODO
 ## License
 
 - Use for free: make sure your sdk is updated, otherwise you may see an QR image in the last frame. sdk will be released every month.
-- Free for GPL softwares, opensource projects, QtAV donors and contributors, no commercial softwares: you can acquire a key from me.
+- Free for opensource projects, QtAV donors and contributors, non-commercial softwares: you can acquire a key from me.
 - Commercial license: a key for an app for a single platform or multiple platforms.
+
+License key generator and validator is [open source](https://github.com/wang-bin/appkey)

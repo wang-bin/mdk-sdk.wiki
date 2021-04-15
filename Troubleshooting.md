@@ -1,3 +1,7 @@
+## Crash on Linux
+You may need to install libvdpau1 because libffmpeg.so.4 in sdk depends on it. Or you can delete libffmpeg.so.4 and use system ffmpeg
+
+
 ## Crash in Log Handler
 It's a known issue. The reason is unknown. You can `setLogHandler(nullptr)` to disable log completely.
 

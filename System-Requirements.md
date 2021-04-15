@@ -58,7 +58,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
 Optional:
 - libegl1-mesa: egl context
-- libvdpau1: vdpau rendering. (and required by ffmpeg decoder)
+- **libvdpau1: vdpau rendering. (and required by ffmpeg decoder)**
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1
 - libpulse0

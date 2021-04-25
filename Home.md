@@ -92,6 +92,9 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 [金嵘达科技](http://www.kingroda.com)
 
+[爱玩宝](https://www.aiwanbao.com)
+
+
 
 
 ## License

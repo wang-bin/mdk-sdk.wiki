@@ -90,6 +90,8 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 <a href="https://sureyyasoft.com"><img class="logo" src="http://sureyyasoft.com/images/s_images/logo_title.png"  height=70 alt="SureyyaSoft"></a>
 [![Flyability](https://www.flyability.com/hs-fs/hubfs/Brand_Identity/Flyability%20Logo%20Package/2%20-%20Horizontal/flyability_logo_horizontal_color_trimmed-1.png)](https://www.flyability.com)
 
+[金嵘达科技](http://www.kingroda.com)
+
 
 
 ## License

@@ -1,6 +1,8 @@
 ## Video Decoders
 Decoders are selected by [`Player.setDecoders(MediaType::Video, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:v name` option for examples(glfwplay, mdkplay etc.)
 
+To test decoder performance, use [DecodeFps](https://github.com/wang-bin/mdk-examples/blob/master/Native/DecodeFps.cpp) program in sdk package.
+
 Available builtin decoder names and properties are:
 
  ### `FFmpeg`

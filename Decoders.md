@@ -18,6 +18,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `sw_fallback`: 0 or 1(default). fallback to sw dec if hw dec error occured
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
+   - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode.
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
 
 ### `VT`

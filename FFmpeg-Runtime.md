@@ -2,6 +2,7 @@ FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and softw
 
 1. Reduce the whole size. If FFmpeg exists in system, for example linux distributions, or already used somewhere else in your app, then the existing ffmpeg runtime can be reused. The size of app can be decreased considerably, from 5M to 40M.
 2. SDK can be used on more platforms. Linux library versioning and symbol versioning are not friendly to developers to make softwares compatible on different distributions. FFmpeg hardware accelerated codec VA-API depends on libva, whose major version changed before. On ubuntu 16.04 LTS, it's libva.so.1, but on 18.04 LTS, it becomes libva.so.2. So to support both OSes, there must be 2 mdk-avglue binaries. If ffmpeg is loaded at runtime, user can decide to build ffmpeg against each OS.
+3. Support different Abi incompatible major versions(since 0.12.0). Both FFmpeg 4.x and 5.x Abi are supported. The build version is loaded by default, and will try alternative version if failed.
 
 
 ### Select FFmpeg Runtime
@@ -22,9 +23,12 @@ Once ffmpeg is loaded, `SetGlobalOption(key, value)` can be called again if you 
 If ffmpeg any module is not set manually by environment vars or `SetGlobalOption(key, value)`, it's searched in the following order
 
 dir: current mdk module dir > mdk framework dir(apple) > system default search dir
-file name: single ffmpeg library w/ version > single ffmpeg library w/o version > ffmpeg modules w/ version > ffmpeg modules w/o version(last)
+file name(before 0.12.0): single ffmpeg library w/ version > single ffmpeg library w/o version > ffmpeg module w/ version > ffmpeg modules w/o version(last)
+file name(since 0.12.0): in each dir load single ffmpeg library > ffmpeg module library, library version is build version > alternative version > no version. iterate dirs first.
 
-For example, on windows, mdk will search avutil like this: `ffmpeg-4.dll and ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg-4.dll and ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
+For example, on windows, mdk will search avutil like this
+- before 0.12.0: `ffmpeg-4.dll and ffmpeg.dll in mdk.dll dir=>avutil-56.dll in mdk.dll dir=>ffmpeg-4.dll and ffmpeg.dll in %PATH%=>avutil-56.dll in %PATH%=>avutil.dll in mdk.dll dir=> avutil.dll in %PATH%`
+- since 0.12.0(if build against ffmpeg 4.x headers): `ffmpeg-4.dll in mdk.dll dir`=>`avutil-56.dll in mdk.dll dir`=>`ffmpeg-5.dll in mdk.dll dir`=>`avutil-57.dll in mdk.dll dir`=>`ffmpeg.dll in mdk.dll dir`=>`avutil.dll in mdk.dll dir`
 
 #### macOS
 Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg(libffmpeg.4.dylib) and standard ffmpeg 4.x libraries. Make sure ffmpeg libs are in mdk's rpath list(@loader_path/Libraries, @loader_path, @executable_path/../Frameworks, /usr/local/lib) so they will be automatically loaded, or you can [load manually](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime)

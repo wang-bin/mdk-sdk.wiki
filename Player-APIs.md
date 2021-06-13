@@ -67,8 +67,11 @@ Get buffered undecoded data duration and size.
 - **bytes**: buffered bytes
 - return: buffered data(packets) duration in milliseconds
 
-### `void setVolume(float value)`
-- **value**: >=0. 1.0 is original volume.
+### `void setVolume(float value, int channel = -1)`
+Set audio volume level
+- **value**: linear volume level, >=0. 1.0 is source volume
+- **channel**: channel number, int value of AudioFormat::Channel, -1 for all channels. The same as ms log2(SpeakerPosition), see https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ksmedia/ns-ksmedia-ksaudio_channel_config#remarks
+
 
 ### `void setMute(bool value = true)`
 mute or not

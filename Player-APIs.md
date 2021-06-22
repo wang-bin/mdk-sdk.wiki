@@ -72,6 +72,12 @@ Set audio volume level
 - **value**: linear volume level, >=0. 1.0 is source volume
 - **channel**: channel number, int value of AudioFormat::Channel, -1 for all channels. The same as ms log2(SpeakerPosition), see https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ksmedia/ns-ksmedia-ksaudio_channel_config#remarks
 
+#### Examples
+- play left channel only:
+```
+    player.setVolume(0);
+    player.setVolume(1.0f, 0);
+```
 
 ### `void setMute(bool value = true)`
 mute or not

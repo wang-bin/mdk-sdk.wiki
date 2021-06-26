@@ -11,7 +11,7 @@ sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files
 iOS >= 8.0, arm64
 
 ## Windows Desktop
-sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download)
+sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download), [mdk-sdk-windows-desktop-vs2019.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download))
 
 Vista~Win10.
 
@@ -26,7 +26,7 @@ Optional:
 - cuda
 
 ## UWP
-sdk package: [mdk-sdk-uwp.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download)
+sdk package: [mdk-sdk-uwp.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[mdk-sdk-uwp-vs2019.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download)
 
 
 Optional:
@@ -38,6 +38,7 @@ sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/fil
 macOS 10.7+, x86_64 or arm64
 
 Optional:
+- MoltenVK or Vulkan SDK
 - X11(xquartz): test only, x86_64 only
 - pulseaudio: test only, x86_64 only
 

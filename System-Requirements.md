@@ -24,6 +24,7 @@ They can also be installed via install.bat in mdk-sdk
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - cuda
+- vulkan
 
 ## UWP
 sdk package: [mdk-sdk-uwp.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[mdk-sdk-uwp-vs2019.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download)

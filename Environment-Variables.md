@@ -39,3 +39,4 @@
 | GPU_TONE_MAP     |string | 2390    | 2390/hable | hdr tone map curve |
 |MIN_SEEK_FREQUENCY|  int  |    1    |   0/1 | enable frequently seek optimizations or not |
 | KEY_FRAMES_ONLY  |  int  |    0    |   0/1 | decode only key-frames or not |
+| D3D_SYNC         |string |  fence  |fence,map,query,none| d3d11 resource sync |

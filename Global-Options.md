@@ -8,6 +8,6 @@
 | ${avmodule}, e.g. avcodec |void*       |       |            |handle of ffmpeg module type(void*). See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | avformat             |string      |key1=val1:key2=val2...|   | avformat module options, for example "fflags=nobuffer:analyzeduration=1000000" |
 |videoout.clear_on_stop| int, bool  |        | true        | clear renderer if stopped by user |
-|"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` for android             |
+|"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` **Required by android**             |
 |"ffmpeg.configuration"|const char* |       |             | Get only. The most recent loaded ffmpeg module configuration |
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |

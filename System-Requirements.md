@@ -11,7 +11,7 @@ sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files
 iOS >= 8.0, arm64
 
 ## Windows Desktop
-sdk package: [mdk-sdk-windows-desktop.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download), [mdk-sdk-windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
+sdk package: [windows-desktop-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download), [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
 Vista~Win10.
 
@@ -27,7 +27,7 @@ Optional:
 - vulkan
 
 ## UWP
-sdk package: [mdk-sdk-uwp.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[mdk-sdk-uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
+sdk package: [uwp-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
 
 
 Optional:

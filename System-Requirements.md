@@ -36,7 +36,7 @@ Optional:
 ## macOS
 sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
-macOS 10.7+, x86_64 or arm64
+x86_64 macOS 10.9+, arm64 macOS 11.0+
 
 Optional:
 - MoltenVK or Vulkan SDK

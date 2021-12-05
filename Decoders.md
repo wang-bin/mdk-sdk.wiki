@@ -71,6 +71,10 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `async`: can be 0 or 1(default).
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
+   - `dv`: use dolby vision decoder for dolby vision videos. can be 0, 1(default) or -1. 
+     - 0: do not use dolby vision decoder
+     - 1: use dolby vision decoder for profiles not backward compatible if necessary
+     - -1: always use dolby vision decoder to process color
 
 ### `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:

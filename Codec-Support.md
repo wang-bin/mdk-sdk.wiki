@@ -1,6 +1,6 @@
 |    Decoder\Codec   |    AV1     |     VP9       |     HEVC    |      H264      | ProRes  |   VP8   |  VC1  |  MPEG4 | MPEG2 | MJPEG |
 |--------------------|------------|---------------|-------------|----------------|---------|---------|--------|-------|-------|-------|
-|   VT               |            |   Y(macOS11)  | Y(+gbrp<sup>[1]</sup> M1) |Y(10bit+gbrp<sup>[1]</sup> M1)|   Y     |         |        |       |   Y   |   Y   |
+|   VT               |            |   Y(macOS11)  | Y(+gbrp<sup>[1]</sup> M1+alpha<sup>[2]</sup>) |Y(10bit+gbrp<sup>[1]</sup> M1)|   Y     |         |        |       |   Y   |   Y   |
 |VideoToolbox(FFmpeg)|            |               |      Y      |        Y       |         |         |        |   Y   |   Y   |       |
 |   MFT              |Y(extension)|     Y         | Y(extension)|        Y       |         |    Y    |    Y   |       |   Y   |   ?   |
 |   D3D11            |     Y      |     Y         |      Y      |        Y       |         |         |    Y   |       |   Y   |       |
@@ -20,3 +20,4 @@
 
 
 - [1] planar RGB format
+- [2] manually enable hevc alpha channel decoding via `VT` property `alpha=1`

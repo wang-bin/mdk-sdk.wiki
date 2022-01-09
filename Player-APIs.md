@@ -8,6 +8,14 @@ _**Deprecated since 0.11.0, use [`SetGlobalOption("jvm", vm)`](https://github.co
 Android only. Set a `JavaVM*` or get current value if `vm` is null. **Required by android** to use AMediaCodec, MediaCodec, AudioTrack and android IO.
 
 
+### `static void foreignGLContextDestroyed()`
+
+  Release GL resources bound to the context.
+  - MUST be called when a foreign OpenGL context previously used is being destroyed and player object is already destroyed. The context MUST be current.
+  - If player object is still alive, setVideoSurfaceSize(-1, -1, ...) is preferred.
+  - If forget to call both foreignGLContextDestroyed() and setVideoSurfaceSize(-1, -1, ...) in the context, resources will be released in the next draw in the same context.
+     But the context may be destroyed later, then resource will never be released
+
 ### `void setMedia(const char* url)`
 Set a new media url. Current playback is not affected. Supported protocols/schemes are:
 - FFmpeg protocols
@@ -95,7 +103,8 @@ Usually for foreign contexts, i.e. not use `updateNativeSurface()`.
 
 If width or heigh < 0, corresponding video renderer (for vo_opaque) will be removed. But subsequence call with this vo_opaque will create renderer again. So it can be used before destroying the renderer.
 
-OpenGL: resources will never be released if setVideoSurfaceSize(-1, -1) is not called or not called in correct context.
+OpenGL: resources must be released by setVideoSurfaceSize(-1, -1, ...) in a correct context. If player is destroyed before context, MUST call Player::foreignGLContextDestroyed() when destroying the context.
+
 
 ### `void setVideoViewport(float x, float y, float w, float h, void* vo_opaque = nullptr)`
 The rectangular viewport where the scene will be drawn relative to surface viewport.

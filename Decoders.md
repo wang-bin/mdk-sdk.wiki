@@ -125,7 +125,7 @@ Sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UM
 From ffmpeg.
 
 ### `dav1d`
-software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll for windows and libdav1d.so for android. Properties:
+software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll(download from https://code.videolan.org/videolan/dav1d/-/pipelines) for windows and libdav1d.so for android. Properties:
 - `threads`: default 0(logical cores)
 - `tile_threads`: tile threads. default is 0(`sqrt(threads)`)
 - `frame_threads`: frame threads. default is 0(`threads/tile_threads`)

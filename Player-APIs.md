@@ -144,9 +144,12 @@ Map a point from one coordinates to another. a frame must be rendered. coordinat
 
 ### `void setPointMap(const float* videoRoi, const float* viewRoi = nullptr, int count = 2, void* vo_opaque = nullptr)`
 Set points of region of interest. Can be called on any thread.
-- **videoRoi**: array of 2d point (x, y) in video frame. coordinate: top-left = (0, 0), bottom-right=(1, 1). set null to disable mapping
-- **viewRoi**: array of 2d point (x, y) in video renderer. coordinate: top-left = (0, 0), bottom-right=(1, 1). null is the whole renderer.
+- **videoRoi**: array of 2d point {x1, y1, x2, y2} in video frame, (x1, y1) is top-left point, (x2, y2) is bottom-left point of interested rectangle in video. coordinate: top-left = (0, 0), bottom-right=(1, 1). set null to disable mapping
+- **viewRoi**: array of 2d point {x1, y1, x2, y2} in video renderer. coordinate: top-left = (0, 0), bottom-right=(1, 1). null is the whole renderer.
 - **count**: point count. only support 2. set 0 to disable mapping
+
+#### examples
+- video scale 2x: `const float videoRoi[] = {0.25f, 0.25f, 0.75f, 0.75f}`
 
 
 ### `void setDecoders(MediaType type, const std::vector<std::string>& names)`

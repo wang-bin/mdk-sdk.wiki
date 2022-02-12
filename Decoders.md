@@ -48,6 +48,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
      - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0
      - 2: map and copy to host memory
    - `feature_level`: d3d11 device feature level to create. from "9.1" to "12.1"(default)
+   - `vendor`: d3d11 device vendor name
    - `adapter`: d3d9/11 adapter number. default 0. Used to select GPU for decoding. -1 to select by system
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`

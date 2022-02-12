@@ -48,7 +48,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
      - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0
      - 2: map and copy to host memory
    - `feature_level`: d3d11 device feature level to create. from "9.1" to "12.1"(default)
-   - `adaptor`: d3d9/11 adaptor number. Used to select GPU for decoding
+   - `adapter`: d3d9/11 adapter number. default 0. Used to select GPU for decoding. -1 to select by system
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`
    - `ignore_level`
@@ -134,7 +134,7 @@ software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.
 Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
-- `hwdevice`: dxgi adaptor index
+- `hwdevice`: dxgi adapter index
 - `debug`: debug layer
 - `shader_resource`: 0(default) or 1. set srv flags to AVD3D11VAFramesContext so can be used by renderer
 
@@ -142,7 +142,7 @@ Win32, UWP hardware decoder(from ffmpeg). Properties:
 Win32 hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
-- `hwdevice`: d3d9 adaptor index
+- `hwdevice`: d3d9 adapter index
 
 ### `QSV`
 Intel QuickSync (tested on windows) (from ffmpeg). Properties:

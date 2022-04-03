@@ -5,9 +5,9 @@
 |   MFT              |Y(extension)|     Y         | Y(extension)|        Y       |         |    Y    |    Y   |       |   Y   |   ?   |
 |   D3D11            |     Y      |     Y         |      Y      |        Y       |         |         |    Y   |       |   Y   |       |
 |   DXVA             |     Y      |     Y         |      Y      |        Y       |         |         |    Y   |       |   Y   |       |
-|   CUDA             |     Y      |     Y         |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
-|   NVDEC(FFmpeg)    |     Y      |     Y         |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
-|   CUVID(FFmpeg)    |     Y      |     Y         |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   CUDA             |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   NVDEC(FFmpeg)    |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   CUVID(FFmpeg)    |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
 | AMediaCodec        |     Y      |     Y         |      Y      |        Y       |         |    Y    |        |   Y   |   Y   |       |
 | MediaCodec(FFmpeg) |     Y      |     Y         |      Y      |        Y       |         |    Y    |        |   Y   |   Y   |       |
 |  VAAPI(FFmpeg)     |     Y      |     Y         |      Y      |        Y       |         |    Y    |    Y   |   Y   |   Y   |   Y   |
@@ -24,4 +24,4 @@
 - [2] manually enable hevc alpha channel decoding via `VT` property `alpha=1`
 - [3] 8~16 bit gray
 - [4] ffmpeg 5.0 is required
-- [5] rtx2000 for 444p 8/10/12 bit
+- [5] gtx1000 for 420p 12bit? rtx2000 for 444p 8/10/12 bit

@@ -2,12 +2,12 @@
 |--------------------|------------|---------------|-------------|----------------|---------|---------|--------|-------|-------|-------|
 |   VT               |            |   Y(macOS11)  | Y(+gbrp<sup>[1]</sup> M1+alpha<sup>[2]</sup>+gray<sup>[3]</sup>) |Y(420/422 10bit<sup>[0]</sup>+gbrp<sup>[1]</sup> M1+gray<sup>[3]</sup>)|   Y     |         |        |       |   Y   |   Y   |
 |VideoToolbox(FFmpeg)|            | Y(macOS11)<sup>[4]</sup> |      Y      |        Y<sup>[4]</sup>       |    Y    |         |        |   Y   |   Y   |       |
-|   MFT              |Y(extension)|     Y         | Y(extension)|        Y       |         |    Y    |    Y   |       |   Y   |   ?   |
+|   MFT              |Y(extension, 8k 10bit)|     Y         | Y(extension)|        Y       |         |    Y    |    Y   |       |   Y   |   ?   |
 |   D3D11            |     Y      |     Y         |      Y      |        Y       |         |         |    Y   |       |   Y   |       |
 |   DXVA             |     Y      |     Y         |      Y      |        Y       |         |         |    Y   |       |   Y   |       |
-|   CUDA             |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
-|   NVDEC(FFmpeg)    |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
-|   CUVID(FFmpeg)    |     Y      |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   CUDA             | Y(8k 10bit)|  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   NVDEC(FFmpeg)    |  Y(buggy)  |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
+|   CUVID(FFmpeg)    |  Y(buggy)  |  Y(420p12)  |Y(420p12,444p10/12<sup>[5]</sup>)|    Y(10bit)    |         |         |    Y   |   Y   |   Y   |   Y   |
 | AMediaCodec        |     Y      |     Y         |      Y      |        Y       |         |    Y    |        |   Y   |   Y   |       |
 | MediaCodec(FFmpeg) |     Y      |     Y         |      Y      |        Y       |         |    Y    |        |   Y   |   Y   |       |
 |  VAAPI(FFmpeg)     |     Y      |     Y         |      Y      |        Y       |         |    Y    |    Y   |   Y   |   Y   |   Y   |

@@ -11,3 +11,4 @@
 |"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` **Required by android**             |
 |"ffmpeg.configuration"|const char* |       |             | Get only. The most recent loaded ffmpeg module configuration |
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |
+|"demuxer.live_eos_timeout"| int    |        | 5000       | timeout(ms) for live recorded video EOS         |

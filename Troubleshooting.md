@@ -1,5 +1,5 @@
 ## Mosaic and high latency in rtsp
-Use FFmpeg decoder if occurs in other decoders. And append `?mdkopt=avformat&fflags=+nobuffer&analyzeduration=10000&probesize=1000` to rtsp url can reduce latency.
+Use FFmpeg decoder if occurs in other decoders. And append `?mdkopt=avformat&fflags=+nobuffer&analyzeduration=10000&probesize=1000&avioflags=direct` to rtsp url can reduce latency.
 
 ## qt quick example render incorrectly on macOS
 

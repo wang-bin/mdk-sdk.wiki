@@ -133,7 +133,7 @@ software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.
 - `frame_threads`: frame threads. default is 0(`threads/tile_threads`)
 
 ### `hap`
-[Hap](https://hap.video) is decoded as compressed textures, and uncompressed on GPU. Lower cpu, gpu and memory load compared with ffmpeg hap decoder. Only desktop platforms are supported, including windows, uwp, macOs and linux. Supported codecs are `Hap1`, `Hap5`, `HapY`.
+[Hap](https://hap.video) is decoded as compressed textures, and uncompressed on GPU. Lower cpu, gpu and memory load compared with ffmpeg hap decoder. Only desktop platforms are supported, including windows, uwp, macOs and linux. Supported codecs are `Hap1`, `Hap5`, `HapY` and `HapM`.
 
 ### D3D11
 Win32, UWP hardware decoder(from ffmpeg). Properties:

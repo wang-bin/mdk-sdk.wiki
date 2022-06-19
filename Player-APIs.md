@@ -199,7 +199,7 @@ For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest fram
 
 ### `bool seek(int64_t pos, SeekFlag flags, std::function<void(int64_t)> cb = nullptr)`
 Seek to a give position.
-- **pos** target position. If `flags` has SeekFlag::Frame, pos is frame count, otherwise it's milliseconds.
+- **pos** target position. If `flags` has `SeekFlag::Frame`, pos is ***frame count***, otherwise it's milliseconds.
     - If pos > media time range, e.g. INT64_MAX, will seek to the last frame of media for SeekFlag::AnyFrame, and the last key frame of media for SeekFlag::Fast.
     - If pos > media time range with SeekFlag::AnyFrame, playback will stop unless setProperty("continue_at_end", "1") was called
 - **[flags](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-seekflag-flags)** If has flag SeekFlag::Frame, only `SeekFlag::FromNow|SeekFlag::Frame` is supported.

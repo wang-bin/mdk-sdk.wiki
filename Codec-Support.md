@@ -17,7 +17,7 @@
 |   MMAL(FFmpeg)     |            |               |             |    Y(10bit)    |         |    Y    |    Y   |   Y   |   Y   |   Y   |
 |   CedarX           |            |               |             |        Y       |         |    Y    |    Y   |   Y   |   Y   |   Y   |
 |   QSV(FFmpeg)      |            |               |             |        Y       |         |         |        |       |       |   Y   |
-
+|   hap              |            |               |             |                |         |         |        |       |       |       |
 
 - [0] confirmed on M1
 - [1] planar RGB format

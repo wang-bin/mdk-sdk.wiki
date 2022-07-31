@@ -23,7 +23,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 
 
 ### `BRAW`
-Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded.
+Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
 
 Properties:
    - `format`: output frame format. can be:

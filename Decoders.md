@@ -23,13 +23,13 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 
 
 ### `BRAW`
-Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw"), and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/libBlackmagicRawAPI.so(linux x64) to the location can be loaded.
+Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded.
 
 Properties:
    - `format`: output frame format. can be:
      - `rgba`: default. rgba 8bit
      - `bgra`: bgra
-     - `rgb48le`: 16bit rgb
+     - `rgb48le`: 16bit rgb. packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
      - `rgba64le`: 16bit rgba
      - `bgra64le`: 16bit bgra
      - `rgbp16le`: 16bit planar rgb

@@ -21,6 +21,22 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode.
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
 
+
+### `BRAW`
+Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw"), and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/libBlackmagicRawAPI.so(linux x64) to the location can be loaded.
+
+Properties:
+    - `format`: output frame format. can be
+        - `rgba`: default. rgba 8bit
+        - `bgra`
+        - `rgb48le`: 16bit rgb
+        - `rgba64le`: 16bit rgba
+        - `bgra64le`: 16bit bgra
+        - `rgbp16le`: 16bit planar rgb
+        - `rgbpf32le`: 32bit planar rgb
+        - `bgraf32le`: 32bit planar bgra
+
+
 ### `VT`
 **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+**, **10bit H264, 10bit YUV444 and H264/HEVC GBRP pixel format on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:
    - `copy`: can be 0(default), 1 and 2.

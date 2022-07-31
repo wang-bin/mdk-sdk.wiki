@@ -34,7 +34,7 @@ Properties:
      - `bgra64le`: 16bit bgra
      - `rgbp16le`: 16bit planar rgb
      - `rgbpf32le`: 32bit planar rgb
-     - `bgraf32le`: 32bit planar bgra
+     - `bgraf32le`: 32bit packed bgra
 
 ### `VT`
 **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+**, **10bit H264, 10bit YUV444 and H264/HEVC GBRP pixel format on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:

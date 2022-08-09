@@ -26,8 +26,14 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
 
 Properties:
-   - `gpu`: no(default), auto
-   - `copy`: 1(default), 0. copy gpu resource to host memory
+   - `gpu`:
+     - no(default). lower fps, higher cpu load.
+     - auto: metal on mac, opencl otherwise
+     - opencl
+     - cuda
+   - `copy`: copy gpu resource to host memory or not
+     - 1(default)
+     - 0: currently only works for metal renderer. higher fps.
    - `format`: output frame format. can be:
      - `rgba`: default. rgba 8bit
      - `bgra`: bgra

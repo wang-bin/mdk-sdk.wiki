@@ -27,13 +27,13 @@ Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](h
 
 Properties:
    - `gpu` or `device`:
-     - no(default). lower fps, higher cpu load.
-     - auto: metal on mac, opencl otherwise
+     - no, cpu(default). lower fps, higher cpu load.
+     - auto: metal > cuda > opencl > cpu
      - opencl: not working
-     - cuda: not working
+     - cuda:
    - `copy`: copy gpu resource to host memory or not
      - 1(default)
-     - 0: currently only works for metal renderer. higher fps.
+     - 0: currently only works for metal and cuda renderer. higher fps.
    - `format`: output frame format. can be:
      - `rgba`: default. rgba 8bit
      - `bgra`: bgra

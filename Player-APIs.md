@@ -320,6 +320,8 @@ The callback can be used as a filter.
 
 - **cb**: callback to be invoked. returns pendding number of frames. callback parameter is input and output frame. if input frame is an invalid frame, output a pendding frame.
 
+WARNING: `set(State::Stopped)` in the callback is undefined, may result in a dead lock
+
 For most filters, 1 input frame generates 1 output frame, then return 0.
 
 Example:

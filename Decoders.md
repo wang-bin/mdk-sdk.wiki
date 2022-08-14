@@ -54,6 +54,9 @@ Properties:
      - `rgbpf32le`: 32bit planar rgb
      - `bgraf32le`: 32bit packed bgra
 
+Recommended options: `BRAW:gpu=auto:copy=0:scale=ScreenWidthxScreenHeight` except opencl(not working yet)
+
+
 ### `VT`
 **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+**, **10bit H264, 10bit YUV444 and H264/HEVC GBRP pixel format on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:
    - `copy`: can be 0(default), 1 and 2.
@@ -92,6 +95,8 @@ Properties:
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
+
+Recommended options: `MFT:d3d=11`
 
 ### `AMediaCodec`
 **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:

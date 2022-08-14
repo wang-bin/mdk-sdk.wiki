@@ -26,11 +26,21 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 Blackmagic RAW decoder via Blackmagic RAW SDK. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
 
 Properties:
-   - `gpu` or `device`:
+   - `gpu` or `pipeline`:
      - no, cpu(default). lower fps, higher cpu load.
      - auto: metal > cuda > opencl > cpu
-     - opencl: not working
-     - cuda:
+     - metal: metal gpu pipeline.
+     - opencl: opencl gpu pipeline. not working
+     - cuda: cuda gpu pipeline
+   - `device`: if there are multiple devices supports a pipeline, a device name can be used to select one
+     - nvidia: nvidia gpu. useful when using opencl pipeline(not supported yet)
+     - avx2: instruction for cpu pipeline
+     - sse: instruction for cpu pipeline. full name is `SSE 4.1`
+     - avx: instruction for cpu pipeline
+     - other names: will list all devices of the pipeline in the log, then you can choose the substring of one
+   - `scale`: down scale to a resolution closest to given target resolution. can significantly improve performance. usually you can use screen resolution or video renderer resolution. value patterns are
+     - widthxheight: set target width and height
+     - width: set target width, height = width
    - `copy`: copy gpu resource to host memory or not
      - 1(default)
      - 0: currently only works for metal and cuda renderer. higher fps.

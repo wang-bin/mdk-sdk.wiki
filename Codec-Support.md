@@ -1,6 +1,6 @@
 |    Decoder\Codec   |    AV1    |    VP9    |   HEVC  |    H264    | ProRes |  VP8  | VC1 | MPEG4 | MPEG2 | MJPEG |BRAW|
 |--------------------|-----------|-----------|---------|------------|--------|-------|-----|-------|-------|-------|----|
-|   VT               |           | Y(macOS11)| Y(+gbrp<sup>[1]</sup> M1+alpha<sup>[2]</sup>+gray<sup>[3]</sup>) |Y(420/422 10bit<sup>[0]</sup>+gbrp<sup>[1]</sup> M1+gray<sup>[3]</sup>)|  Y   |   |    |    |   Y   |   Y   |     |
+|   VT               |           | Y<br>(macOS11)| Y<br>(+gbrp<sup>[1]</sup> M1+alpha<sup>[2]</sup>+gray<sup>[3]</sup>) |Y(420/422 10bit<sup>[0]</sup>+gbrp<sup>[1]</sup> M1+gray<sup>[3]</sup>)|  Y   |   |    |    |   Y   |   Y   |     |
 |VideoToolbox(FFmpeg)|           |Y(macOS11)<sup>[4]</sup>| Y |Y<sup>[4]</sup>| Y |  |     |   Y   |   Y   |  |   |
 |   MFT              |Y(extension,8k10bit)|  Y  |Y(extension, P012/420p12bit<sup>[5]</sup>)| Y | | Y | Y | | Y | ? |    |
 |   D3D11            |     Y     |     Y     |    Y    |     Y      |        |       |  Y   |      |   Y   |       |    |

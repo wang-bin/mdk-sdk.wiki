@@ -36,7 +36,7 @@ Properties:
      - nvidia: nvidia gpu. useful when using opencl pipeline(not supported yet)
      - avx2: instruction for cpu pipeline. Requires braw runtime component `InstructionSetServicesAVX2.dll`(windows), `libInstructionSetServicesAVX2.so`(linux) or `InstructionSetServicesAVX2`(mac)
      - sse: instruction for cpu pipeline. full name is `SSE 4.1`.
-     - avx: instruction for cpu pipeline. Requires braw runtime component `InstructionSetServicesAVX.dll`(windows) or `libInstructionSetServicesAVX.so`(linux) or `InstructionSetServicesAVX`(mac)
+     - avx: instruction for cpu pipeline. WORST performance! Requires braw runtime component `InstructionSetServicesAVX.dll`(windows) or `libInstructionSetServicesAVX.so`(linux) or `InstructionSetServicesAVX`(mac)
      - other names: will list all devices of the pipeline in the log, then you can choose the substring of one
    - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
      - widthxheight: set target width and height

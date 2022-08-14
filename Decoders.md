@@ -38,7 +38,7 @@ Properties:
      - sse: instruction for cpu pipeline. full name is `SSE 4.1`
      - avx: instruction for cpu pipeline
      - other names: will list all devices of the pipeline in the log, then you can choose the substring of one
-   - `scale`: down scale to a resolution closest to given target resolution. can significantly improve performance. usually you can use screen resolution or video renderer resolution. value patterns are
+   - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
      - widthxheight: set target width and height
      - width: set target width, height = width
    - `copy`: copy gpu resource to host memory or not

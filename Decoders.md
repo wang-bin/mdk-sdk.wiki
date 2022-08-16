@@ -23,7 +23,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 
 
 ### `BRAW`
-Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put [BlackmacgicRawAPI runtime components](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
+Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")`, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
 
 Properties:
    - `gpu` or `pipeline`:

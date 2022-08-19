@@ -30,10 +30,10 @@ Properties:
      - no, cpu(default). lower fps, higher cpu load.
      - auto: metal > cuda > opencl > cpu
      - metal: metal gpu pipeline. Requires braw runtime component `DecoderMetal`
-     - opencl: opencl gpu pipeline. Requires braw runtime component `DecoderOpenCL.dll`(windows) or `libDecoderOpenCL.so`(linux). not working
+     - opencl: opencl gpu pipeline. Requires braw runtime component `DecoderOpenCL.dll`(windows) or `libDecoderOpenCL.so`(linux).
      - cuda: cuda gpu pipeline. Requires braw runtime component `DecoderCUDA.dll`(windows) or `libDecoderCUDA.so`(linux).
    - `device`: if there are multiple devices supports a pipeline, a device name can be used to select one
-     - nvidia: nvidia gpu. useful when using opencl pipeline(not supported yet)
+     - nvidia: nvidia gpu. multiple gpu devices support opencl pipeline, select via device name. (nvidia opencl pipeline does not work in my tests)
      - avx2: instruction for cpu pipeline. Requires braw runtime component `InstructionSetServicesAVX2.dll`(windows), `libInstructionSetServicesAVX2.so`(linux) or `InstructionSetServicesAVX2`(mac)
      - sse: instruction for cpu pipeline. full name is `SSE 4.1`.
      - avx: instruction for cpu pipeline. WORST performance! Requires braw runtime component `InstructionSetServicesAVX.dll`(windows) or `libInstructionSetServicesAVX.so`(linux) or `InstructionSetServicesAVX`(mac)
@@ -43,7 +43,7 @@ Properties:
      - width: set target width, height = width
    - `copy`: copy gpu resource to host memory or not
      - 1(default)
-     - 0: currently only works for metal and cuda renderer. higher fps.
+     - 0: currently only works for metal and cuda pipeline. opencl pipeline will always in copy mode.
    - `format`: output frame format. can be:
      - `rgba`: default. rgba 8bit
      - `bgra`: bgra
@@ -54,7 +54,7 @@ Properties:
      - `rgbpf32le`: 32bit planar rgb
      - `bgraf32le`: 32bit packed bgra
 
-Recommended options: `BRAW:gpu=auto:copy=0:scale=ScreenWidthxScreenHeight` except opencl(not working yet)
+Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
 
 
 ### `VT`

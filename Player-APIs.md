@@ -160,11 +160,11 @@ Try decoders by name(case sensitive) in the given order and select it if works f
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 
 #### Examples
-- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg"});`
-- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"VAAPI", "CUDA", "VDPAU", "FFmpeg"});`
-- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "FFmpeg"});`
-- Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg"});`
-- Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg"});`
+- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg", "hap", "dav1d"});`
+- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"VAAPI", "CUDA", "VDPAU", "FFmpeg", "hap", "dav1d"});`
+- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "FFmpeg", "hap", "dav1d"});`
+- Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+- Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg", "dav1d"});`
 
 ### `void setVideoDecoders(const std::vector<std::string>& names)`
 _**Deprecated since 0.11.0, use [`setDecoders(MediaType::Video, names)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names) instead**_

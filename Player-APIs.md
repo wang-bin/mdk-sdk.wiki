@@ -160,9 +160,9 @@ Try decoders by name(case sensitive) in the given order and select it if works f
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 
 #### Examples
-- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "DXVA", "CUDA", "FFmpeg", "hap", "dav1d"});`
-- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"VAAPI", "CUDA", "VDPAU", "FFmpeg", "hap", "dav1d"});`
-- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "FFmpeg", "hap", "dav1d"});`
+- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "hap", "D3D11", "DXVA", "CUDA", "FFmpeg", "dav1d"});`
+- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"hap", "VAAPI", "CUDA", "VDPAU", "FFmpeg", "dav1d"});`
+- Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "hap", "FFmpeg", "dav1d"});`
 - Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
 - Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg", "dav1d"});`
 

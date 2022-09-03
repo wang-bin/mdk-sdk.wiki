@@ -79,7 +79,9 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
      - 11: (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
-   - `pool`: can be 0, 1. 1: use a pool for decoded samples to reduce memory copy.
+   - `pool`: 
+     - 0: default for audio(required by dolby audio decoder?). allocate memory for every decoded sample if necessary.
+     - 1: default for video. use a pool for decoded samples to reduce memory allocation and copy.
    - `copy`: can be 0, 1, 2.
      - 0: default. for d3d=9/11. No GPU to host memory copy. Best performance
      - 1: map to host memory for d3d=9/11, or copy to host memory for d3d=0

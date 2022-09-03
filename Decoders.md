@@ -1,5 +1,5 @@
 ## Video Decoders
-Decoders are selected by [`Player.setDecoders(MediaType::Video, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:v name` option for examples(glfwplay, mdkplay etc.)
+Decoders are selected by [`Player.setDecoders(MediaType::Video, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:v names` option for examples(glfwplay, mdkplay etc.)
 
 To test decoder performance and options, use [DecodeFps](https://github.com/wang-bin/mdk-examples/blob/master/Native/DecodeFps.cpp) or `framereader` program in sdk package.
 
@@ -215,3 +215,19 @@ macOS and iOS hardware decoder(from ffmpeg).
 Android hardware decoder(from ffmpeg) Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
+
+
+
+## Audio Decoders
+Decoders are selected by [`Player.setDecoders(MediaType::Audio, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:a names` option for examples(glfwplay, mdkplay etc.)
+
+Available builtin decoder names and properties are:
+
+### `FFmpeg`
+
+
+### `MFT`
+
+
+### `AMediaCodec`
+

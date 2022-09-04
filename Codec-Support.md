@@ -28,9 +28,9 @@
 - [5] gtx1000 for 420p 12bit? rtx2000 for 444p 8/10/12 bit
 
 
-|Audio Decoder\Codec | Dolby  | DTS | AAC | OPUS | FLAC | MP3 |
-|--------------------|--------|-----|-----|------|------|-----|
-|   MFT              |Y<br>(win8.1+)||  Y |  Y   | Y(?) |  Y  |
-|  AMediaCodec       |        |     |  Y  |      |      |     |
+|Audio Decoder\Codec | Dolby  | DTS | AAC | OPUS | FLAC | MP3 | MP2 |
+|--------------------|--------|-----|-----|------|------|-----|-----|
+|   MFT              |Y<br>(win8.1+)||  Y |  Y   | Y(?) |  Y  |  Y  |
+|  AMediaCodec       |        |     |  Y  |      |      |     |     |
 
 

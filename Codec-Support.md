@@ -30,7 +30,7 @@
 
 |Audio Decoder\Codec | Dolby  | DTS | AAC | OPUS | FLAC | MP3 |
 |--------------------|--------|-----|-----|------|------|-----|
-|   MFT              |    Y   |     |  Y  |  Y   | Y(?) |  Y  |
+|   MFT              |Y<br>(win8.1+)||  Y |  Y   | Y(?) |  Y  |
 |  AMediaCodec       |        |     |  Y  |      |      |     |
 
 

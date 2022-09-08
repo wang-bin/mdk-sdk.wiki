@@ -12,8 +12,8 @@ Since v0.4.0, a single ffmpeg share library is included in sdk, and will be load
 - If existing ffmpeg libraries are in library loading search dirs, and their names are standard, then they will be loaded automatically.
 - Otherwise, you can choose one of 
     - set environment vars `AVUTIL_LIB`, `AVCODEC_LIB`, `AVFORMAT_LIB`, `AVFILTER_LIB`, `SWRESAMPLE_LIB` and `SWSCALE_LIB` with ffmpeg module path.
-    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil_lib`, `avcodec_lib`, `avformat_lib`, `avfilter_lib`, `swresample_lib` and `swscale_lib`, value is corresponding path. For example `SetGlobalOption("avutil_lib", "/opt/lib/libavutil.so.56")
-    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil`, `avcodec`, `avformat`, `avfilter`, `swresample` and `swscale`, value is corresponding module hande(from `dlopen()`, `GetModuleHandle()` or `LoadLibrary()`) of type `void*`. For example `SetGlobalOption("avutil", (void*)avutil_handle)`. You may need `RTLD_NOLOAD` for macOS 10.15+ and link your own ffmpeg libs.
+    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil_lib`, `avcodec_lib`, `avformat_lib`, `avfilter_lib`, `swresample_lib` and `swscale_lib`, value is corresponding path/filename. For example `SetGlobalOption("avutil_lib", "/opt/lib/libavutil.so.56")`. The `key`  can also have no **_lib** suffix since 0.16.1.
+    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil`, `avcodec`, `avformat`, `avfilter`, `swresample` and `swscale`, value is corresponding module hande(from `dlopen()`, `GetModuleHandle()` or `LoadLibrary()`) of type `void*`, or library path/filename(since 0.16.1). For example `SetGlobalOption("avutil", (void*)avutil_handle)`. You may need `RTLD_NOLOAD` for macOS 10.15+ and link your own ffmpeg libs.
 
 
 Once ffmpeg is loaded, `SetGlobalOption(key, value)` can be called again if you need.

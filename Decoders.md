@@ -136,6 +136,8 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). Properties:
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
 
+You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
+
 ### `VDPAU`
 Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
@@ -144,6 +146,9 @@ Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
 - `kernel_driver`: NOT IMPLEMENTED
 - `driver`: NOT IMPLEMENTED
+
+You may have to set environment var `VDPAU_DRIVER` if the default does not work. For example `export VDPAU_DRIVER=radeonsi` for amd
+
 
 ### `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:

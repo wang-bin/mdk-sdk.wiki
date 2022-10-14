@@ -103,7 +103,7 @@ Recommended options: `MFT:d3d=11`
 ### `AMediaCodec`
 **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
-     - 0: prefer NDK C API if available
+     - 0: prefer NDK C API if available. the default and recommended. ndk api is available since android 5.0(api level 21).
      - 1: always use java API
    - `surface`: can be 0 or 1(default)
      - 0: decode to host memory(ByteBuffer). slower

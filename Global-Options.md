@@ -2,7 +2,7 @@
 
 |key                   | value type |value range|default|description |
 |----------------------|------------|-------|------------|-----------|
-| logLevel             |string/int/LogLevel| LogLevel, it's raw int value, or it's name "Error", "Warning", "Info", "Debug", "All"|LogLevel::Debug   | use setLogHandler(nullptr) twice to disable log completely |
+| logLevel             |string/int/LogLevel| LogLevel, it's raw int value, or it's name "Error", "Warning", "Info", "Debug", "All"|Debug   | use setLogHandler(nullptr) twice to disable log completely |
 |ffmpeg.loglevel       |string      |quiet, panic, fatal, error, warning, info, verbose, debug, trace|info|  |
 | ${avmodule}_lib, e.g. avcodec_lib|string      |       |            |path or name of ffmpeg module, ${avmodule} can be avutil, avcodec, avformat, swscale, swresample, avfilter. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | ${avmodule}, e.g. avcodec |void*,string |       |            |handle(void*) or path(string) of ffmpeg module. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|

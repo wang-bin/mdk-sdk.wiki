@@ -103,7 +103,7 @@ set output color space.
     - If target color space is hdr(for example `ColorSpaceBT2100_PQ`), no hdr metadata will be sent to the display, sdr will map to hdr. Can be used by the gui toolkits which support hdr swapchain but no api to change swapchain colorspace and format on the fly, see [Qt example](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePub.cpp#L83)
     - The default target color space is sdr `ColorSpaceBT709`
 
-To multiple render HDR and SDR videos at the same time, choose `ColorSpaceBT2100_PQ` and make sure your gui toolkit is running in hdr10 colorspace.
+To render multiple HDR and SDR videos(on the same device) at the same time, choose `ColorSpaceBT2100_PQ` and make sure your gui toolkit is running in hdr10 colorspace.
 
 
 ### `void setVideoSurfaceSize(int width, int height, void* vo_opaque = nullptr)`

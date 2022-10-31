@@ -8,7 +8,7 @@
 | ${avmodule}, e.g. avcodec |void*<br>string |       |            |handle(void*) or path(string) of ffmpeg module. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | avformat             |string      |key1=val1:key2=val2...|   | avformat module options, for example "fflags=nobuffer:analyzeduration=1000000" |
 |videoout.clear_on_stop| int<br>bool  |        | true        | clear renderer if stopped by user |
-|videoout.hdr          |int<br>string  |0,1,2   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11). 2: enable sdr to hdr for hdr screen(WIP.) |
+|videoout.hdr          |int<br>string  |0,1   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11) |
 |"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` **Required by android if no System.loadLibrary("mdk")**             |
 |"ffmpeg.configuration"|const char* |       |             | Get only. The most recent loaded ffmpeg module configuration |
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |

@@ -111,7 +111,7 @@ Recommended options: `MFT:d3d=11`
      - ANativeWindow address: decode into user provided ANativeWindow. NDK mode only
    - `image`: 0 or 1
      - 0: use SurfaceTexture or user provided surface
-     - 1: use AImageReader to provide Surface. NDK mode only
+     - 1: use AImageReader to provide Surface. Better performance. NDK mode only
    - `copy`: can be 0(default) or 1
      - 0: no copy. faster
      - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored

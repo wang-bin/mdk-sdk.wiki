@@ -105,13 +105,13 @@ Recommended options: `MFT:d3d=11`
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available. the default and recommended. ndk api is available since android 5.0(api level 21).
      - 1: always use java API. NOT RECOMMENDED.
-   - `surface`: can be 0 or 1(default)
+   - `surface`:
      - 0: decode to host memory(ByteBuffer). slower
-     - 1: decode to a surface. Faster.
+     - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
      - ANativeWindow address: decode into user provided ANativeWindow. NDK mode only
    - `image`: 0 or 1
      - 0: use SurfaceTexture or user provided surface
-     - 1: use AImageReader to provide Surface. Better performance. NDK mode only
+     - 1: use AImageReader to provide Surface. Best performance. NDK mode only
    - `copy`: can be 0(default) or 1
      - 0: no copy. faster
      - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored

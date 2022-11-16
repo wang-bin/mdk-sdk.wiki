@@ -99,7 +99,7 @@ See https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videoeffect
 ### `Player& set(ColorSpace value, void* vo_opaque = nullptr)`
 set output color space. 
 - **value** target [ColorSpace](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-colorspace). 
-    - If invalid(`ColorSpaceUnknown`), the renderer will try to use the value of decoded frame, and will send hdr10 metadata when possible([example](https://github.com/wang-bin/SPV/blob/main/SPV/MTLVideoView.swift#L18)). Currently only supported by metal, and `MetalRenderAPI.layer` must be a `CAMetalLayer` ([example](https://github.com/wang-bin/mdkSwift/blob/1f419e512512f773cd3a81a1c09a97a247832113/Player.swift#L184))
+    - If invalid(`ColorSpaceUnknown`), the renderer will try to use the value of decoded frame, and will send hdr10 metadata when possible([example](https://github.com/wang-bin/SPV/blob/main/SPV/MTLVideoView.swift#L18)). Currently only supported by metal, and `MetalRenderAPI.layer` must be a `CAMetalLayer` ([example](https://github.com/wang-bin/mdkSwift/blob/master/Player.swift#L184))
     - If target color space is hdr(for example `ColorSpaceBT2100_PQ`), no hdr metadata will be sent to the display, sdr will map to hdr. Can be used by the gui toolkits which support hdr swapchain but no api to change swapchain colorspace and format on the fly, see [Qt example](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePub.cpp#L83)
     - The default target color space is sdr `ColorSpaceBT709`
 

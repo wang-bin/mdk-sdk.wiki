@@ -206,6 +206,7 @@ Win32 hardware decoder(from ffmpeg). Properties:
 ### `QSV`
 Intel QuickSync (tested on windows) (from ffmpeg). Properties:
 - `copy`: 0(default) or 1
+- `d3d1`: 11(default) or 9. requires ffmpeg5.0+. output d3d11 or d3d9.
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
 

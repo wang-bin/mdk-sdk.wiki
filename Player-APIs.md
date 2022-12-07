@@ -17,7 +17,7 @@ Android only. Set a `JavaVM*` or get current value if `vm` is null. **Required b
      But the context may be destroyed later, then resource will never be released
 
 ### `void setMedia(const char* url)`
-Set a new media url. Current playback is not affected. Supported protocols/schemes are:
+Set a new media url. If url changed, will stop current playback, and reset active tracks, external tracks set by `setMedia(url, type)`. Supported protocols/schemes are:
 - FFmpeg protocols
 - Android: `content`, `android.resource`
 - iOS: `assets-library`
@@ -25,6 +25,8 @@ Set a new media url. Current playback is not affected. Supported protocols/schem
 
 ### `void setMedia(const char* url, MediaType type)`
 Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.
+
+MUST be after main media `setMedia(url)`.
 
 If url is empty, use 'type' tracks in MediaType::Video url.
 

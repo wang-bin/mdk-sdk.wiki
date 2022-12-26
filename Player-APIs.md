@@ -272,6 +272,10 @@ OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
 - **return**: timestamp of rendered frame, or < 0 if no frame is rendered
 
 
+### `void enqueue(const VideoFrame& frame, void* vo_opaque = nullptr)`
+Send a user provided frame to video renderer. You must call renderVideo() later in render thread.
+
+
 ### `void setPlaybackRate(float value)`
 set playback speed. FFmpeg `atempo` filter is required.
 

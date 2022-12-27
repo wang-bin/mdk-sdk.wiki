@@ -5,10 +5,16 @@ sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files
 
 API level >= 16, i.e. android 4.1+
 
+Optional:
+- libass.so to support text subtitles
+
 ## iOS
 sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
 iOS >= 8.0, arm64
+
+Optional:
+- libass.9.dylib to support text subtitles
 
 ## Windows Desktop
 sdk package: [windows-desktop-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download), [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
@@ -25,6 +31,7 @@ Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - cuda
 - vulkan
+- libass.dll to support text subtitles. Already bundled in sdk package
 
 ## UWP
 sdk package: [uwp-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
@@ -32,6 +39,7 @@ sdk package: [uwp-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/night
 
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
+- libass.dll to support text subtitles
 
 ## macOS
 sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
@@ -42,6 +50,7 @@ Optional:
 - MoltenVK or Vulkan SDK
 - X11(xquartz): test only, x86_64 only
 - pulseaudio: test only, x86_64 only
+- libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
 
 ## Linux Desktop, Raspberry Pi 64bit
 
@@ -65,6 +74,7 @@ Optional:
 - libopenal1
 - libpulse0
 - cuda
+- libass9: to support text subtitles. compatible with libass5 and above
 
 ## Raspberry Pi
 sdk package: [mdk-sdk-raspberry-pi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download)
@@ -83,6 +93,7 @@ Optional:
 - libwayland-egl1: wayland surface and egl context support (VC4)
 - x11 egl (VC4)
 - x11 glx (VC4)
+- libass9: to support text subtitles. compatible with libass5 and above
 
 ## SUNXI
 sdk package: [mdk-sdk-sunxi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-sunxi.tar.xz/download)

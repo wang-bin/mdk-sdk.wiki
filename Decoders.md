@@ -71,6 +71,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `width`: desired output width in pixels
    - `height`: desired output height in pixels
    - `format`: decoded frame pixel format. default is the closest supported format(same chroma subsample size) of the optimal output, usually it's a semi-planar format, e.g. `nv12` for 8bit yuv 420, `p010le` for 10bit yuv 420. It also can be packed formats, e.g. uyvy422 for 8bit yuv 422. Some default(optimal?) output formats are not supported in mdk, mdk choose the closest format. for example 10bit yuv422  default output is 'v216', mdk choose 'p210', and choose p416('sv44') instead of 'y416' for yuv444p12 input . Apple silicon may produce 'p420' for 10bit yuv420, and Y planeis r10g10b10a2 alike, mdk choose `p010le` format
+   - `fourcc` or `CVPixelFormat`: force the output CVPixelFormat (for testing). To show the complete format list on your device, run `cvformats` in the sdk package.
    - `alpha`: 1(default) or 0. Enable hevc with alpha channel decoding.
 
 ### `MFT`

@@ -269,7 +269,7 @@ Render the next or current(redraw) frame. Foreign render context only (i.e. not 
 
 OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
 
-- **return**: timestamp of rendered frame, or < 0 if no frame is rendered
+- **return**: timestamp of rendered frame, or < 0 if no frame is rendered. precision is microsecond.
 
 
 ### `void enqueue(const VideoFrame& frame, void* vo_opaque = nullptr)`

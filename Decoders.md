@@ -23,7 +23,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 
 
 ### `R3D`
-You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)). `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
+You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)). `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 Properties:
    - `gpu` or `pipeline`:
@@ -40,7 +40,7 @@ Properties:
      - `rgb48le`: 16bit rgb. packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
 
 ### `BRAW`
-Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
+Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 Properties:
    - `gpu` or `pipeline`:

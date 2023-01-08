@@ -22,6 +22,23 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
 
 
+### `R3D`
+You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)). `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
+
+Properties:
+   - `gpu` or `pipeline`:
+     - opencl: default. may fail on windows
+     - cuda: 
+   - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
+     - widthxheight: set target width and height
+     - width: set target width, height = width
+     - 1/2, 1/4, 1/8, 1/16: scale to given value
+   - `format`: output frame format. can be:
+     - `bgr0`: default. bgra with alpha ignored.
+     - `bgra`
+     - `rgbp16le`: planar rgb, 16bit unsigned channels
+     - `rgb48le`: 16bit rgb. packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
+
 ### `BRAW`
 Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first.
 

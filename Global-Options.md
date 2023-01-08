@@ -14,3 +14,4 @@
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |
 |"demuxer.live_eos_timeout"| int    |        | 5000       | timeout(ms) for live recorded video EOS         |
 |profiler.gpu          |int<br>bool<br>string|0,1<br>true,false| 0 | sample the gpu time to render a frame. the value will be shown in the log if LogLevel::All is set |
+|plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw"), enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|

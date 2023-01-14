@@ -29,6 +29,7 @@ Properties:
    - `gpu` or `pipeline`:
      - opencl: default. may fail on windows
      - cuda: 
+     - metal: debay by metal. `decompress` must be `async` or `gpu`, `format` must be `rgb48le`.
    - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
      - widthxheight: set target width and height
      - width: set target width, height = width
@@ -38,6 +39,10 @@ Properties:
      - `bgra`
      - `rgbp16le`: planar rgb, 16bit unsigned channels
      - `rgb48le`: 16bit rgb. packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
+   - `decompress`:
+     - `r3d`: works on all platforms
+     - `async`: currently macOS only. faster then `r3d`. `gpu` must be `metal`, `format` must be `rgb48le`.
+     - `gpu`: currently macOS only. `gpu` must be `metal`, `format` must be `rgb48le`. lower cpu load, very high gpu load. fps does not increase if scale to a lower resolution than 1/4.
 
 ### `BRAW`
 Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`

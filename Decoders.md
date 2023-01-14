@@ -26,7 +26,7 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)). `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 Properties:
-   - `gpu` or `pipeline`:
+   - `gpu`:
      - opencl: default. may fail on windows
      - cuda: 
      - metal: debay by metal. `decompress` must be `async` or `gpu`, `format` must be `rgb48le`.

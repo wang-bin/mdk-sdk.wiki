@@ -29,7 +29,7 @@ Properties:
    - `gpu`:
      - opencl: default. may fail on windows
      - cuda: 
-     - metal: debay by metal. `decompress` must be `async` or `gpu`, `format` must be `rgb48le`.
+     - metal: debay by metal. `decompress` must be `async` or `gpu`, `format` must be `rgb48le`, output is `rgba64le`
    - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
      - widthxheight: set target width and height
      - width: set target width, height = width
@@ -38,7 +38,7 @@ Properties:
      - `bgr0`: default. bgra with alpha ignored.
      - `bgra`
      - `rgbp16le`: planar rgb, 16bit unsigned channels
-     - `rgb48le`: 16bit rgb. packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
+     - `rgb48le`: 16bit rgb. `gpu=metal` will output `rgba64le`, otherwise packed 3 channels rgb is not recommended because not supported by gpu renderers except OpenGL.
    - `decompress`:
      - `r3d`: works on all platforms
      - `async`: currently macOS only. faster then `r3d`. `gpu` must be `metal`, `format` must be `rgb48le`.

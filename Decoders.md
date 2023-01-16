@@ -28,9 +28,10 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlo
 
 Properties:
    - `gpu`:
-     - opencl: default. may fail on windows
-     - cuda: 
+     - opencl: default. should work everywhere.
+     - cuda: seems slowest
      - metal: debay by metal. `decompress` must be `async` or `gpu`, `format` must be `rgb48le`, output is `rgba64le`
+     - other values: use cpu decoder. other decoders will fallback to cpu decoder if fail to initialize.
    - `scale`: down scale to a resolution closest to given target resolution. **can significantly improve performance**. usually you can use screen resolution or video renderer resolution. value patterns are
      - widthxheight: set target width and height
      - width: set target width, height = width

@@ -23,7 +23,8 @@ All platforms. ffmpeg software decoder. It's the default decoder if no name is s
 
 
 ### `R3D`
-You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)). `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
+You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)) to app working dir, or `SetGlobalOption("R3DSDK_DIR", "your r3d runtime dir")`. `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
+
 
 Properties:
    - `gpu`:

@@ -100,9 +100,12 @@ public:
 Predefined events are:
 
 - `{timestamp(ms), "render.video", "1st_frame"}`: when the first frame is rendererd
-- `{error, "decoder.audio", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
-- `{error, "decoder.video", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
-- `{error, "decoder.subtitle", "open", stream}`: decoder of a stream is open, or failed to open if error != 0.
+- `{error, "decoder.audio", "open", stream}`: decoder of a stream open error.
+- `{error, "decoder.video", "open", stream}`: decoder of a stream open error.
+- `{error, "decoder.subtitle", "open", stream}`: decoder of a stream open error.
+- `{0, "decoder.audio", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
+- `{0, "decoder.video", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
+- `{0, "decoder.subtitle", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
 - `{progress 0~100, "reader.buffering"}`: error is buffering progress
 - `{0/1, "thread.audio", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
 - `{0/1, "thread.video", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)

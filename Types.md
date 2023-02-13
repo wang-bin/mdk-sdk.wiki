@@ -111,6 +111,7 @@ Predefined events are:
 - `{0/1, "thread.video", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
 - `{0/1, "thread.subtitle", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)
 - `{error, "snapshot", saved_file if no error and error string if error < 0}`: if `snapshot()` called
+- `{0, "cc"}`: the 1st closed caption data is decoded. can be used in ui to show `CC` button
 
 
 ## struct SnapshotRequest

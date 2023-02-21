@@ -9,7 +9,8 @@ Available builtin decoder names and properties are:
 All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
-   - `hwaccel`: test only
+   - `hwaccel`: codec name suffix, a (hardware) decoder name is `{codec}_{suffix}` will be selected. For example `FFmpeg:hwaccel=rkmpp:hwcontext=drm`.
+   - `hwcontext`: AVHWDeviceType to use. the value is `av_hwdevice_get_type_name()`. For decoding in current FFmpeg version it's cuda, drm, dxva2, d3d11va, qsv, vaapi, vdpau, videotoolbox, mediacodec. Also support for a future hardware decoder with internal hwconfig method.
    - `drop`: 0, 1(default), 2, 3. control frame drop in decoder
      - 0: never drop
      - 1: drop non-ref frames when seeking

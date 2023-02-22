@@ -165,8 +165,22 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
+- `display`: va display type, can be `x11`, `drm`
+- `x11`: x11 display ptr value as a string
+- `drm`, `device`: drm device path
+- `DRMFd`: address of drm fd
+- `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`
+- `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.
+
+|display\interop|  x11 pixmap   |   legacy drm   |   drm2   |
+|---------------|---------------|----------------|----------|
+|  x11          |    EGL/GLX    |       EGL      |    EGL   |
+|  drm          |               |       EGL      |    EGL   |
 
 You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
+
+### `VADRM`
+almost the same as `VAAPI` except the output is drm prime instead of vaapi surface
 
 ### `VDPAU`
 Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:

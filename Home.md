@@ -76,6 +76,8 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 - [C++ TLS](https://github.com/wang-bin/ThreadLocal)
 - [C++ compatibility layer](https://github.com/wang-bin/cppcompat)
 - [cmake tools](https://github.com/wang-bin/cmake-tools)
+- [Blackmagic RAW](https://github.com/wang-bin/mdk-braw)
+- [R3D RAW](https://github.com/wang-bin/mdk-r3d)
 
 ### Examples and Plugins for Other Frameworks
 - [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)

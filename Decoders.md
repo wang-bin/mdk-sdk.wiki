@@ -105,6 +105,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
      - 11: (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
+     - 12: use d3d12 device, hardware accelerated. currently only `copy=1` is supported
    - `pool`: 
      - 0: default for audio(required by dolby audio decoder?). allocate memory for every decoded sample if necessary.
      - 1: default for video. use a pool for decoded samples to reduce memory allocation and copy.
@@ -167,7 +168,8 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). Properties:
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
 - `display`: va display type, can be `x11`, `drm`
 - `x11`: x11 display ptr value as a string
-- `drm`, `device`: drm device path
+- `drm`: drm device path
+- `device`: drm device path on linux(same as `drm`), adapter index or vendor name(case insensitive substring) on windows.
 - `DRMFd`: address of drm fd
 - `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`
 - `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.

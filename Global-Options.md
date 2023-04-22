@@ -4,14 +4,19 @@
 |----------------------|------------|-------|------------|-----------|
 | logLevel, log        |string<br>int<br>LogLevel| LogLevel, it's raw int value, or it's name "Error", "Warning", "Info", "Debug", "All"|Debug   | By default log is disabled, you must also call `setLogHandler()` to enable, then a custom log handler will test log level. Use setLogHandler(nullptr) once to log to std::clog, twice to disable log completely. |
 |ffmpeg.loglevel       |string      |quiet, panic, fatal, error, warning, info, verbose, debug, trace|info|  |
+|ffmpeg.cpuflags       |string      | | | cpu flags |
 | ${avmodule}_lib, e.g. avcodec_lib|string      |       |            |path or name of ffmpeg module, ${avmodule} can be avutil, avcodec, avformat, swscale, swresample, avfilter. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | ${avmodule}, e.g. avcodec |void*<br>string |       |            |handle(void*) or path(string) of ffmpeg module. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | avformat             |string      |key1=val1:key2=val2...|   | avformat module options, for example "fflags=nobuffer:analyzeduration=1000000" |
 |videoout.clear_on_stop| int<br>bool  |        | true        | clear renderer if stopped by user |
-|videoout.hdr          |int<br>string  |0,1   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11) |
+|videoout.hdr          |int<br>string  |0,1   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11). overrides Player.set(ColorSpace) |
 |"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` **Required by android if no System.loadLibrary("mdk")**             |
 |"ffmpeg.configuration"|const char* |       |             | Get only. The most recent loaded ffmpeg module configuration |
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |
 |"demuxer.live_eos_timeout"| int    |        | 5000       | timeout(ms) for live recorded video EOS         |
+|"demuxer.io"| int    | 0,1,2  | 1       | 0: demuxer internal io. 1: prefer own io module. 2: always use own io module   |
 |profiler.gpu          |int<br>bool<br>string|0,1<br>true,false| 0 | sample the gpu time to render a frame. the value will be shown in the log if LogLevel::All is set |
+|plugins_dir           |string      | |             | plugins directory. MUST set before "plugins" if not in default dirs|
 |plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw")`, enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|
+|R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir|
+

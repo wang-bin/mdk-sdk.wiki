@@ -2,17 +2,17 @@ All hardware decoders in mdk supports interop with at least 1 gpu render api. It
 
 ## Supported Hardware Decoder and GPU Renderer API Interop
 
-|    Decode\Render   |       OpenGL      |      OpenGL ES    |     D3D11   | Metal | Vulkan |
-|--------------------|-------------------|-------------------|-------------|-------|--------|
-|  VideoToolbox,VT   |        Y          | Y(macOS ANGLE,iOS)|     N/A     |  Y    |
-|     QSV(dxva)      |        Y          |     Y             |      Y      |
-|  D3D11,MFT:d3d=11  |   Y(wgl ext)      | Y(eglpbuf,stream) |      Y      |
-|   DXVA,MFT:d3d=9   |   Y(wgl ext)      |     Y(eglpbuf)    |   Y(dxgi)   |
+|    Decode\Render   |       OpenGL      |      OpenGL ES    |     D3D11   |  D3D12 | Metal | Vulkan |
+|--------------------|-------------------|-------------------|-------------|--------|-------|--------|
+|  VideoToolbox,VT   |        Y          | Y(macOS ANGLE,iOS)|     N/A     |        |  Y    |
+|     QSV(dxva)      |        Y          |     Y             |      Y      |        |
+|  D3D11,MFT:d3d=11  |   Y(wgl ext)      | Y(eglpbuf,stream) |      Y      |        |
+|   DXVA,MFT:d3d=9   |   Y(wgl ext)      |     Y(eglpbuf)    |   Y(dxgi)   |        |
 |      CUDA,NVDEC    |        Y          |     Y(linux)      |      Y      |
-| VAAPI X11 display  |Y(pixmap,egl drm/drm2) |Y(GLX:pixmap,egl drm/drm2)|     N/A     |
-| VAAPI DRM display  |       Y(EGL)      |     Y(EGL)        |     N/A     |
-| DRM Prime decoders(V4L2,rkmpp)|      Y(EGL)      |     Y(EGL)        |     N/A     |
-|       VDPAU        |Y(video,output,x11)|     Y(x11 egl)    |     N/A     |
-|     MediaCodec     |        ?          | Y(surfacetexture,ahardwarebuf) |     N/A     |          
-|       MMAL         |                   |     Y             |     N/A     |
-|      CedarV        |                   |     Y(UMP)        |     N/A     |
+| VAAPI X11 display  |Y(pixmap,egl drm/drm2) |Y(GLX:pixmap,egl drm/drm2)|N/A|  N/A  |
+| VAAPI DRM display  |       Y(EGL)      |     Y(EGL)        |     N/A     |   N/A  |
+| DRM Prime decoders(V4L2,rkmpp)| Y(EGL) |     Y(EGL)        |     N/A     |   N/A  |
+|       VDPAU        |Y(video,output,x11)|     Y(x11 egl)    |     N/A     |   N/A  |
+|     MediaCodec     |        ?          | Y(surfacetexture,ahardwarebuf)|N/A| N/A  |          
+|       MMAL         |                   |     Y             |     N/A     |   N/A  |
+|      CedarV        |                   |     Y(UMP)        |     N/A     |   N/A  |

@@ -6,7 +6,9 @@ To test decoder performance and options, use [DecodeFps](https://github.com/wang
 Available builtin decoder names and properties are:
 
  ### `FFmpeg`
-All platforms. ffmpeg software decoder. It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
+All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGL(or ES) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
+
+It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: codec name suffix, a (hardware) decoder name is `{codec}_{suffix}` will be selected. For example `FFmpeg:hwaccel=rkmpp:hwcontext=drm`.
@@ -215,7 +217,7 @@ Raspberry pi hardware decoder. **MDK's own implementation**. Properties:
 Sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
 
 ### `V4L2M2M`
-From ffmpeg.
+From ffmpeg. alias of `FFmpeg:hwaccel=v4l2m2m`. RaspberryPi OS system ffmpeg supports drm_prime frame output, you can use it to get better performance.
 
 ### `dav1d`
 software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll(download from https://code.videolan.org/videolan/dav1d/-/pipelines) for windows and libdav1d.so for android. Will automatically fallback to dav1d decoder if `Player.setDecoders()` is not called and dav1d library is found. Properties:

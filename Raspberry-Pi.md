@@ -38,3 +38,6 @@ In mesa vc4/6 driver environment(fake/full kms), MMAL hardware decoder is availa
 In the latest RaspberryPi OS, system ffmpeg or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames
 
 - ./glfwplay -c:v V4L2M2M:hwcontext=drm -gl test.mp4
+
+
+NOTE: if run in an x11 terminal, displaying log in the terminal may slow down video rendering, either redirect log or disable log

@@ -1,18 +1,17 @@
 ## About SDK for Raspberry Pi
-SDK is cross built by clang 8.0 with
-- cmake toolchain file https://github.com/wang-bin/cmake-tools/blob/master/raspberry-pi.clang.cmake
-- sysroot: https://sourceforge.net/projects/avbuild/files/raspberry-pi/raspberry-pi-sysroot.tar.xz/download
-- ffmpeg: https://sourceforge.net/projects/avbuild/files/raspberry-pi/ffmpeg-master-raspberry-pi-clang-lite.tar.xz/download
-- libc++ 9.0
 
-SDK can be used by any C or C++11 compiler, e.g. g++, clang
+
+[Legacy 32bit sdk for rpi](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download) is cross built by latest clang release with [modified rpi1 sysroot](https://sourceforge.net/projects/avbuild/files/raspberry-pi/raspberry-pi-sysroot.tar.xz/download) and [ffmpeg with userland mmal](https://sourceforge.net/projects/avbuild/files/raspberry-pi/ffmpeg-master-raspberry-pi-clang-lite.tar.xz/download).
+
+RECOMMEND to use generic [arm64 sdk for rpi3/4](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download)
+
 
 pi 4: ALSA_DEVICE=sysdefault
 
-clang >= 9 result dso can not be loaded on rpi1, maybe there is a bug in lld
+> legacy sdk warning: clang >= 9 result dso can not be loaded on rpi1, maybe there is a bug in lld
 
 ### Runtime Requirements
-- glibc 2.12 (ubuntu 12.04)
+- legacy sdk: glibc 2.12 (ubuntu 12.04)
 - gapless playback hardware decoders may requires 256M GPU memory
 
 ### Supported Graphics APIs:
@@ -22,19 +21,25 @@ clang >= 9 result dso can not be loaded on rpi1, maybe there is a bug in lld
 ### Hardware Decoders
 - mmal: builtin mmal decoder implementation
 - MMAL: FFmpeg mmal decoder implementation
-- V4L2: or "FFmpeg:hwaccel=v4l2m2m"
+- V4L2M2M: or "FFmpeg:hwaccel=v4l2m2m"
+- **FFmpeg:hwcontext=drm**: use the latest RaspberryPi OS system ffmpeg
 
 ### BRCM Firmware Environment
 In legacy driver environment, hardware decoder (MMAL, mmal) supports zero copy rendering in GLES2 and has the best performance
-- legacy driver gles2 in mdkplay example: ./mdkplay -c:v MMAL test.mp4
+- legacy driver gles2 in window example: ./window -c:v MMAL test.mp4
 
 ### VC4/6 environment
 
-In mesa vc4/6 driver environment(fake/full kms), hardware decoder is available, but zero copy rendering is not
-- vc4/6 egl+es2: LD_PRELOAD=libX11.so.6 ./mdkplay -c:v MMAL test.mp4 # if not link against libX11(except weak) or libpulse
-- vc4/6 glx: GL_ES=0 LD_PRELOAD=libGL.so.1 ./mdkplay -c:v MMAL test.mp4 # if not link against libGL or libOpenGL
-- vc4/6 wayland: ./mdkplay -c:v MMAL test.mp4  # assume weston is running in x11 or CLI mode via weston-launch
-- vc4/6 gbm: ./mdkplay -surface gbm -c:v MMAL test.mp4  # assume weston is running # in CLI mode
+In mesa vc4/6 driver environment(fake/full kms), MMAL hardware decoder is available, but zero copy rendering is not
+- vc4/6 egl+es2: LD_PRELOAD=libX11.so.6 ./window -c:v MMAL test.mp4 # if not link against libX11(except weak) or libpulse
+- vc4/6 glx: GL_ES=0 LD_PRELOAD=libGL.so.1 ./window -c:v MMAL test.mp4 # if not link against libGL or libOpenGL
+- vc4/6 wayland: ./window -c:v MMAL test.mp4  # assume weston is running in x11 or CLI mode via weston-launch
+- vc4/6 gbm: ./window -surface gbm -c:v MMAL test.mp4  # assume weston is running # in CLI mode
+
+In the latest RaspberryPi OS, system ffmpeg or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames
+
+- ./glfwplay -c:v V4L2M2M:hwcontext=drm -gl test.mp4
+
 
 Tested on rpi1 and rpi3.
 

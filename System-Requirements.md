@@ -65,7 +65,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 - libgbm1: gbm surface for egl context
 - libwayland-client0
 - libgl1-mesa-glx
-- ffmpeg>=4.0: **you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning**
+- ffmpeg>=4.0: system ffmpeg or the one in sdk. **you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning**
 
 Optional:
 - libegl1-mesa: egl context

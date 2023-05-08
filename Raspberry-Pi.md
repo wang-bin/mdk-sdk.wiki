@@ -1,9 +1,8 @@
 ## About SDK for Raspberry Pi
 
-
 [Legacy 32bit sdk for rpi](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download) is cross built by latest clang release with [modified rpi1 sysroot](https://sourceforge.net/projects/avbuild/files/raspberry-pi/raspberry-pi-sysroot.tar.xz/download) and [ffmpeg with userland mmal](https://sourceforge.net/projects/avbuild/files/raspberry-pi/ffmpeg-master-raspberry-pi-clang-lite.tar.xz/download).
 
-RECOMMEND to use generic [arm64 sdk for rpi3/4](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download)
+RECOMMEND to use generic [linux arm64 sdk](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) for rpi3/4
 
 
 pi 4: ALSA_DEVICE=sysdefault
@@ -39,8 +38,3 @@ In mesa vc4/6 driver environment(fake/full kms), MMAL hardware decoder is availa
 In the latest RaspberryPi OS, system ffmpeg or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames
 
 - ./glfwplay -c:v V4L2M2M:hwcontext=drm -gl test.mp4
-
-
-Tested on rpi1 and rpi3.
-
-> Note: the latest sdk links against libGL.so.1, so no need to set LD_PRELOAD.

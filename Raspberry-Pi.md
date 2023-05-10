@@ -35,9 +35,9 @@ In mesa vc4/6 driver environment(fake/full kms), MMAL hardware decoder is availa
 - vc4/6 wayland: ./window -c:v MMAL test.mp4  # assume weston is running in x11 or CLI mode via weston-launch
 - vc4/6 gbm: ./window -surface gbm -c:v MMAL test.mp4  # assume weston is running # in CLI mode
 
-In the latest RaspberryPi OS, system ffmpeg or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames
+In the latest RaspberryPi OS, system ffmpeg or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames. It's better to use OpenGLES + EGL.
 
-- ./glfwplay -c:v V4L2M2M,FFmpeg:hwcontext=drm:external=rgb -gl test.mp4
+- ./glfwplay -c:v V4L2M2M,FFmpeg:hwcontext=drm -gl test.mp4
 
 
 NOTE: if run in an x11 terminal, displaying log in the terminal may slow down video rendering, either redirect log or disable log

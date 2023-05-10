@@ -104,11 +104,11 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
 
 ### `MFT`
 **RECOMMENDED** for windows. Win32, UWP hardware and software decoder via Media Foundation. **MDK's own implementation**. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
-   - `d3d`: can be 0, 9, 11.
+   - `d3d`: can be 0, 9, 11, 12.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
-     - 11: (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
-     - 12: use d3d12 device, hardware accelerated. currently only `copy=1` is supported
+     - 11: default. (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
+     - 12: use d3d12 device, hardware accelerated. currently only copy mode is supported
    - `pool`: 
      - 0: default for audio(required by dolby audio decoder?). allocate memory for every decoded sample if necessary.
      - 1: default for video. use a pool for decoded samples to reduce memory allocation and copy.

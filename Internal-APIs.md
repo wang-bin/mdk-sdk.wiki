@@ -1,1 +1,0 @@
-They are used by mdk framework internally, and also can be used by users to create plugins and utilities. Interal APIs are c++ Abi dependent, so they are not included in sdk packages.

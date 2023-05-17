@@ -122,9 +122,8 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`
    - `ignore_level`
-   - `nthandle`: 0(default) or 1. resource sharing via nthandle. (not confirmed)
-   - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`
-   - `shared`: 0 or 1(default). resource sharing via legacy mechanism
+   - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`. for d3d=11 win8+.
+   - `shared`: 0 or 1(default). resource sharing via legacy mechanism. for d3d=11 win8+.
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
 

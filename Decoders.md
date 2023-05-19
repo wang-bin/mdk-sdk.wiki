@@ -109,6 +109,9 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
      - 11: default. (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
      - 12: use d3d12 device, hardware accelerated. currently only copy mode is supported
+   - `fallback`:
+     - 1: default. fallback to lower d3d version if specified version is unsupported. will not fallback to `d3d=0`
+     - 0: returns error if failed to use given d3d version
    - `pool`: 
      - 0: default for audio(required by dolby audio decoder?). allocate memory for every decoded sample if necessary.
      - 1: default for video. use a pool for decoded samples to reduce memory allocation and copy.
@@ -124,6 +127,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `ignore_level`
    - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`. for d3d=11 win8+.
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism. for d3d=11 win8+.
+   - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. best performance if output texture is shader resource, but may result in decode error for some gpus.
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
 

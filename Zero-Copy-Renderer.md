@@ -12,7 +12,7 @@ All hardware decoders in mdk supports interop with at least 1 gpu render api. It
 |      CUDA,NVDEC    |        Y          |     Y(linux)      |      Y      |
 | VAAPI X11 display  |Y(pixmap,egl drm/drm2) |Y(GLX:pixmap,egl drm/drm2)|N/A|  N/A  |
 | VAAPI DRM display  |       Y(EGL)      |     Y(EGL)        |     N/A     |   N/A  |
-|    VAAPI Win32     |
+|    VAAPI Win32     |                   |                   |             |   Y    |
 | DRM Prime decoders(V4L2M2M,rkmpp,rpi)| Y(EGL) |     Y(EGL)        |     N/A     |   N/A  |
 |       VDPAU        |Y(video,output,x11)|     Y(x11 egl)    |     N/A     |   N/A  |
 |     AMediaCodec    |        ?          | Y(surfacetexture,ahardwarebuf)|N/A| N/A  |          

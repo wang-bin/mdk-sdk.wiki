@@ -168,14 +168,14 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
 
 
 ### `VAAPI`
-Linux hardware decoder for intel and AMD GPUs(from ffmpeg). Properties:
+Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
 - `display`: va display type, can be `x11`, `drm`
 - `x11`: x11 display ptr value as a string
 - `drm`: drm device path
-- `device`: drm device path on linux(same as `drm`), adapter index or vendor name(case insensitive substring) on windows.
+- `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.
 - `DRMFd`: address of drm fd
 - `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`
 - `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.

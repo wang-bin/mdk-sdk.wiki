@@ -9,7 +9,7 @@ All hardware decoders in mdk supports interop with at least 1 gpu render api. It
 | MFT:d3d=12         |                   |                   |             |   Y    |
 |  D3D11,MFT:d3d=11  |   Y(wgl ext)      | Y(eglpbuf,stream) |      Y      |   Y    |
 |   DXVA,MFT:d3d=9   |   Y(wgl ext)      |     Y(eglpbuf)    |   Y(dxgi)   |        |
-|      CUDA,NVDEC    |        Y          |     Y(linux)      |      Y      |
+|      CUDA,NVDEC    |        Y          |     Y(linux)      |      Y      |   Y    |
 | VAAPI X11 display  |Y(pixmap,egl drm/drm2) |Y(GLX:pixmap,egl drm/drm2)|N/A|  N/A  |
 | VAAPI DRM display  |       Y(EGL)      |     Y(EGL)        |     N/A     |   N/A  |
 |    VAAPI Win32     |                   |                   |             |   Y    |

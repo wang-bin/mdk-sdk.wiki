@@ -2,6 +2,7 @@
 |------------------|-------|---------|-------|--------------------------------|
 |  MDK_BUILD_INFO  |  int  |    2    | 0/1/2 | print build info or not. 0: no print. 1: version info only. 2: version and build details |
 |      MDK_LOG     |  int  |    0    |  0/1  | print log or not               |
+|     MDK_CLOG     |  int  |    0    |  0/1  | output log to defaul std::clog buffer |
 |  MDK_LOG_STATUS  |  int  |    1    |  0/1  | print playback progress or not |
 |      VO_DROP     | float |    0    | [0,1] | frame drop rate on video output|
 |ALSA_DEVICE       | int   |         |  0/1  | alsa device name               |
@@ -31,13 +32,10 @@
 | GL_LEGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
 | DRM_NUM          |  int  |    0    |  >=0  | drm device index |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |
-|DXGI_ADAPTER_RENDER| int  |    0    |  >=0  | dxgi adaptor for renderer |
-|D3D_FEATURE_LEVEL_RENDER| string| "12.1" | "9.1"~"12.1" | feature level for renderer | 
-|    GPU_DEBUG     |  int  |    0    |   0/1 | d3d11 debug layer | 
-|SWAPCHAIN_BUFFERS |  int  |    2    |   >1  | number of swapchain buffers |
 |USE_METADATA_PRIMARIES| int |  1    |   0/1 | use frame level mastering metadata if available |
 | GPU_TONE_MAP     |string | 2390    | 2390/hable | hdr tone map curve |
 |MIN_SEEK_FREQUENCY|  int  |    1    |   0/1 | enable frequently seek optimizations or not |
 | KEY_FRAMES_ONLY  |  int  |    0    |   0/1 | decode only key-frames or not |
 | D3D_SYNC         |string |  fence  |fence,map,query,none| d3d11 resource sync |
 | D3D_TRACE        |  int  |    0    |   0/1 | trace some d3d11/12 object life time and print logs |
+|GPU_OPTIMAL_UPLOAD|  int  |    1    |  0/1  | d3d11/12 only. optimize texture upload for UMA. value 2(d3d11 only) always enable optimal path, but result may be not expected |

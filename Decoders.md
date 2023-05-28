@@ -23,7 +23,8 @@ It's the default decoder if no name is specified. Properties(also for ffmpeg bas
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode.
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
-   - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder.
+   - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
+   - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
 
 
 ### `R3D`
@@ -177,7 +178,7 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 - `drm`: drm device path
 - `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.
 - `DRMFd`: address of drm fd
-- `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`
+- `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`. legacy `drm` may not work on new drivers.
 - `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.
    - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
 
@@ -189,7 +190,7 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
 
 ### `VADRM`
-almost the same as `VAAPI` except the output is drm prime instead of vaapi surface
+almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
 
 ### `VDPAU`
 Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:

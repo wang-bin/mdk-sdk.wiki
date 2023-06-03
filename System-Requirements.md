@@ -59,16 +59,17 @@ sdk package: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/fil
 ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~9. previous sdks depend on glibc++ 3.4.22(g++6)
-- libva version 2 or 1: libva2, libva-x11-2, libva-drm2 or libva1, libva-x11-1, libva-drm1. Running `apt install vainfo` will install these
+- libva version 2: libva2, libva-x11-2, libva-drm2. Running `apt install vainfo` will install these
 - libasound2: audio
 - libdrm2
 - libgbm1: gbm surface for egl context
 - libwayland-client0
 - libgl1-mesa-glx
+- libegl1-mesa: egl context
 - ffmpeg>=4.0: system ffmpeg or the one in sdk. **you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning**
 
 Optional:
-- libegl1-mesa: egl context
+- libmfx1, libvpl2: QSV decoder
 - **libvdpau1: vdpau rendering. (and required by ffmpeg decoder)**
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1

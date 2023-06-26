@@ -213,7 +213,7 @@ For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest fram
 Seek to a give position.
 - **pos** target position. If `flags` has `SeekFlag::Frame`, pos is ***frame count***, otherwise it's milliseconds.
     - If pos > media time range, e.g. INT64_MAX, will seek to the last frame of media for SeekFlag::AnyFrame, and the last key frame of media for SeekFlag::Fast.
-    - If pos > media time range with SeekFlag::AnyFrame, playback will stop unless setProperty("continue_at_end", "1") was called
+    - If pos > media time range with SeekFlag::AnyFrame, playback will stop unless setProperty("keep_open", "1") was called
 - **[flags](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-seekflag-flags)** If has flag SeekFlag::Frame, only `SeekFlag::FromNow|SeekFlag::Frame` is supported, and video frame rate MUST be known.
 - **cb** callback to be invoked when stream seek finished and before any frame decoded(ret >= 0), error occured(ret < 0, usually -1) or skipped because of unfinished previous seek(ret == -2), out of range(-4) or media unloaded.
 
@@ -363,7 +363,7 @@ Set additional properties. Can be used to store user data, or change player beha
   Predefined properties are:
   - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
-  - "continue_at_end": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
+  - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
 

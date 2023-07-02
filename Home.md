@@ -79,7 +79,8 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 - [as a qtmultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
 
 ### Language Bindings
-- [swift binding](https://github.com/wang-bin/mdkSwift)
+- [Swift binding](https://github.com/wang-bin/mdkSwift)
+- [Flutter/Dart](https://pub.dev/packages/fvp)
 
 ## Sponsors
 [![Sportimization](https://www.sportimization.com/assets/images/logo_sportimization_small.png)](https://www.sportimization.com)

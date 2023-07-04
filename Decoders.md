@@ -18,10 +18,10 @@ It's the default decoder if no name is specified. Properties(also for ffmpeg bas
      - 1: drop non-ref frames when seeking
      - 2: drop non-ref frames
      - 3: only decode I-frames
-   - `sw_fallback`: 0 or 1(default). fallback to sw dec if hw dec error occured
+   - `sw_fallback`: 0(default) or 1. fallback to sw dec if hw dec error occured. Usually should be disabled, you can use a decoder list instead `Player.setDecoders(MediaType::Video, ["D3D11", "FFmpeg"])`, otherwise won't try the next decoder if failed.
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
-   - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode.
+   - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
    - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
    - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`

@@ -194,7 +194,7 @@ Enable given tracks of a type to decode and render. The first track of each type
     - return true to abort current operation on timeout
     - A null callback can abort current operation
 
-### `void prepare(int64_t startPosition = 0, PrepareCallback cb = nullptr, SeekFlag flags = SeekFlag::FromStart)`
+### `void prepare(int64_t startPosition = 0, function<bool(int64_t position, bool* boost)> cb = nullptr, SeekFlag flags = SeekFlag::FromStart)`
 Preload a media and then becomes `State::Paused`.
 
 To play a media from a given position, call `prepare(ms)` then `setState(State::Playing)`.
@@ -202,12 +202,9 @@ To play a media from a given position, call `prepare(ms)` then `setState(State::
 - **startPosition** start from position, relative to media start position(i.e. `MediaInfo.start_time`)
 - **flags** seek flag if startPosition != 0.
 - **cb**: if startPosition > 0, same as callback of `seek()`, called after the first frame is decoded or load/seek/decode error. If startPosition == 0, called when media is loaded and mediaInfo is ready or load error
+    - position: seek result, < 0 is error
+    - boost: in callback can be set by user(*boost = true/false) to boost the first frame rendering. default is true. example: always return false can be used as [media information reader](https://github.com/wang-bin/mdk-examples/blob/master/Native/MediaInfoReader.cpp#L23)
 
-NOTE: the result position in PrepareCallback is usually <= requested startPosition, while timestamp of the first frame decoded after seek is the nearest position to requested startPosition
-
-For fast seek(has flag `SeekFlag::Fast`), the first frame is a key frame whose timestamp >= startPosition
-
-For accurate seek(no flag `SeekFlag::Fast`), the first frame is the nearest frame whose timestamp <= startPosition, but the position passed to callback is the key frame position <= startPosition
 
 ### `bool seek(int64_t pos, SeekFlag flags, std::function<void(int64_t ret)> cb = nullptr)`
 Seek to a give position.

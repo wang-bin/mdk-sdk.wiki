@@ -201,7 +201,7 @@ To play a media from a given position, call `prepare(ms)` then `setState(State::
 
 - **startPosition** start from position, relative to media start position(i.e. `MediaInfo.start_time`)
 - **flags** seek flag if startPosition != 0.
-- **cb**: callback invoked when stream seek is finished but before any frame decoded
+- **cb**: if startPosition > 0, same as callback of `seek()`, called after the first frame is decoded or load/seek/decode error. If startPosition == 0, called when media is loaded and mediaInfo is ready or load error
 
 NOTE: the result position in PrepareCallback is usually <= requested startPosition, while timestamp of the first frame decoded after seek is the nearest position to requested startPosition
 

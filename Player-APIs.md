@@ -30,7 +30,7 @@ MUST be after main media `setMedia(url)`.
 
 If url is empty, use 'type' tracks in MediaType::Video url.
 
-A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`
+A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`, or via player property `player.setProperty("avformat.fflags", "+nobuffer"); ...`
 
 TODO: default type is Unknown
 

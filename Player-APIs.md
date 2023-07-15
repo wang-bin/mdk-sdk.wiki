@@ -365,6 +365,8 @@ Set additional properties. Can be used to store user data, or change player beha
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
+  - "avformat.some_name": avformat option, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option
+  - "avio.some_name": AVIOContext/URLProtocol option, e.g. "avio.user_agent"
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

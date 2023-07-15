@@ -3,7 +3,7 @@
 |key                   | value type |value range|default|description |
 |----------------------|------------|-------|------------|-----------|
 | logLevel, log        |string<br>int<br>LogLevel| LogLevel, it's raw int value, or it's name "Error", "Warning", "Info", "Debug", "All"|Debug   | By default log is disabled, you must also call `setLogHandler()` to enable, then a custom log handler will test log level. Use setLogHandler(nullptr) once to log to std::clog, twice to disable log completely. |
-|ffmpeg.loglevel       |string      |quiet, panic, fatal, error, warning, info, verbose, debug, trace|info|  |
+|ffmpeg.loglevel or ffmpeg.log |string |quiet, panic, fatal, error, warning, info, verbose, debug, trace, or level=name|info| set global log level, or AVClass log level via `level=name`, e.g. `trace=https`. can set different `level=name` many times |
 |ffmpeg.cpuflags       |string      | | | cpu flags |
 | ${avmodule}_lib, e.g. avcodec_lib|string      |       |            |path or name of ffmpeg module, ${avmodule} can be avutil, avcodec, avformat, swscale, swresample, avfilter. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | ${avmodule}, e.g. avcodec |void*<br>string |       |            |handle(void*) or path(string) of ffmpeg module. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|

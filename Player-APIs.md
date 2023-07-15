@@ -215,7 +215,10 @@ Seek to a give position.
     - If pos > media time range, e.g. INT64_MAX, will seek to the last frame of media for SeekFlag::AnyFrame, and the last key frame of media for SeekFlag::Fast.
     - If pos > media time range with SeekFlag::AnyFrame, playback will stop unless setProperty("keep_open", "1") was called
 - **[flags](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-seekflag-flags)** If has flag SeekFlag::Frame, only `SeekFlag::FromNow|SeekFlag::Frame` is supported, and video frame rate MUST be known.
-- **cb** callback to be invoked when stream seek finished and before any frame decoded(ret >= 0), error occured(ret < 0, usually -1) or skipped because of unfinished previous seek(ret == -2), out of range(-4) or media unloaded.
+- **cb** if succeeded, callback is called when stream seek finished and after the 1st frame decoded or decode error(e.g. video tracks disabled), ret(>=0) is the timestamp of the 1st frame(video if exists) after seek.
+
+  If error(io, demux, not decode) occured(ret < 0, usually -1) or skipped because of unfinished previous seek(ret == -2), out of range(-4) or media unloaded(-3).
+
 
   NOTE: the result position in seek callback is usually <= requested pos, while timestamp of the first frame decoded after seek is the nearest position to requested pos
 

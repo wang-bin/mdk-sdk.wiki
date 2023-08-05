@@ -251,10 +251,13 @@ NOTE: the requested state is not queued. so set one state immediately after anot
 ### `MediaStatus mediaStatus() const`
 
 
-### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
-Add a callback for MediaStatus change.
+### `Player& onMediaStatus(std::function<bool(MediaStatus oldValue, MediaStatus newValue)> cb, CallbackToken* token = nullptr)`
+Add/Remove a callback or clear all callbacks for MediaStatus change.
 - **cb**: the callback. return true.
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
+
+### `Player& onMediaStatusChanged(std::function<bool(MediaStatus)> cb, CallbackToken* token = nullptr)`
+**Deprecated**. Use `onMediaStatus` instead.
 
 
 ### `void setRenderCallback(std::function<void(void* vo_opaque)> cb)`

@@ -129,7 +129,7 @@ Set video frame display aspect ratio.
 - **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop(mdk>0.7.0 or nightly).
     - `IgnoreAspectRatio`: 0, ignore aspect ratio and scale to fit renderer viewport.
     - `KeepAspectRatio`: default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
-    - `KeepAspectRatio`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
+    - `KeepAspectRatioCrop`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
     - other value > 0: like KeepAspectRatio, but keep given aspect ratio and scale as large as possible inside renderer viewport
     - other value < 0(mdk>0.7.0 or nightly): like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
 

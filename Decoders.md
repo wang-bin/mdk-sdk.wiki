@@ -109,7 +109,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
      - 11: default. (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
-     - 12: use d3d12 device, hardware accelerated. currently only copy mode is supported
+     - 12: use d3d12 device, hardware accelerated. currently 0-copy is only supported by d3d12 renderer.
    - `fallback`:
      - 1: default. fallback to lower d3d version if specified version is unsupported. will not fallback to `d3d=0`
      - 0: returns error if failed to use given d3d version

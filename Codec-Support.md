@@ -2,7 +2,7 @@
 |--------------------|-----|-----|------------|---------|------------|--------|----------|-------|-----|-------|-------|-------|---|----|---|---|----|
 |   VT               |     |Y<br>(macOS11)|   |Y<br>(+gbrp<sup>[1]</sup><br>M1+alpha<sup>[2]</sup><br>+gray<sup>[3]</sup>) |Y<br>(420/422 10bit<sup>[0]</sup><br>+gbrp<sup>[1]</sup><br>M1+gray<sup>[3]</sup>)|  Y   | Y |   |    |    |   Y   |   Y   |     |  | | | Y |
 |VideoToolbox(FFmpeg)|     |Y<br>(macOS11)<sup>[4]</sup>| | Y |Y<sup>[4]</sup>| Y |  |  |     |   Y   |   Y    |  |   |    | | | |
-| MFT(d3d9, 11, 12)  |Y<br>(extension,<br>8k10bit)| Y | |Y<br>(extension,<br>P012/420p12bit<br><sup>[5]</sup>)| Y ||| Y | Y |Y|Y<br>extension| Y | | | | Y | |
+| MFT(d3d9, 11, 12)  |Y<br>(extension,<br>8k10bit)| Y | |Y<br>(extension,<br>P012/420p12bit<br><sup>[5]</sup>)| Y ||| Y | Y |Y|Y<br>extension| Y | | | | Y | Y |
 |   D3D11            |  Y  |  Y  |         |    Y    |     Y      |        ||       |  Y  |      |   Y   |       |   |    | | Y | |
 |   DXVA             |  Y  |  Y  |         |    Y    |     Y      |        ||      |  Y  |      |   Y   |       |   |    | | Y | |
 |   CUDA             |Y<br>(8k10bit)|Y<br>(420p12)| |Y<br>(420p12,<br>444p10/12<sup>[5]</sup>)|Y<br>(10bit)| || |Y| Y | Y | Y | |||| |

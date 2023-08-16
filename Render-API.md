@@ -15,9 +15,10 @@ OpenGL is the default api if you don't call `setRenderAPI()`. To use another api
 ## Render in a User Provided Context
 It's named "Foreign Context". Usually you have to render a frame in a correct rendering thread of the gui toolkit or app. For example, call `Player.renderVideo()` in `QOpenGLWidget::paintGL()` or similar events for Qt Apps, in `GLSurfaceView.RendereronDrawFrame(GL10 gl)` for android apps. The callback of `Player.setRenderCallback(callback)` will be called if a new frame is ready to display, you can notify your gui toolkit or app in this callback.
 
-For a foreign OpenGL context, you need to call only
+For a foreign OpenGL(or other RenderAPI) context, you need to call only
 - setVideoSurfaceSize(): frame buffer size. usually the window/surface size. call it when window is resized
-- setRenderCallback(): the callback is called when a new frame can be rendered. you can notify your rendering thread to render a video
+- setRenderCallback(): the callback is called when a new frame can be rendered. you can notify your rendering thread to render a video.
+**NOT REQUIRED** if rendering not driven by decoded video frames, e.g. Apple DisplayLink, Android GLSurfaceView. 
 - renderVideo(): rendering thread is notified and draw the frame. A valid context is requred.
 
 
@@ -31,13 +32,18 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object wit
 ```
 
 examples:
-- https://github.com/wang-bin/obs-mdk/blob/master/mdkvideo.cpp
-- https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp
-- https://github.com/wang-bin/HelloTriangle/blob/master/Renderer/AAPLRenderer.mm
-- https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm
-- https://github.com/wang-bin/mdk-examples/blob/master/WindowsStore/CoreWindowCx/App.cpp
-- https://github.com/wang-bin/mdk-examples/blob/master/SDL/sdlplay.cpp
-- https://github.com/wang-bin/mdk-examples/blob/master/Qt/QMDKRenderer.cpp
+- [OBS Studio](https://github.com/wang-bin/obs-mdk/blob/master/mdkvideo.cpp)
+- [OpenGL context created by GLFW](https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp)
+- [macOS CAOpenGLLayer](https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm)
+- [UWP CoreWindow](https://github.com/wang-bin/mdk-examples/blob/master/WindowsStore/CoreWindowCx/App.cpp)
+- [OpenGL context created by SDL](https://github.com/wang-bin/mdk-examples/blob/master/SDL/sdlplay.cpp)
+- [QtWidgets OpenGL Context](https://github.com/wang-bin/mdk-examples/blob/master/Qt/QMDKRenderer.cpp)
+- [QtQuick RHI](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePub.cpp)
+- [D3D11 texture in Flutter](https://github.com/wang-bin/fvp/blob/master/windows/fvp_plugin.cpp)
+- [Linux OpenGL in Flutter](https://github.com/wang-bin/fvp/blob/master/linux/fvp_plugin.cc)
+- [macOS/iOS MTLTexture in Flutter](https://github.com/wang-bin/fvp/blob/master/darwin/Classes/FvpPlugin.mm)
+- [macOS/iOS MTLView in Swift](https://github.com/wang-bin/mdkSwift/blob/main/Player.swift#L171)
+- [Android GLSurfaceView](https://github.com/wang-bin/mdk-android/blob/master/app/src/main/java/com/mediadevkit/mdkplayer/MainActivity.java#L164)
 
 
 ## Render On a Platform Surface
@@ -55,10 +61,13 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initia
 ```
 
 examples:
-- https://github.com/wang-bin/mdk-examples/blob/master/Native/x11play.cpp
-- https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp
-- https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm
-- https://github.com/wang-bin/mdk-examples/tree/master/WindowsStore/XamlCx
+- [X11 Window + OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/Native/x11play.cpp)
+- [GLFW window + D3D11/Metal/OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp)
+- [iOS UIView Metal](https://github.com/wang-bin/HelloTriangle/blob/master/Renderer/AAPLRenderer.mm)
+- [macOS NSView OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm)
+- [UWP XAML SwapChainPanel](https://github.com/wang-bin/mdk-examples/tree/master/WindowsStore/XamlCx)
+- [Android Surface from SurfaceTexture in Flutter](https://github.com/wang-bin/fvp/blob/master/android/fvp_plugin.cpp#L73)
+- [Android Surface from SurfaceView](https://github.com/wang-bin/mdk-android/blob/master/sdk/src/main/cpp/MDKPlayerJNI.cpp#L225)
 
 ## Render On a Surface Created Internally
 Use `Player.createSurface()` to create variant kinds of surface supported by current OS.

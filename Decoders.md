@@ -189,6 +189,8 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 
 You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
 
+For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22)
+
 ### `VADRM`
 almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
 
@@ -203,6 +205,7 @@ Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 
 You may have to set environment var `VDPAU_DRIVER` if the default does not work. For example `export VDPAU_DRIVER=radeonsi` for amd
 
+You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22)
 
 ### `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:

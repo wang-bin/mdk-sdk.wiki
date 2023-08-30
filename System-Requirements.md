@@ -5,6 +5,8 @@ sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files
 
 API level >= 16, i.e. android 4.1+
 
+NDK >= 23: there is an abi break in 23. we use the latest ndk.
+
 Optional:
 - libass.so to support text subtitles
 

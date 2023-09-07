@@ -8,7 +8,7 @@ Available builtin decoder names and properties are:
  ### `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
 
-It's the default decoder if no name is specified. Properties(also for ffmpeg based hw decoders):
+It's the default decoder if no name is specified. Properties(**also for ffmpeg based hw decoders**):
    - `threads`: number of decoding threads. 0: logical cpu cores+1
    - `codec`: force a codec name
    - `hwaccel`: codec name suffix, a (hardware) decoder name is `{codec}_{suffix}` will be selected. For example `FFmpeg:hwaccel=rkmpp:hwcontext=drm`.
@@ -199,6 +199,10 @@ Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: `XOpenDisplay()` parameter
+- `interop`: force an interop method, can be
+    - `video`: map `VdpVideoSurface` as yuv textures. **default** for nvidia gpus
+    - `output`: map `VdpOutputSurface` as an rgb texture. **default** for non-nvidia gpus
+    - `pixmap`: render to an x11 pixmap and use as an rgb texture. support any combination of EGL+OpenGLES and GLX+OpenGL/OpenGLES. But seems broken in my recent test on some devices.
 - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
 - `kernel_driver`: NOT IMPLEMENTED
 - `driver`: NOT IMPLEMENTED

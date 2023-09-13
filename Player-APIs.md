@@ -30,7 +30,14 @@ MUST be after main media `setMedia(url)`.
 
 If url is empty, use 'type' tracks in MediaType::Video url.
 
-A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`, or via player property `player.setProperty("avformat.fflags", "+nobuffer"); ...`
+A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example, to speedup opening rtsp the default options is not suitable. `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`, or via per player property(**recommended**)
+```
+player.setProperty("avformat.fflags", "+nobuffer"); 
+player.setProperty("avformat.analyzeduration", "10000"); 
+player.setProperty("avformat.probesize", "1000"); 
+player.setProperty("avformat.fpsprobesize", "0"); 
+player.setProperty("avformat.avioflags", "direct"); 
+```
 
 TODO: default type is Unknown
 

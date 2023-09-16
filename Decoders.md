@@ -178,9 +178,14 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 - `drm`: drm device path
 - `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.
 - `DRMFd`: address of drm fd
-- `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`. legacy `drm` may not work on new drivers.
+- `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`, `dri3`. legacy `drm` may not work on new drivers.
+    - `x11`: glx texture or egl image from pixmap. requires libva-x11. may not work for some drivers/hardwares, e.g. intel iHD/i965 driver may report error in vaPutSurface, and `eglCreateImageKHR` may fail, then will fallback to `dri3` interop. Supports `external=1` property.
+    - `dri3`: glx texture or egl image from x11 dri3 pixmap from drm exported from libva. requires `VAEntrypointVideoProc`(`vainfo -a`). for intel you may need `intel-media-va-driver-non-free`, other drivers(free iHD and i965) may not support VideoProc. Tested on intel, amd gpus. `dri3` may be more efficient than `x11` interop(no blit). Supports `external=1` property.
+    - `drm`: legacy drm prime api from libva-drm
+    - `drm2`: drm prime 2 api from libva-drm
+
 - `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.
-- `external`: 0(default) or 1(auto detect). **OpenGLES** is required. Use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
+- `external`: 0(default) or 1(auto detect). **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
 
 
 For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combinations are supported.

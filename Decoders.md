@@ -183,7 +183,7 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 - `external`: 0(default) or 1(auto detect). **OpenGLES** is required. Use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
 
 
-For drm/drm2 interop, all `display`, `interop`, `composed` and `external` are supported.
+For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combinations are supported.
 
 
 |display\interop|  x11 pixmap   |   legacy drm   |   drm2   |

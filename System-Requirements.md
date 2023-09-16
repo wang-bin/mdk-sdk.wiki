@@ -90,6 +90,7 @@ all devices (or glibc >= 2.4)
 - libdrm2
 - libgbm1: gbm surface for egl context (VC4)
 - libwayland-client0
+- libxcb-dri3, libx11-xcb1
 - ffmpeg>=4.0: you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning
 
 Optional:

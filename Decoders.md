@@ -180,7 +180,7 @@ Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on w
 - `DRMFd`: address of drm fd
 - `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`. legacy `drm` may not work on new drivers.
 - `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.
-   - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
+- `external`: 0(default) or 1(auto detect). **OpenGLES** is required. Use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
 
 |display\interop|  x11 pixmap   |   legacy drm   |   drm2   |
 |---------------|---------------|----------------|----------|

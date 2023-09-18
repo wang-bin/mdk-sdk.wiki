@@ -124,8 +124,8 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `vendor`: d3d11 device vendor name. can be intel, amd, nvidia, qualcom, microsoft
    - `adapter`: d3d9/11 adapter number. default 0. Used to select GPU for decoding. -1 to select by system
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
-   - `ignore_profile`
-   - `ignore_level`
+   - `ignore_profile`: ignore h264 profile. default 0.
+   - `ignore_level`: default 1. doc says max h264 level is 5.1, but actually higher level is also supported.
    - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`. for d3d=11 win8+.
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism. for d3d=11 win8+.
    - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. best performance if output texture is shader resource, but may result in decode error for some gpus.

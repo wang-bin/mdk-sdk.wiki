@@ -63,11 +63,20 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 - macOS, iOS: `player.setDecoders(MediaType::Video, {"VT", "hap", "FFmpeg", "dav1d"});`
 - Windows: `player.setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "CUDA", "hap", "FFmpeg", "dav1d"});`
-- Linux: `player.setDecoders(MediaType::Video, {"VAAPI", "VDPAU", "CUDA", "hap", "FFmpeg", "dav1d"});`
-- Android: `player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+- Linux:
+```cpp
+    // XInitThreads(); // If using x11. before any x11 api call. some gui toolkits already call this, e.g. qt, glfw
+    SetGlobalOption("X11Display", DisplayPtr); // If using x11. Requred by VAAPI, VDPAU
+    player.setDecoders(MediaType::Video, {"VAAPI", "VDPAU", "CUDA", "hap", "FFmpeg", "dav1d"});
+```
+- Android:
+```cpp
+    SetGlobalOption("JavaVM", JvmPtr); // REQUIRED
+    player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+````
 
 #### Live streams (RTSP, RTMP etc.) low latency
-```
+```cpp
 player.setProperty("avformat.fflags", "+nobuffer"); 
 player.setProperty("avformat.analyzeduration", "10000"); 
 player.setProperty("avformat.probesize", "1000"); 

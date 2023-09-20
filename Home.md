@@ -29,8 +29,13 @@
 ### CMake
 
 ```
-	include(mdk-sdk-dir/lib/cmake/FindMDK.cmake)
+	include(${MDK_SDK_DIR}/lib/cmake/FindMDK.cmake)
 	target_link_libraries(your_target PRIVATE mdk)
+```
+
+### Qt qmake
+```
+include($$MDK_SDK_DIR/mdk.pri)
 ```
 
 ### CocoaPods

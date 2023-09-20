@@ -28,25 +28,27 @@
 
 ### CMake
 
-```
-	include(${MDK_SDK_DIR}/lib/cmake/FindMDK.cmake)
-	target_link_libraries(your_target PRIVATE mdk)
+```cmake
+  include(${MDK_SDK_DIR}/lib/cmake/FindMDK.cmake)
+  target_link_libraries(your_target PRIVATE mdk)
 ```
 
 ### Qt qmake
-```
+```qmake
 include($$MDK_SDK_DIR/mdk.pri)
 ```
 
 ### CocoaPods
+```ruby
+pod 'mdk'
+```
 
-> For macOS and iOS
+Optionally you can use [mdk.xcframework](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download) directly.
 
-` pod 'mdk'`
-
-Optionally you can use [mdk.xcframework](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
-
-If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with content `[ -n "$CODE_SIGN_IDENTITY" ] && find "$BUILT_PRODUCTS_DIR" -depth -name "libffmpeg*.dylib" -exec codesign -i mdk.framework.ffmpeg -f -vvvv -s"${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements,flags {} \;`
+If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with content
+```bash
+[ -n "$CODE_SIGN_IDENTITY" ] && find "$BUILT_PRODUCTS_DIR" -depth -name "lib*.dylib" -exec codesign -f -vvvv -s"${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements,flags {} \;
+````
 
 ### Nuget
 

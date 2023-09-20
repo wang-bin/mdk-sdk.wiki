@@ -54,6 +54,20 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 - sdk headers
 
 
+### Recommended settings
+
+- macOS, iOS: `player.setDecoders(MediaType::Video, {"VT", "hap", "FFmpeg", "dav1d"});`
+- Windows: `player.setDecoders(MediaType::Video, {"MFT:d3d=11", "D3D11", "CUDA", "hap", "FFmpeg", "dav1d"});`
+- Linux: `player.setDecoders(MediaType::Video, {"VAAPI", "VDPAU", "CUDA", "hap", "FFmpeg", "dav1d"});`
+- Android: `player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+
+#### Live streams (RTSP, RTMP etc.) low latency
+```
+player.setProperty("avformat.fflags", "+nobuffer"); 
+player.setProperty("avformat.analyzeduration", "10000"); 
+player.setProperty("avformat.probesize", "1000"); 
+player.setProperty("avformat.fpsprobesize", "0"); 
+```
 
 ## Open Source
 ### Modules and Dependencies

@@ -63,7 +63,7 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 - [av1 software decoder module](https://github.com/wang-bin/mdk-dav1d)
 - [sunxi decoder + renderer](https://github.com/wang-bin/mdk-sunxi)
 - [GFX surface and render loop](https://github.com/wang-bin/ugs)
-- [Java support](https://github.com/wang-bin/JMI)
+- [JNI C++ api](https://github.com/wang-bin/JMI)
 - [Android java and jni APIs in C++](https://github.com/wang-bin/AND)
 - [C++ TLS](https://github.com/wang-bin/ThreadLocal)
 - [C++ compatibility layer](https://github.com/wang-bin/cppcompat)

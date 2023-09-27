@@ -71,10 +71,14 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
     SetGlobalOption("X11Display", DisplayPtr); // If using x11. Requred by VAAPI, VDPAU
     player.setDecoders(MediaType::Video, {"VAAPI", "VDPAU", "CUDA", "hap", "FFmpeg", "dav1d"});
 ```
+- Raspberry Pi: use [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download), delete libffmpeg.so.* to use system ffmpeg to support h264, hevc hardware decoder and 0-copy rendering
+```cpp
+    player.setDecoders(MediaType::Video, {"V4L2M2M", "FFmpeg:hwcontext=drm", "FFmpeg"});
+```
 - Android:
 ```cpp
     SetGlobalOption("JavaVM", JvmPtr); // REQUIRED
-    player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+    player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});
 ````
 
 #### Live streams (RTSP, RTMP etc.) low latency

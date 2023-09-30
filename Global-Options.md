@@ -24,6 +24,5 @@
 |R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir|
 | eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver |
 | eglimage.external   |string/int  |0/1|auto detect| use use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
-| VDPAU_GL            | string     |    |"video" for nv, "output" otherwise| video: map video surface as semi-planar yuv textures<br>output: map output surface as an rgb texture<br>pixmap: use pixmap as rgb texture, supports glx and egl |
-| VAAPI_GL            | string     |    |depends on gl context | drm2: default for egl + libav2.1.0+<br>drm: for egl+ legacy libav<br>x11: for glx |
+
 

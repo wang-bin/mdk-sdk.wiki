@@ -13,8 +13,8 @@
 |MMAL_GL_FORMAT    | string|         |rgba,yuv420p| pixel format of converted eglimage from mmal buffer|
 |VAIMAGE_DERIVE    | int   |    1    |  0/1  | use vaapi derived image if map to host memory |
 |VAIMAGE_FORMAT    | string|         |       | select a pixel format to get vaapi surface data. derived image is disabled |
-| VDPAU_GL         | string|         |"video" for nv, "output" otherwise| video: map video surface as semi-planar yuv textures<br>output: map output surface as an rgb texture<br>pixmap: use pixmap as rgb texture, supports glx and egl |
-| VAAPI_GL         | string|         |depends on gl context | drm2: default for egl + libav2.1.0+<br>drm: for egl+ legacy libav<br>x11: for glx |
+| VDPAU_GL         | string|"video" for nv, "output" otherwise|video,output,pixmap| video: map video surface as semi-planar yuv textures<br>output: map output surface as an rgb texture<br>pixmap: use pixmap as rgb texture, supports glx and egl |
+| VAAPI_GL         | string|depends on gl context|x11/dri3/drm2/drm | drm2: default for egl + libav2.1.0+<br>drm: for egl+ legacy libav<br>x11: for glx |
 | GL_MAJOR         |  int  |         | [2,4] | major version of opengl context to create |
 | GL_MINOR         |  int  |         | [0,6] | minor version of opengl context to create |
 | GL_PROFILE       | string|         |core/compat/no| profile of opengl context to create |

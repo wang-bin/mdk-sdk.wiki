@@ -79,7 +79,7 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 ```cpp
     SetGlobalOption("JavaVM", JvmPtr); // REQUIRED
     player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});
-````
+```
 
 #### Live streams (RTSP, RTMP etc.) low latency
 ```cpp

@@ -377,6 +377,8 @@ Set additional properties. Can be used to store user data, or change player beha
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
   - "avformat.some_name": avformat option, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option
   - "avio.some_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
+  - "audio.decoder": audio decoder property, value is "key=value" or "key1=value1:key2=value2"
+  - "video.decoder": video decoder property, value is "key=value" or "key1=value1:key2=value2"
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

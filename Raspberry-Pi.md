@@ -10,7 +10,7 @@ RECOMMEND to use generic [linux arm64 sdk](https://sourceforge.net/projects/mdk-
 
 # Mesa Driver and V4L2
 
-In the latest RaspberryPi OS(debian11/12), **system ffmpeg** or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames. To use system ffmpeg, **delete libffmpeg.so.* in sdk package**. It's better to use OpenGLES + EGL.
+In the latest RaspberryPi OS(debian11/12), **system ffmpeg** or https://github.com/jc-kynesim/rpi-ffmpeg supports v4l2m2m decoder and hevc hardware decoder, both can produce drm_prime frames. To use system ffmpeg, **delete libffmpeg.so.? in sdk package**. It's better to use OpenGLES + EGL.
 
 ```
 ./glfwplay -log all -c:v V4L2M2M,FFmpeg:hwcontext=drm:sw_fallback=1 -gl test.mp4

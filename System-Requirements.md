@@ -26,8 +26,8 @@ Vista~Win10.
 - vcrt 14.0+
 - ucrt
 - [x64] vcruntime140_1.dll. If not exists, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
-
 They can also be installed via install.bat in mdk-sdk
+- [xaudio2 driver](https://sourceforge.net/projects/mdk-sdk/files/deps/DXSDK2010_XAudio2_redist.7z/download) (windows <= 7 only)
 
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3

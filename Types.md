@@ -77,7 +77,8 @@ enum class VideoEffect {
 enum ColorSpace: uint8_t {
     ColorSpaceUnknown,     // auto
     ColorSpaceBT709,       // default, sdr
-    ColorSpaceBT2100_PQ,   // hdr
+    ColorSpaceBT2100_PQ,   // hdr10
+    ColorSpaceSCRGB,       // scRGB, extended linear sRGB, recommend for windows
 };
 ```
 

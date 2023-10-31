@@ -4,7 +4,7 @@
 
 **Download** [Nightly Build SDK](https://sourceforge.net/projects/mdk-sdk/files/nightly/)
 
-[Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md). 
+[Changelog](https://github.com/wang-bin/mdk-sdk/blob/master/Changelog.md).
 [API](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs)
 
 ## Features
@@ -83,10 +83,10 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 #### Live streams (RTSP, RTMP etc.) low latency
 ```cpp
-player.setProperty("avformat.fflags", "+nobuffer"); 
-player.setProperty("avformat.analyzeduration", "10000"); 
-player.setProperty("avformat.probesize", "1000"); 
-player.setProperty("avformat.fpsprobesize", "0"); 
+player.setProperty("avformat.fflags", "+nobuffer");
+player.setProperty("avformat.analyzeduration", "10000");
+player.setProperty("avformat.probesize", "1000");
+player.setProperty("avformat.fpsprobesize", "0");
 ```
 
 ## Open Source

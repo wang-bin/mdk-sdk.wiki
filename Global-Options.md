@@ -25,5 +25,6 @@
 | eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver |
 | eglimage.external   |string/int  |0/1|auto detect| use use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
 |sdr.white | float | | 203.0 | SDR white level. It can be a different value in some gui toolkits, e.g. Qt is 100. OBS Studio default is 300 and can be changed by user in settings dialog. |
+|hdr10.format|string |rgb10a2,rgba16f| rgba16f    | Metal only. Metal layer pixel format for HDR10 videos. Default is rgba16f can [let QtQuick apps support perfect HDR10 playback on macOS](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) |
 
 

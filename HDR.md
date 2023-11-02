@@ -1,6 +1,18 @@
 # Tone Mapping
 `Player.set(ColorSpaceBT709)`. Supported by all renderers
 
+# scRGB
+
+On windows it's recommended and confirmed to work perfectly. D3D11/12 renderer is required. https://learn.microsoft.com/en-us/windows/win32/direct3darticles/high-dynamic-range#option-1-use-fp16-pixel-format-and-scrgb-color-space
+
+```cpp
+player.set(ColorSpaceSCRGB);
+
+// render target pixel format MUST be rgba16f
+
+```
+
+
 # HDR10 Metadata Passthrough
 
 `Player.set(ColorSpaceUnknown)` to detect display hdr capability and enabled automatically. `Player.set(ColorSpaceBT2100_PQ)` to force hdr metadata passthrough, SDR images will be tone mapped too.

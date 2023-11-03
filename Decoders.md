@@ -92,7 +92,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
      - 0: (default) no copy. best performance.
      - 1: lock decoded buffers to be accessible for CPU.
      - 2: lock decoded buffers and copy to host memory. slowest.
-   - `async`: can be 1(default) or 0. enable async decoding or not. decode frame rate in async mode can be 25% higher.
+   - `async`: can be 1(default) or 0. enable async decoding or not. Decode frame rate in async mode can be 25% higher than `async=0` and ffmpeg `VideoToolbox` decoder.
    - `hardware`: 0 or 1(default). enable hardware decoding(1) or not(0)
    - `realTime`: 0 or 1(default)
    - `threads`: number of decoding threads. only supported if `hardware=0` for some decoders

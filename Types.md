@@ -78,7 +78,13 @@ enum ColorSpace: uint8_t {
     ColorSpaceUnknown,     // auto
     ColorSpaceBT709,       // default, sdr
     ColorSpaceBT2100_PQ,   // hdr10
-    ColorSpaceSCRGB,       // scRGB, extended linear sRGB, recommend for windows
+// scRGB, linear sRGB in extended component range. Scene-referred white level, D65 is 80nit. Used on windows
+    ColorSpaceSCRGB,
+    ColorSpaceExtendedLinearDisplayP3,
+// sRGB in extended component range, sRGB transfer function. Available for macOS displays
+    ColorSpaceExtendedSRGB,
+// linear sRGB in extended component range. Display-referred white level. Can be used in OBS, macOS
+    ColorSpaceExtendedLinearSRGB,
 };
 ```
 

@@ -1,7 +1,7 @@
 # Tone Mapping
 `Player.set(ColorSpaceBT709)`. Supported by all renderers
 
-# scRGB
+# scRGB and Extended Linear sRGB
 
 On windows it's recommended and confirmed to work perfectly. D3D11/12 renderer is required. https://learn.microsoft.com/en-us/windows/win32/direct3darticles/high-dynamic-range#option-1-use-fp16-pixel-format-and-scrgb-color-space
 

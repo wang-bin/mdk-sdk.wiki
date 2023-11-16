@@ -193,6 +193,10 @@ _**Deprecated since 0.11.0, use [`setDecoders(MediaType::Audio, names)`](https:/
 
 ### `void setActiveTracks(MediaType type, const std::set<int>& tracks)`
 Enable given tracks of a type to decode and render. The first track of each type is active by default.
+- type:
+    - `MediaType::Unknown`: select a program(usually for mpeg ts streams). `tracks` must contains only 1 value, `N`, indicates using the Nth program's audio and video tracks
+    - `MediaType::Audio`: select audio tracks
+    - `MediaType::Video`: select video tracks
 - track: set of active track number, from 0~N. Invalid track numbers will be ignored. An empty set will disable all tracks of given type
 
 ### `void setTimeout(int64_t ms, std::function<bool(int64_t ms)> cb = nullptr)`

@@ -252,7 +252,7 @@ _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `dav1d` will be au
 ### `hap`
 [Hap](https://hap.video) is decoded as compressed textures, and uncompressed on GPU. Lower cpu, gpu and memory load compared with ffmpeg hap decoder. Only desktop platforms are supported, including windows, uwp, macOs and linux. Supported codecs are `Hap1`, `Hap5`, `HapY` and `HapM`.
 
-_NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be automatically used when necessary, otherwise you have to explicitly add `hap` in decoder list `setDecoders(MediaType::Video, {..., "hap", ...})`. `FFmpeg` based hardware decoders may fallback to ffmpeg hap decoder, so you may insert `hap` before those decoders
+_NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be automatically used when necessary, otherwise you have to explicitly add `hap` in decoder list `setDecoders(MediaType::Video, {..., "hap", ...})`. `FFmpeg` based hardware decoders may fallback to ffmpeg hap decoder, so you **MUST** insert `hap` before those decoders
 
 
 ### D3D11

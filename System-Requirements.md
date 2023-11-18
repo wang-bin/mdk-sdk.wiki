@@ -19,7 +19,7 @@ Optional:
 - libass.9.dylib to support text subtitles
 
 ## Windows Desktop
-sdk package: [windows-desktop-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop.7z/download), [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
+sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
 Vista~Win10.
 
@@ -36,7 +36,7 @@ Optional:
 - libass.dll to support text subtitles. Already bundled in sdk package
 
 ## UWP
-sdk package: [uwp-clang.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp.7z/download),[uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
+sdk package: [uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
 
 
 Optional:
@@ -68,6 +68,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 - libwayland-client0
 - libgl1-mesa-glx
 - libegl1-mesa: egl context
+- libxcb-dri3, libx11-xcb1
 - ffmpeg>=4.0: **system ffmpeg(recommended for raspberry pi)** or the one in sdk. **you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning**
 
 Optional:
@@ -79,7 +80,7 @@ Optional:
 - cuda
 - libass9: to support text subtitles. compatible with libass5 and above
 
-## Legacy Raspberry Pi
+## <del>Legacy Raspberry Pi</del>
 
 **NOT RECOMMNEDED, NOT MAINTAINTED. Only for legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment**
 
@@ -100,7 +101,9 @@ Optional:
 - x11 glx (VC4)
 - libass9: to support text subtitles. compatible with libass5 and above
 
-## SUNXI
+## <del>SUNXI</del>
+**NOT MAINTAINED**
+
 sdk package: [mdk-sdk-sunxi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-sunxi.tar.xz/download)
 
 Same as Linux Desktop, plus

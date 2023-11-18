@@ -54,7 +54,7 @@ Optional:
 - pulseaudio: test only, x86_64 only
 - libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
 
-## Linux Desktop, Raspberry Pi 64bit
+## Linux Desktop, Raspberry Pi OS
 
 sdk package: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download)
 
@@ -79,18 +79,19 @@ Optional:
 - cuda
 - libass9: to support text subtitles. compatible with libass5 and above
 
-## Raspberry Pi
+## Legacy Raspberry Pi
+
+**NOT RECOMMNEDED, NOT MAINTAINTED. Only for legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment**
+
 sdk package: [mdk-sdk-raspberry-pi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download)
 
 all devices (or glibc >= 2.4)
 
-- legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment
 - libc++: included in sdk
 - libasound2: audio
 - libdrm2
 - libgbm1: gbm surface for egl context (VC4)
 - libwayland-client0
-- libxcb-dri3, libx11-xcb1
 - ffmpeg>=4.0: you may need to build yourself to run on old OSes because of F*** linux dso and symbol versioning
 
 Optional:

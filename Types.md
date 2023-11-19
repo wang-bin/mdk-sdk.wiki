@@ -140,3 +140,37 @@ Predefined events are:
 - **subtitle**: NOT IMPLEMENTED
 
 
+## enum class PixelFormat
+```cpp
+enum class PixelFormat
+{
+    Unknown = 0,
+    YUV420P,
+    NV12,
+    YUV422P,
+    YUV444P,
+    P010LE,
+    P016LE,
+    YUV420P10LE,
+    UYVY422,
+    RGB24,
+    RGBA,           // same as QImage::Format_RGBA8888
+    RGBX,           // same as QImage::Format_RGBX8888
+    BGRA,           // same as QImage::Format_ARGB32
+    BGRX,           // same as QImage::Format_RGB32
+    RGB565LE,
+    RGB48LE,
+    RGB48 = RGB48LE,
+    GBRP,
+    GBRP10LE,
+    XYZ12LE,
+    YUVA420P,
+    BC1,
+    BC3,
+    RGBA64,         // name: "rgba64le"
+    BGRA64,         // name: "bgra64le"
+    RGBP16,         // name: "rgbp16le"
+    RGBPF32,        // name: "rgbpf32le"
+    BGRAF32,        // name: "bgraf32le"
+};
+```

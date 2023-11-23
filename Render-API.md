@@ -22,12 +22,12 @@ For a foreign OpenGL(or other RenderAPI) context, you need to call only
 - renderVideo(): rendering thread is notified and draw the frame. A valid context is requred.
 
 
-To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required. For example a D3D11RenderAPI requires `context` and `rtv` member are valid
+To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required. For example a D3D11RenderAPI requires `rtv` from user
 
 ```cpp
     D3D11RenderAPI ra;
-    ra.context = immediateContext; // immediateContext is provied by app, can not be null
-    ra.rtv = renderTargetView; // renderTargetView is provided by app, can not be null
+    //ra.context = immediateContext; // immediateContext provied by app, can be null if rtv is not null
+    ra.rtv = renderTargetView; // renderTargetView provided by app, can not be null
     player.setRenderAPI(&ra);
 ```
 

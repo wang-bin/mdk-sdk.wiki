@@ -1,6 +1,6 @@
 MDK supports rendering video via OpenGL, D3D11, Vulkan and Metal. You can choose which api to use at runtime via `Player.setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr)`. More graphics apis will be supported in the future, for example vulkan and metal.
 
-OpenGL is the default api if you don't call `setRenderAPI()`. To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
+OpenGL is the default api if you don't call [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapirenderapi-api-void-vo_opaque--nullptr). To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
 
 ```cpp
     D3D11RenderAPI ra;
@@ -51,7 +51,7 @@ MDK use another project [UGS](https://github.com/wang-bin/ugs) to create and dri
 
 No need to call `setRenderCallback()` and `renderVideo()`.
 
-To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is required. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. And `setRenderAPI()` MUST be called before the first `Player.updateNativeSurface()`
+To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is required. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. And [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapirenderapi-api-void-vo_opaque--nullptr) MUST be called before the first `Player.updateNativeSurface()`
 
 ```cpp
     D3D11RenderAPI ra;

@@ -234,7 +234,11 @@ Current playback time in milliseconds. Relative to media's first timestamp. i.e.
 
 
 ### `const MediaInfo& mediaInfo() const`
-Invalid info if media is not loaded, i.e. `mediaStatus()` has not `MediaStatus::Loaded` flag. You can call it in `prepare()` callback which is called when loaded or load failed.
+Current MediaInfo. You can call it in prepare() callback which is called when loaded or load failed.
+
+Some fields can change during playback, e.g. video frame size change(via MediaEvent), live stream duration change, realtime bitrate change.
+
+You may get an invalid value if mediaInfo() is called immediately after `set(State::Playing)` or `prepare()` because media is still opening but not loaded , i.e. mediaStatus() has no MediaStatus::Loaded flag.
 
 ### `void setState(PlaybackState value)`
 Request a new state. It's async and may take effect later. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-state

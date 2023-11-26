@@ -70,13 +70,23 @@ Get render api. For offscreen rendering, may only api type be valid in `setRende
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
 set duration range of buffered data.
-- **minMs**: default 4000. wait for buffered duration >= minMs when before popping a packet to decode
-- **maxMs**: default 16000. max buffered duration
+- **minMs**: default 1000. wait for buffered duration >= minMs when before popping a packet.
+    - `minMs` < 0: `minMs`, `maxMs` and `drop` will be reset to the default value.
+    - `minMs` > 0: when packets queue becomes empty, `MediaStatus::Buffering` will be set until queue duration >= `minMs`, "reader.buffering" MediaEvent will be triggered.
+    - `minMs` == 0: decode ASAP.
+- **maxMs**: default 4000. max buffered duration. Large value is recommended. Latency is not affected.
+    - `maxMs` < 0: `maxMs` and `drop` will be reset to the default value
+    - `maxMs` == 0: same as `INT64_MAX`
 - **drop**
-    - true: drop old non-key frame data to reduce buffered duration until less then maxMs.
-    - false: wait for buffered duration less than maxMs before buffering more data
+    - true: drop old non-key frame packets to reduce buffered duration until < `maxMs`.
+        - `maxMs` == 0 or `INT64_MAX`: always drop old packets and keep at most 1 key-frame packet.
+        - `maxMs`(!=0 or `INT64_MAX`) < key-frame interval: no drop effect.
+        - `maxMs`(!=0 or `INT64_MAX`) > key-frame interval: start to drop packets when buffered duration > `maxMs`. 
+    - false: wait for buffered duration < `maxMs` before pushing packets
 
-Usually you don't need to call this api. This api can be used for low latency live videos, for example `setBufferRange(0, 1000, true)` will decode as soon as possible when media data received, also it ensures the max delay of rendered video is 1s, and no accumulated delay.
+For realtime streams like(rtp, rtsp, rtmp sdp etc.), the default range is [0, INT64_MAX, true].
+
+Usually you don't need to call this api. This api can be used for low latency live videos, for example setBufferRange(0, INT64_MAX, true) will decode as soon as possible when media data received, and no accumulated delay.
 
 
 ### `int64_t buffered(int64_t* bytes = nullptr) const`

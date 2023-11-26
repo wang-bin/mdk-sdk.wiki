@@ -84,9 +84,9 @@ set duration range of buffered data.
         - `maxMs`(!=0 or `INT64_MAX`) > key-frame interval: start to drop packets when buffered duration > `maxMs`. 
     - false: wait for buffered duration < `maxMs` before pushing packets
 
-For realtime streams like(rtp, rtsp, rtmp sdp etc.), the default range is [0, INT64_MAX, true].
+For realtime streams like(rtp, rtsp, rtmp sdp etc.), the default range is `[0, INT64_MAX, true]`.
 
-Usually you don't need to call this api. This api can be used for low latency live videos, for example setBufferRange(0, INT64_MAX, true) will decode as soon as possible when media data received, and no accumulated delay.
+Usually you don't need to call this api. This api can be used for low latency live videos, for example `setBufferRange(0, INT64_MAX, true)` will decode as soon as possible when media data received, and no accumulated delay.
 
 
 ### `int64_t buffered(int64_t* bytes = nullptr) const`

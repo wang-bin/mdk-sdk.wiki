@@ -4,8 +4,6 @@ Use FFmpeg decoder if occurs in other decoders.
 Reduce latency:
 ```
 player.setProperty("avformat.fflags", "+nobuffer"); 
-player.setProperty("avformat.analyzeduration", "10000"); 
-player.setProperty("avformat.probesize", "1000"); 
 player.setProperty("avformat.fpsprobesize", "0"); 
 player.setProperty("avformat.avioflags", "direct"); 
 ```
@@ -14,6 +12,10 @@ use tcp
 player.setProperty("avformat.rtsp_transport", "tcp");
 ```
 You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`
+
+
+## Custom IO
+Requres abi headers, which can be download `mdk-abi-sdk` from artifacts of [github actions](https://github.com/wang-bin/mdk-sdk/actions), and extract to mdk-sdk folder. You can not mix abi headers and public headers in the same source file. [This is QIODevice example](https://github.com/wang-bin/qtmultimedia-plugins-mdk/blob/qt5/iodevice.h).
 
 ## qt quick example render incorrectly on macOS
 

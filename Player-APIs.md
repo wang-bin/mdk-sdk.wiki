@@ -355,7 +355,7 @@ If no on-screen renderer, an offscreen OpenGL(or other RenderAPI) context is req
 ### `void record(const char* url = nullptr, const char* format = nullptr)`
 Start to record or stop recording current media by remuxing packets read. If media is not loaded, recorder will start when playback starts
 - **url**: destination. null or the same value as recording one to stop recording
-- **format**: forced format if unable to guess from url suffix
+- **format**: forced format. if null, guess from url. if null and format guessed from url does not support all codecs of current media, another suitable format will be used
 
 
 ### `template<class Frame> Player& onFrame(std::function<int(Frame&, int/*track*/)> cb)`

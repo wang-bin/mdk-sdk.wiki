@@ -23,12 +23,6 @@ Set a new media url. If url changed, will stop current playback, and reset activ
 - iOS: `assets-library`
 - UWP/WinRT: `winrt`. It's a custom protocol, the url format is `winrt:IStorageItem@ADDRESS` and `winrt:IStorageFile@ADDRESS`, where `ADDRESS` is the object address, and the object needs to be alive before media loaded.
 
-### `void setMedia(const char* url, MediaType type)`
-Set individual source for **type**, e.g. audio track file. If url is not empty, an individual pipeline will be used for **type** tracks.
-
-MUST be after main media `setMedia(url)`.
-
-If url is empty, use 'type' tracks in MediaType::Video url.
 
 A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example, to speedup opening rtsp the default options is not suitable. `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`, or via per player property(**recommended**)
 ```
@@ -39,8 +33,17 @@ player.setProperty("avformat.fpsprobesize", "0");
 player.setProperty("avformat.avioflags", "direct"); 
 ```
 
-TODO: default type is Unknown
+### `void setMedia(const char* url, MediaType type)`
+Set an individual source as track of `type`, e.g. audio track file, external subtile file. **MUST** be after main media `setMedia(url)`.
 
+If url is empty, use `type` tracks in MediaType::Video url.
+
+The url can contains other track types, e.g. you can load an external audio/subtitle track from a video file, and use `setActiveTracks()` to select a track.
+
+> Note: because of filesystem restrictions on some platforms(iOS, macOS, uwp), and unable to access files in a sandbox, so you have to load subtitle files manually yourself via this function.
+
+examples:
+- set subtitle file: `setMedia("name.ass", MediaType::Subtitle)`
 
 ### `const char* url() const`
 

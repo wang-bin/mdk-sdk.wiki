@@ -354,8 +354,19 @@ If no on-screen renderer, an offscreen OpenGL(or other RenderAPI) context is req
 
 ### `void record(const char* url = nullptr, const char* format = nullptr)`
 Start to record or stop recording current media by remuxing packets read. If media is not loaded, recorder will start when playback starts
-- **url**: destination. null or the same value as recording one to stop recording
-- **format**: forced format. if null, guess from url. if null and format guessed from url does not support all codecs of current media, another suitable format will be used
+- **url**: destination. null or the same value as recording one to stop recording. can be a local file, or a network stream
+- **format**: forced format. if null, guess from url. if null and format guessed from url does not support all codecs of current media, another suitable format will be used.
+
+examples:
+```cpp
+    // start
+    player.record("record.mov");
+    player.record("rtmp://127.0.0.1/live/0", "flv");
+    player.record("rtsp://127.0.0.1/live/0", "rtsp");
+    
+    // stop
+    player.record(nullptr);
+```
 
 
 ### `template<class Frame> Player& onFrame(std::function<int(Frame&, int/*track*/)> cb)`

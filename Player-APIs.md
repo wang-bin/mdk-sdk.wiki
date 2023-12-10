@@ -413,6 +413,7 @@ Set additional properties. Can be used to store user data, or change player beha
   - "audio.decoder": audio decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "video.decoder": video decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "decoder": video and audio decoder property, value is "key=value" or "key1=value1:key2=value2"
+  - "recorder.copyts": "1" or "0"(default), use input packet timestamp, or correct packet timestamp to be continuous.
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

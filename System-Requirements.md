@@ -63,6 +63,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~9. previous sdks depend on glibc++ 3.4.22(g++6)
 - libva version 2: libva2, libva-x11-2, libva-drm2. Running `apt install vainfo` will install these
 - libasound2: audio
+- libpulse0
 - libdrm2
 - libgbm1: gbm surface for egl context
 - libwayland-client0
@@ -76,7 +77,6 @@ Optional:
 - **libvdpau1: vdpau rendering. (and required by ffmpeg decoder)**
 - libwayland-egl1: wayland surface and egl context support
 - libopenal1
-- libpulse0
 - cuda
 - libass9: to support text subtitles. compatible with libass5 and above
 

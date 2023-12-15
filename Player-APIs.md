@@ -246,6 +246,7 @@ examples:
 - step forward 1 frame: `seek(1LL, SeekFlag::FromNow|SeekFlag::Frame)`
 - step backward 1 frame: `seek(-1LL, SeekFlag::FromNow|SeekFlag::Frame)`
 - seek to the end of media(last frame): `seek(INT64_MAX, SeekFlag::FromStart)`
+- seek to the last key frame: `seek(INT64_MAX, SeekFlag::FromStart|SeekFlag::KeyFrame)`
 
 ### `int64_t position() const`
 Current playback time in milliseconds. Relative to media's first timestamp. i.e. `mediaInfo().start_time`, which usually is 0.

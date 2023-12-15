@@ -89,6 +89,8 @@ enum ColorSpace: uint8_t {
 ```
 
 ## class MediaEvent
+
+Listen events via [Player.onEvent](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-oneventstdfunctionboolconst-mediaevent-cb-callbacktoken-token--nullptr)
 ```cpp
 class MediaEvent {
 public:

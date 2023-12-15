@@ -112,10 +112,10 @@ Predefined events are:
 - `{error, "decoder.audio", "open", stream}`: decoder of a stream open error.
 - `{error, "decoder.video", "open", stream}`: decoder of a stream open error.
 - `{error, "decoder.subtitle", "open", stream}`: decoder of a stream open error.
-- `{0, "decoder.audio", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
-- `{0, "decoder.video", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
+- `{0, "decoder.audio", DecoderName, stream}`: decoder of a stream is open or changed
+- `{0, "decoder.video", DecoderName, stream}`: decoder of a stream is open or changed
 - `{track, "decoder.video", "size", {width, height}}`: video decoder output size change. `MediaInfo.video[track].codec.width/height` also changes.
-- `{0, "decoder.subtitle", DecoderName, stream}`: decoder of a stream is open or changed, CurrentDecoderName is currently used decoder name.
+- `{0, "decoder.subtitle", DecoderName, stream}`: decoder of a stream is open or changed
 - `{track, "video", "size", {width, height}}`: video frame size change before rendering, e.g. change by a filter. MediaInfo.video[track].codec.width/height does not change.
 - `{progress 0~100, "reader.buffering"}`: error is buffering progress
 - `{0/1, "thread.audio", stream}`: decoder thread is started (error = 1) and about to exit(error = 0)

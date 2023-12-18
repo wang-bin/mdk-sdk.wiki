@@ -187,7 +187,9 @@ Set points of region of interest. Can be called on any thread.
 ### `void setDecoders(MediaType type, const std::vector<std::string>& names)`
 Try decoders by name(case sensitive) in the given order and select it if works for current media. This function can be called at anytime. When state is `State::Playing`, new decoders will be applied immediately.
 
-`names` can contain decoder properties. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
+`names` can contain decoder **options/properties**. Properties are separated by `:` and in `key=value` pattern. For example, a MFT decoder with d3d11 acceleration is `MFT:d3d=11`, without d3d acceleration and with pool enabled is `MFT:d3d=0:pool=1`.
+
+Decoder properties can also be set via `Player.setProperty("video.decoder", "key1=val1:key2=val2")` or `Player.setProperty("audio.decoder", "key1=val1:key2=val2")`, then properties apply for all video or audio decoders, and can set multiple times.
 
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 

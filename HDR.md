@@ -1,4 +1,4 @@
-# Tone Mapping
+# Tone Map to SDR
 It's the default. You can also call `Player.set(ColorSpaceBT709)` to set SDR target. Supported by all renderers
 
 # scRGB and Extended Linear sRGB
@@ -12,16 +12,28 @@ player.set(ColorSpaceSCRGB);
 
 ```
 
+examples:
+- `glfwplay.exe -colorspace scrgb -d3d11 -c:v MFT:d3d=11,CUDA,FFmpeg,dav1d test.mp4`
+- `glfwplay.exe -colorspace scrgb -d3d12 -c:v MFT:d3d=11,CUDA,FFmpeg,dav1d test.mp4`
+- [qt rhi](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) set environment var `QSG_RHI_HDR=scrgb`
+- [OBS Studio Plugin](https://github.com/wang-bin/obs-mdk)
+
 
 # HDR10 Metadata Passthrough
 
-For rendering `Player.set(ColorSpaceUnknown)` to detect display hdr capability and enabled automatically. `Player.set(ColorSpaceBT2100_PQ)` to force hdr metadata passthrough, SDR images will be tone mapped too.
+`Player.set(ColorSpaceUnknown)` to detect display hdr capability and enabled automatically(on windows gfx context must be created by mdk via `updateSurface()`. `Player.set(ColorSpaceBT2100_PQ)` to force hdr metadata passthrough, SDR images will be tone mapped to HDR10 too.
 
 - [x] Metal: perfectly supported. `MetalRenderAPI.layer` must be provided. [example code](https://github.com/wang-bin/SPV/blob/main/SPV/ViewController.swift#L100)
-- [x] D3D11/12: displays as scRGB and HDR10
-- [ ] Vulkan:
-- [ ] OpenGL:
+- [x] D3D11/12
+- [ ] Vulkan
+- [ ] OpenGL
 
+examples:
+- `glfwplay.exe -d3d11 -c:v MFT:d3d=11,CUDA,FFmpeg,dav1d test.mp4`
+- `glfwplay.exe -colorspace bt2100 -d3d11 -c:v MFT:d3d=11,CUDA,FFmpeg,dav1d test.mp4`
+- `glfwplay.exe -metal -c:v VT,FFmpeg,dav1d test.mp4`
+- `glfwplay.exe -colorspace bt2100 -metal -c:v VT,FFmpeg,dav1d test.mp4`
+- [qt rhi](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) set environment var `QSG_RHI_HDR=hdr10`
 
 # TODO:
 - Dolby Vision

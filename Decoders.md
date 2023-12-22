@@ -257,6 +257,13 @@ _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `dav1d` will be au
 _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be automatically used when necessary, otherwise you have to explicitly add `hap` in decoder list `setDecoders(MediaType::Video, {..., "hap", ...})`. `FFmpeg` based hardware decoders may fallback to ffmpeg hap decoder, so you **MUST** insert `hap` before those decoders
 
 
+### D3D12
+Win32, UWP hardware decoder(from ffmpeg). Properties:
+- `copy`: 0(default) or 1
+- `threads`: number of decoding threads. 0: logical cpu cores+1
+- `hwdevice`: dxgi adapter index
+- `debug`: debug layer
+
 ### D3D11
 Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1

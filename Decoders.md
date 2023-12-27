@@ -144,10 +144,14 @@ Recommended options: `MFT:d3d=11`
    - `surface`:
      - 0: decode to host memory(ByteBuffer). slower
      - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
-     - ANativeWindow address: decode into user provided ANativeWindow. NDK mode only
+     - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
+   - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
    - `image`: 0 or 1
      - 0: use SurfaceTexture or user provided surface
      - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
+   - `acquire`: when using AImageReader
+     - `latest`: always acquire the latest image
+     - `next`: default. acquire the next image.
    - `copy`: can be 0(default) or 1
      - 0: no copy. faster
      - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored
@@ -300,7 +304,17 @@ macOS and iOS hardware decoder(from ffmpeg).
 Android hardware decoder(from ffmpeg) Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
-
+- `surface`:
+    - 0: decode to host memory(ByteBuffer). slower
+    - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
+    - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
+- `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
+- `image`: 0 or 1
+    - 0: use SurfaceTexture or user provided surface
+    - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
+- `acquire`: when using AImageReader
+    - `latest`: always acquire the latest image
+    - `next`: default. acquire the next image.
 
 
 ## Audio Decoders

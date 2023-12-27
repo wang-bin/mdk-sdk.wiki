@@ -162,7 +162,8 @@ Recommended options: `MFT:d3d=11`
      - 0: do not use dolby vision decoder
      - 1: use dolby vision decoder for profiles not backward compatible if necessary
      - -1: always use dolby vision decoder to process color
-
+   - `name`: force a codec name, e.g. `c2.dolby.decoder.hevc`. only for testing
+   - `mime`: 1 or 0(default), create codec by mime type or not.
 ### `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.

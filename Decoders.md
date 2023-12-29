@@ -146,9 +146,10 @@ Recommended options: `MFT:d3d=11`
      - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
      - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
    - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
-   - `image`: 0 or 1
+   - `image`:
      - 0: use SurfaceTexture or user provided surface
      - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
+     - N (>1): use AImageReader to provide Surface, and image queue size is N. Required by Vulkan(WIP). Best performance. NDK mode only
    - `acquire`: when using AImageReader
      - `latest`: always acquire the latest image
      - `next`: default. acquire the next image.
@@ -310,9 +311,10 @@ Android hardware decoder(from ffmpeg) Properties:
     - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
     - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
 - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
-- `image`: 0 or 1
+- `image`:
     - 0: use SurfaceTexture or user provided surface
     - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
+    - N (>1): use AImageReader to provide Surface, and image queue size is N. Required by Vulkan(WIP). Best performance. NDK mode only
 - `acquire`: when using AImageReader
     - `latest`: always acquire the latest image
     - `next`: default. acquire the next image.

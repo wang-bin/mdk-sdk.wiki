@@ -128,9 +128,9 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `low_latency`: low latency mode. can be 0(default) and 1. decoded frames can be out of order for some videos with b-frames if low latency is enabled.
    - `ignore_profile`: ignore h264 profile. default 0.
    - `ignore_level`: default 1. doc says max h264 level is 5.1, but actually higher level is also supported.
-   - `kmt`: 0(default) or 1. resource sharing via keyed mutex. kmt may produce error `error ProcessOutput: (80070057), ProcessInput c00d36b5`. for d3d=11 win8+.
+   - `kmt`: 0(default) or 1. resource sharing via keyed mutex in multiple command queues(decode + render device context). BUG: failed to decode. If decoder and renderer use the same device context, kmt is not required.
    - `shared`: 0 or 1(default). resource sharing via legacy mechanism. for d3d=11 win8+.
-   - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. best performance if output texture is shader resource, but may result in decode error for some gpus.
+   - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. 0-copy(no gpu copy), best performance if output texture is shader resource, but may result in decode error for some gpus. **NOTE**: because of broken `kmt`, there is a cpu wait after rendering each frame.
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
 
@@ -276,7 +276,9 @@ Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: dxgi adapter index
 - `debug`: debug layer
-- `shader_resource`: 0(default) or 1. set srv flags to AVD3D11VAFramesContext so can be used by renderer
+- `shader_resource`: 0(default) or 1. set srv flags to AVD3D11VAFramesContext so decoded textures can be used by renderer directly without gpu copy.
+- `kmt`: 0(default) or 1. resource sharing via keyed mutex in multiple command queues(decode + render device context). BUG: failed to decode.
+- `nthandle`: 0(default) or 1. share with nt handle.
 
 ### DXVA
 Win32 hardware decoder(from ffmpeg). Properties:

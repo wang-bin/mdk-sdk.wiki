@@ -1,4 +1,4 @@
-## Video Decoders
+# Video Decoders
 Decoders are selected by [`Player.setDecoders(MediaType::Video, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:v names` option for examples(glfwplay, mdkplay etc.)
 
 **Decoder options/properties** can be set in decoder name with key value pairs `Player.setDecoders(MediaType::Video, {"Name:key1=val1:key2=val2"})`, or set via `Player.setProperty("video.decoder", "key1=val1:key2=val2")` to apply for all decoders
@@ -7,7 +7,7 @@ To test decoder performance and options, use [DecodeFps](https://github.com/wang
 
 Available builtin decoder names and properties are:
 
- ### `FFmpeg`
+ ## `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
 
 It's the default decoder if no name is specified. Properties(**also for ffmpeg based hw decoders**):
@@ -29,7 +29,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
 
 
-### `R3D`
+## `R3D`
 You have to enable the [plugin](https://github.com/wang-bin/mdk-r3d) via `SetGlobalOption("plugins", "mdk-r3d")` before any `Player` is created, and put R3DSDK runtime(from [official sdk](https://www.red.com/download/r3d-sdk) or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/r3d/R3DSDK_Redistributable.7z)) to app working dir, or `SetGlobalOption("R3DSDK_DIR", "your r3d runtime dir")`. `mdk-r3d` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 
@@ -53,7 +53,7 @@ Properties:
      - `async`: currently macOS only. faster then `r3d`. `gpu` must be `metal`, `format` must be `rgb48le`.
      - `gpu`: currently macOS only. `gpu` must be `metal`, `format` must be `rgb48le`. lower cpu load, very high gpu load. fps does not increase if scale to a lower resolution than 1/4.
 
-### `BRAW`
+## `BRAW`
 Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 Properties:
@@ -88,7 +88,7 @@ Properties:
 Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
 
 
-### `VT`
+## `VT`
 **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+**, **10bit H264, 10bit YUV444 and H264/HEVC GBRP pixel format on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:
    - `copy`: can be 0(default), 1 and 2.
      - 0: (default) no copy. best performance.
@@ -105,7 +105,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
    - `fourcc` or `CVPixelFormat`: force the output CVPixelFormat (for testing). To show the complete format list on your device, run `cvformats` in the sdk package.
    - `alpha`: 1(default) or 0. Enable hevc with alpha channel decoding.
 
-### `MFT`
+## `MFT`
 **RECOMMENDED** for windows. Win32, UWP hardware and software decoder via Media Foundation. **MDK's own implementation**. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support VP9, [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
    - `d3d`: can be 0, 9, 11, 12.
      - 0: not using d3d, software decoder.
@@ -136,7 +136,7 @@ Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
 
 Recommended options: `MFT:d3d=11`
 
-### `AMediaCodec`
+## `AMediaCodec`
 **RECOMMENDED** for android. Android hardware decoder. **MDK's own implementation**. Support both [NDK(default if available) and java implementation](https://github.com/wang-bin/AND). Supports async mode. . Properties:
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available. the default and recommended. ndk api is available since android 5.0(api level 21).
@@ -165,7 +165,7 @@ Recommended options: `MFT:d3d=11`
      - -1: always use dolby vision decoder to process color
    - `name`: force a codec name, e.g. `c2.dolby.decoder.hevc`. only for testing
    - `mime`: 1 or 0(default), create codec by mime type or not.
-### `CUDA`
+## `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
@@ -176,7 +176,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
 
 
-### `VAAPI`
+## `VAAPI`
 Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
@@ -208,10 +208,10 @@ You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not 
 
 For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does). 
 
-### `VADRM`
+## `VADRM`
 almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
 
-### `VDPAU`
+## `VDPAU`
 Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
@@ -228,12 +228,12 @@ You may have to set environment var `VDPAU_DRIVER` if the default does not work.
 
 You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt already does).
 
-### `MMAL`
+## `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:
  - `copy`: 0(default) or 1
  - `threads`: number of decoding threads. 0: logical cpu cores+1
 
-### `mmal`
+## `mmal`
 Raspberry pi hardware decoder. **MDK's own implementation**. Properties:
    - `copy`: 0(default), 1 or 2.
      - 0: decoded frame can be rendered without copy. Best performance
@@ -243,13 +243,13 @@ Raspberry pi hardware decoder. **MDK's own implementation**. Properties:
    - `extra_in`: (default 10) extra input buffers
    - `extra_out`: (default 0) extra output buffers
 
-### `CedarX`
+## `CedarX`
 Sunxi hardware decoder. **MDK's own implementation**. Can be rendered via arm UMP acceleration.
 
-### `V4L2M2M`
+## `V4L2M2M`
 From ffmpeg. alias of `FFmpeg:hwaccel=v4l2m2m`. RaspberryPi OS system ffmpeg supports drm_prime frame output, you can use it to get maximum performance.
 
-### `dav1d`
+## `dav1d`
 software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.dylib for apple, libdav1d.so.5 for linux, libdav1d.dll(download from https://code.videolan.org/videolan/dav1d/-/pipelines) for windows and libdav1d.so for android. Will automatically fallback to dav1d decoder if `Player.setDecoders()` is not called and dav1d library is found. Properties:
 - `threads`: default 0(logical cores)
 - `tile_threads`: tile threads. default is 0(`sqrt(threads)`)
@@ -257,20 +257,20 @@ software av1 decoder via dav1d, requires dav1d runtime library, e.g. libdav1d.5.
 
 _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `dav1d` will be automatically used when necessary, otherwise you have to explicitly add `dav1d` in decoder list `setDecoders(MediaType::Video, {..., "dav1d", ...})`
 
-### `hap`
+## `hap`
 [Hap](https://hap.video) is decoded as compressed textures, and uncompressed on GPU. Lower cpu, gpu and memory load compared with ffmpeg hap decoder. Only desktop platforms are supported, including windows, uwp, macOs and linux. Supported codecs are `Hap1`, `Hap5`, `HapY` and `HapM`.
 
 _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be automatically used when necessary, otherwise you have to explicitly add `hap` in decoder list `setDecoders(MediaType::Video, {..., "hap", ...})`. `FFmpeg` based hardware decoders may fallback to ffmpeg hap decoder, so you **MUST** insert `hap` before those decoders
 
 
-### D3D12
+## D3D12
 Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: dxgi adapter index
 - `debug`: debug layer
 
-### D3D11
+## D3D11
 Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
@@ -280,31 +280,31 @@ Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `kmt`: 0(default) or 1. resource sharing via keyed mutex in multiple command queues(decode + render device context). BUG: failed to decode.
 - `nthandle`: 0(default) or 1. share with nt handle.
 
-### DXVA
+## DXVA
 Win32 hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: d3d9 adapter index
 
-### `QSV`
+## `QSV`
 Intel QuickSync (tested on windows) (from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `d3d`: 11(default) or 9. requires ffmpeg5.0+. output d3d11 or d3d9.
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
 
-### NVDEC
+## NVDEC
 Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: cuda device index
 
-### VideoToolbox
+## VideoToolbox
 macOS and iOS hardware decoder(from ffmpeg).
     
 - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
 
-### MediaCodec
+## MediaCodec
 Android hardware decoder(from ffmpeg) Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
@@ -322,16 +322,22 @@ Android hardware decoder(from ffmpeg) Properties:
     - `next`: default. acquire the next image.
 
 
-## Audio Decoders
+# Audio Decoders
 Decoders are selected by [`Player.setDecoders(MediaType::Audio, ...)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names), or `-c:a names` option for examples(glfwplay, mdkplay etc.)
 
 Available builtin decoder names and properties are:
 
-### `FFmpeg`
+## `FFmpeg`
 
 
-### `MFT`
+## `MFT`
 
 
-### `AMediaCodec`
+## `AMediaCodec`
 
+# Comparisions
+
+## MFT and FFmpeg D3D Decoders
+- MFT supports more codecs
+- FFmpeg d3d12 may fail to decode, MFT:d3d=12 works
+- MFT may use software fallback if not supported, e.g. radeon r7 430 does not support hevc(how to control?)

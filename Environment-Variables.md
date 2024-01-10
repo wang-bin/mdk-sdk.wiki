@@ -38,4 +38,5 @@
 | KEY_FRAMES_ONLY  |  int  |    0    |   0/1 | decode only key-frames or not |
 | D3D_SYNC         |string |  fence  |fence,map,query,none| d3d11 resource sync |
 | D3D_TRACE        |  int  |    0    |   0/1 | trace some d3d11/12 object life time and print logs |
+| D3D11_GL         |string |         |eglstream,eglpbuf,host| rendering d3d11 textures via eglstream, eglpub etc. |
 |GPU_OPTIMAL_UPLOAD|  int  |    1    |  0/1  | d3d11/12 only. optimize texture upload for UMA. value 2(d3d11 only) always enable optimal path, but result may be not expected |

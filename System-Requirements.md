@@ -74,13 +74,11 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~17
 - libva version 2: libva2, libva-x11-2, libva-drm2. Running `apt install vainfo` will install these
-- libasound2: audio
-- libpulse0
+- libasound2, libpulse0: audio
 - libdrm2
 - libgbm1: gbm surface for egl context
 - libwayland-client0
-- libgl1-mesa-glx
-- libegl1-mesa: egl context
+- libgl1-mesa-glx, libegl1-mesa: glx, egl context
 - libxcb-dri3, libx11-xcb1
 - ffmpeg>=4.0: **system ffmpeg(recommended for raspberry pi)** or the one in sdk. **you may need to build yourself to run on old OSes because of linux dso and symbol versioning**
 

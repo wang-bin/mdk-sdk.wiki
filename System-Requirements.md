@@ -99,6 +99,7 @@ Optional:
 
 ## <del>Legacy Raspberry Pi</del>
 
+<del>
 **NOT RECOMMNEDED, NOT MAINTAINTED. Only for legacy brcm firmware environment(fully support hardware decode + 0-copy rendering) or VC4 environment**
 
 sdk package: [mdk-sdk-raspberry-pi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-raspberry-pi.tar.xz/download)
@@ -114,11 +115,12 @@ all devices (or glibc >= 2.4)
 
 Optional:
 - libwayland-egl1: wayland surface and egl context support (VC4)
-- x11 egl (VC4)
-- x11 glx (VC4)
+- x11 egl, glx (VC4)
 - libass9: to support text subtitles. compatible with libass5 and above
+</del>
 
 ## <del>SUNXI</del>
+<del>
 **NOT MAINTAINED**
 
 sdk package: [mdk-sdk-sunxi.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-sunxi.tar.xz/download)
@@ -126,3 +128,4 @@ sdk package: [mdk-sdk-sunxi.tar.xz](https://sourceforge.net/projects/mdk-sdk/fil
 Same as Linux Desktop, plus
 - https://linux-sunxi.org/CedarX
 - https://linux-sunxi.org/Cedrus/libvdpau-sunxi
+</del>

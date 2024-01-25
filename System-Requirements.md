@@ -1,4 +1,4 @@
-All SDKs depends on FFmpeg 4.0 compatible library, which is included in SDK package except for linux desktop.
+All SDKs depends on FFmpeg 4.0+, which is included in SDK package except for linux desktop.
 
 ## Android
 sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-android.7z/download)
@@ -34,17 +34,14 @@ Optional:
 sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
 Vista~Win10.
-
-- vcrt 14.0+
-- ucrt
-- [x64] vcruntime140_1.dll. If not exists, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
+- vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only): required by default build, not LTL build. If not exists, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
 They can also be installed via install.bat in mdk-sdk
 - [xaudio2 driver](https://sourceforge.net/projects/mdk-sdk/files/deps/DXSDK2010_XAudio2_redist.7z/download) (windows <= 7 only) if no sound and wrong playback speed
 
 Optional:
-- ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - cuda
 - vulkan
+- ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - libass.dll to support text subtitles. Already bundled in sdk package
 - [libdav1d.dll](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/bin/windows` dir
 

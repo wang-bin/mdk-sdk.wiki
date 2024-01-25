@@ -65,10 +65,9 @@ x86_64 macOS 10.9+, arm64 macOS 11.0+
 
 Optional:
 - MoltenVK or Vulkan SDK
-- X11(xquartz): test only, x86_64 only
-- pulseaudio: test only, x86_64 only
 - libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
 - [libdav1d.dylib, libdav1d.[5-7].dylib](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/macOS` dir
+- X11(xquartz), pulseaudio: test only, x86_64 only
 
 ## Linux Desktop, Raspberry Pi OS
 

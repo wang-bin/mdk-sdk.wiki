@@ -3,12 +3,13 @@ All SDKs depends on FFmpeg 4.0 compatible library, which is included in SDK pack
 ## Android
 sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-android.7z/download)
 
-API level >= 16, i.e. android 4.1+
+API level >= 19, i.e. android 4.4+
 
 NDK >= 23: there is an abi break in 23. we use the latest ndk.
 
 Optional:
-- libass.so to support text subtitles
+- libass.so: to support text subtitles. Already bundled in sdk package. You can delete libass.so from mdk-sdk to disable text subtitles.
+- [libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/android` dir
 
 ## iOS
 sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
@@ -16,7 +17,18 @@ sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files
 iOS >= 8.0, arm64
 
 Optional:
-- libass.9.dylib to support text subtitles
+- [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
+- [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
+
+
+## tvOS
+sdk package: [mdk-sdk-tvOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-tvOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+
+tvOS >= 11.0, arm64
+
+Optional:
+- [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
+- [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
 
 ## Windows Desktop
 sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
@@ -34,6 +46,7 @@ Optional:
 - cuda
 - vulkan
 - libass.dll to support text subtitles. Already bundled in sdk package
+- [libdav1d.dll](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/bin/windows` dir
 
 ## UWP
 sdk package: [uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-uwp-vs2022.7z/download)
@@ -42,6 +55,8 @@ sdk package: [uwp-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nigh
 Optional:
 - ANGLE libEGL.dll, libGLESv2.dll to enable OpenGLES2/3
 - libass.dll to support text subtitles
+- [libdav1d.dll](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/bin/WinRT` dir
+
 
 ## macOS
 sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
@@ -53,6 +68,7 @@ Optional:
 - X11(xquartz): test only, x86_64 only
 - pulseaudio: test only, x86_64 only
 - libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
+- [libdav1d.dylib, libdav1d.[5-7].dylib](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/macOS` dir
 
 ## Linux Desktop, Raspberry Pi OS
 
@@ -79,6 +95,7 @@ Optional:
 - libopenal1
 - cuda
 - libass9: to support text subtitles. compatible with libass5 and above
+- libdav1d: to support av1. compatible with libdav1d.so, libdav1d.so.[5-7]
 
 ## <del>Legacy Raspberry Pi</del>
 

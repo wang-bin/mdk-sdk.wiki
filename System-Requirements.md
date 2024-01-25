@@ -30,6 +30,17 @@ Optional:
 - [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
 - [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
 
+## macOS
+sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+
+x86_64 macOS 10.9+, arm64 macOS 11.0+
+
+Optional:
+- MoltenVK or Vulkan SDK
+- libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
+- [libdav1d.dylib, libdav1d.[5-7].dylib](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/macOS` dir
+- X11(xquartz), pulseaudio: test only, x86_64 only
+
 ## Windows Desktop
 sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
@@ -54,17 +65,6 @@ Optional:
 - libass.dll to support text subtitles
 - [libdav1d.dll](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/bin/WinRT` dir
 
-
-## macOS
-sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
-
-x86_64 macOS 10.9+, arm64 macOS 11.0+
-
-Optional:
-- MoltenVK or Vulkan SDK
-- libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
-- [libdav1d.dylib, libdav1d.[5-7].dylib](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/macOS` dir
-- X11(xquartz), pulseaudio: test only, x86_64 only
 
 ## Linux Desktop, Raspberry Pi OS
 

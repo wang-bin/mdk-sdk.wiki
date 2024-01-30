@@ -5,8 +5,6 @@ sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files
 
 API level >= 19, i.e. android 4.4+
 
-NDK >= 23: there is an abi break in 23. we use the latest ndk.
-
 Optional:
 - libass.so: to support text subtitles. Already bundled in sdk package. You can delete libass.so from mdk-sdk to disable text subtitles.
 - [libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/android` dir

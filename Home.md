@@ -62,7 +62,7 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
 
 ## Distribute
 - mdk(libmdk.so.0/ibmdk.dylib/mdk.dll) and ffmpeg library(or standard ffmpeg libraries) are always REQUIRED
-- libass.dll/libass.dylib can be optional if not using subtitle rendering
+- libass.dll/libass.dylib/ass.framework/libass.so can be optional if not using subtitle rendering
 - mdk-braw.dll/libmdk-braw.{so,dylib}: optional, for blackmagic raw videos
 - mdk-r3d.dll/libmdk-r3d.{so,dylib}: optional, for RED raw videos
 - mdk.pdb/libmdk.so*.dsym: debug symbols.

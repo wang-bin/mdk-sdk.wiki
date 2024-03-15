@@ -2,7 +2,7 @@ FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and softw
 
 1. Reduce the whole size. If FFmpeg exists in system, for example linux distributions, or already used somewhere else in your app, then the existing ffmpeg runtime can be reused. The size of app can be decreased considerably, from 5M to 40M.
 2. SDK can be used on more platforms. Linux library versioning and symbol versioning are not friendly to developers to make softwares compatible on different distributions. FFmpeg hardware accelerated codec VA-API depends on libva, whose major version changed before. On ubuntu 16.04 LTS, it's libva.so.1, but on 18.04 LTS, it becomes libva.so.2. So to support both OSes, there must be 2 mdk-avglue binaries. If ffmpeg is loaded at runtime, user can decide to build ffmpeg against each OS.
-3. Support different Abi incompatible major versions(since 0.12.0). Both FFmpeg 4.x and 5.x Abi are supported. The build version is loaded by default, and will try alternative version if failed.
+3. Support different Abi incompatible major versions(since 0.12.0). FFmpeg version 4.0 ~ 7.0 are all supported. The build version is loaded by default, and will try alternative version if failed.
 
 
 ### Select FFmpeg Runtime

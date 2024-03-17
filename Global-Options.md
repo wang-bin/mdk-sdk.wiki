@@ -22,6 +22,7 @@
 |plugins_dir           |string      | |             | plugins directory. MUST set before "plugins" if not in default dirs|
 |plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw")`, enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|
 |R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir|
+|BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional |
 | eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver |
 | eglimage.external   |string/int  |0/1|auto detect| use use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
 |sdr.white | float | | 203.0 | SDR white level. It can be a different value in some gui toolkits, e.g. Qt is 100. OBS Studio default is 300 and can be changed by user in settings dialog. |

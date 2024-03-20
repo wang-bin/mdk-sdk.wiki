@@ -311,7 +311,18 @@ OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
 
 
 ### `void enqueue(const VideoFrame& frame, void* vo_opaque = nullptr)`
-Send a user provided frame to video renderer. You must call renderVideo() later in render thread.
+Send a user provided frame to video renderer. You must call renderVideo() later in render thread. The frame data can be in host memory, and also can be d3d11/9 resources, for example
+
+```cpp
+mdkVideoBufferPool* pool{}; // can be reused for textures from the same producer
+
+player.enqueue(VideoFrame::from(&pool, DX11Resources{
+        .resource = tex,
+        .subResource = index,
+    })//.setTimestamp(...)
+
+mdkVideoBufferPoolFree(&pool);
+```
 
 
 ### `void setPlaybackRate(float value)`

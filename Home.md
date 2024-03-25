@@ -45,6 +45,8 @@ include($$MDK_SDK_DIR/mdk.pri)
 ```
 
 ### CocoaPods
+
+#### (Objective-)C/C++ Users
 ```ruby
 pod 'mdk'
 ```
@@ -55,6 +57,16 @@ If fail to code sign: In `Build Phase`, add a `New Run Script Phase` with conten
 ```bash
 [ -n "$CODE_SIGN_IDENTITY" ] && find "$BUILT_PRODUCTS_DIR" -depth -name "lib*.dylib" -exec codesign -f -vvvv -s"${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements,flags {} \;
 ````
+
+#### Swift Users
+```ruby
+pod 'swift-mdk'
+```
+
+and add
+```swift
+import swift_mdk
+```
 
 ### Nuget
 

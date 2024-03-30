@@ -42,7 +42,7 @@ examples:
 - [D3D11 texture in Flutter](https://github.com/wang-bin/fvp/blob/master/windows/fvp_plugin.cpp)
 - [Linux OpenGL in Flutter](https://github.com/wang-bin/fvp/blob/master/linux/fvp_plugin.cc)
 - [macOS/iOS MTLTexture in Flutter](https://github.com/wang-bin/fvp/blob/master/darwin/Classes/FvpPlugin.mm)
-- [macOS/iOS MTLView in Swift](https://github.com/wang-bin/mdkSwift/blob/main/Player.swift#L171)
+- [macOS/iOS MTLView in Swift](https://github.com/wang-bin/swift-mdk/blob/main/Player.swift#L171)
 - [Android GLSurfaceView](https://github.com/wang-bin/mdk-android/blob/master/app/src/main/java/com/mediadevkit/mdkplayer/MainActivity.java#L164)
 
 

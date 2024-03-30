@@ -130,12 +130,12 @@ player.setProperty("avformat.fpsprobesize", "0");
 
 ### Examples and Plugins for Other Frameworks
 - [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)
-- [Swift player for macOS](https://github.com/wang-bin/SPV)
+- [Swift player and QuickLook plugin for macOS](https://github.com/wang-bin/SPV)
 - [obs-studio video source plugin](https://github.com/wang-bin/obs-mdk)
 - [as a qtmultimedia plugin](https://github.com/wang-bin/qtmultimedia-plugins-mdk)
 
 ### Language Bindings
-- [Swift binding](https://github.com/wang-bin/mdkSwift)
+- [Swift binding](https://github.com/wang-bin/swift-mdk)
 - [Flutter/Dart](https://pub.dev/packages/fvp)
 - [C#](https://github.com/axojhf/MDK.SDK.NET)
 

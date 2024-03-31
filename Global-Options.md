@@ -19,7 +19,7 @@
 |"demuxer.io"| int    | 0,1,2  | 1       | 0: demuxer internal io. 1: prefer own io module. 2: always use own io module   |
 |demuxer.max_errors| int |     | 0       | continue to demux the stream if error count is less than this value |
 |profiler.gpu          |int<br>bool<br>string|0,1<br>true,false| 0 | sample the gpu time to render a frame. the value will be shown in the log if LogLevel::All is set |
-|plugins_dir           |string      | |             | plugins directory. MUST set before "plugins" if not in default dirs|
+|plugins_dir, plugins.dir|string      | |             | plugins directory. MUST set before "plugins" if not in default dirs|
 |plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw")`, enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|
 |R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir|
 |BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional |

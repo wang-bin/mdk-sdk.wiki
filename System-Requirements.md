@@ -10,7 +10,7 @@ Optional:
 - [libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/android` dir
 
 ## iOS
-sdk package: [mdk-sdk-iOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+sdk package: [mdk-sdk-iOS.tar.xz (including dSYMs)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
 iOS >= 8.0, arm64
 
@@ -19,8 +19,16 @@ Optional:
 - [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
 
 
+## visionOS
+sdk package: [mdk-sdk-visionOS.tar.xz (including dSYMs)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-visionOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms, only iOS and macOS have dSYMS)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+
+Optional:
+- [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/visionOS` dir
+- [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/visionOS ` dir
+
+
 ## tvOS
-sdk package: [mdk-sdk-tvOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-tvOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+sdk package: [mdk-sdk-tvOS.tar.xz (including dSYMs)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-tvOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms, only iOS and macOS have dSYMS)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
 tvOS >= 11.0, arm64
 
@@ -28,8 +36,9 @@ Optional:
 - [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
 - [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/tvOS` dir
 
+
 ## macOS
-sdk package: [mdk-sdk-macOS.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
+sdk package: [mdk-sdk-macOS.tar.xz (including dSYMs)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-macOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 
 x86_64 macOS 10.9+, arm64 macOS 11.0+
 

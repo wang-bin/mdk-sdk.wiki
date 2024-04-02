@@ -177,7 +177,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
 
 
 ## `VAAPI`
-Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
+or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
@@ -212,7 +212,7 @@ For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable
 almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
 
 ## `VDPAU`
-Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
+or `vdpau`. Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: `XOpenDisplay()` parameter
@@ -264,14 +264,14 @@ _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be auto
 
 
 ## D3D12
-Win32, UWP hardware decoder(from ffmpeg). Properties:
+or `d3d12va`. Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: dxgi adapter index
 - `debug`: debug layer
 
 ## D3D11
-Win32, UWP hardware decoder(from ffmpeg). Properties:
+or `d3d11va`. Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: dxgi adapter index
@@ -281,31 +281,31 @@ Win32, UWP hardware decoder(from ffmpeg). Properties:
 - `nthandle`: 0(default) or 1. share with nt handle.
 
 ## DXVA
-Win32 hardware decoder(from ffmpeg). Properties:
+or `dxva2`. Win32 hardware decoder(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: d3d9 adapter index
 
 ## `QSV`
-Intel QuickSync (tested on windows) (from ffmpeg). Properties:
+or `qsv`. Intel QuickSync (tested on windows) (from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `d3d`: 11(default) or 9. requires ffmpeg5.0+. output d3d11 or d3d9.
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice `: implementation. can be "auto", "sw", "hw", "auto_any", "hw_any", "hw2", "hw3", "hw4"
 
 ## NVDEC
-Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
+or nvdec. Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: cuda device index
 
 ## VideoToolbox
-macOS and iOS hardware decoder(from ffmpeg).
+or `videotoolbox`. macOS and iOS hardware decoder(from ffmpeg).
     
 - `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
 
 ## MediaCodec
-Android hardware decoder(from ffmpeg) Properties:
+or `mediacodec`. Android hardware decoder(from ffmpeg) Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `surface`:

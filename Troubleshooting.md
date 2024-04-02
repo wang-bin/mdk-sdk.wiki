@@ -14,6 +14,15 @@ player.setProperty("avformat.rtsp_transport", "tcp");
 You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`
 
 
+## Play Encoded Data While Encoding
+
+create a socket pair, 1 fd is used to write encoded data, another is used for playback
+```cpp
+player.setMedia("fd:");  // fd protocol only supports "fd:"
+player.setProperty("avio.fd", to_string(fd_read)); // ffmpeg url protocol option
+```
+
+
 ## Custom IO
 Requres abi headers, which can be download `mdk-abi-sdk` from artifacts of [github actions](https://github.com/wang-bin/mdk-sdk/actions), and extract to mdk-sdk folder. You can not mix abi headers and public headers in the same source file. [This is QIODevice example](https://github.com/wang-bin/qtmultimedia-plugins-mdk/blob/qt5/iodevice.h).
 

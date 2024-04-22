@@ -36,4 +36,4 @@ examples:
 - [qt rhi](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) set environment var `QSG_RHI_HDR=hdr10`
 
 # Dolby Vision
-Profile 5 is supported by D3D11, Metal and Vulkan renderer
+Profile 5 is supported by D3D11/2, Metal and Vulkan renderer

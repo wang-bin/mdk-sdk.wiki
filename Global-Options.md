@@ -12,6 +12,7 @@
 |videoout.hdr          |int<br>string  |0,1   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11). overrides Player.set(ColorSpace) |
 |videoout.flush_before_seek| int<string|0,1   | unset      | flush frames before seek. hardware decoded frames may be not ref counted, then must flush. if not set, auto detect |
 |"jvm", "JavaVM"       | void*      |          |           | `JavaVM*` **Required by android if no System.loadLibrary("mdk")**             |
+|"android.content.Context" | void*  |          |           | automatically set when setting JavaVM             |
 |X11Display            | Display*   |       |             | **REQUIRED** for x11. Used by VAAPI, VDPAU 0-copy rendering. May still work without it but not recommended. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does).  |
 |"ffmpeg.configuration"|const char* |       |             | Get only. The most recent loaded ffmpeg module configuration |
 |"ffmpeg.version"      |   int      |       |             | Get only. The most recent loaded ffmpeg major version |

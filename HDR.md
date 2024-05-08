@@ -25,7 +25,7 @@ examples:
 
 - [x] Metal: perfectly supported. `MetalRenderAPI.layer` must be provided. [example code](https://github.com/wang-bin/SPV/blob/main/SPV/ViewController.swift#L100)
 - [x] D3D11/12
-- [ ] Vulkan
+- [x] Vulkan
 - [ ] OpenGL
 
 examples:

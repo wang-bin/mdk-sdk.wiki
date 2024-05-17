@@ -112,6 +112,14 @@ Set audio volume level
 ### `void setMute(bool value = true)`
 mute or not
 
+### `void setFrameRate(float value)`
+Set frame rate, frames per seconds. Useful for videos without audio and timestamp.
+- **value**: frame rate
+    - 0 (default): use frame timestamp, or default frame rate 25.0fps if stream has no timestamp
+    - <0: render ASAP.
+    - >0: desired frame rate
+
+
 ### `void setBackgroundColor(float r, float g, float b, float a, void* vo_opaque = nullptr)`
 Set background color. r, g, b, a range is [0, 1], and default is 0. If out of range, background color will not be filled.
 

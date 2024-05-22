@@ -1,4 +1,6 @@
-# Live Recording Ts
+# Live Recording Playback
+If an mpegts/fmp4 file is in recording
+
 `setProperty("continue_at_end", "1")` +  `setActiveTracks(MediaType::Audio, {})`
 
 # Timeline Preview
@@ -22,3 +24,30 @@ It can be built as a plugin. Requres abi headers. Unlike public api headers, Abi
 - Download `mdk-abi-sdk` from artifacts of [github actions](https://github.com/wang-bin/mdk-sdk/actions) or [sourceforge](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-abi-sdk.7z)
 - Extract to existing mdk-sdk folder. A new dir `mdk-sdk/include/abi` is added. 
 - Change mdk include path to `mdk_sdk_dir/include/abi` and rebuild the project. You can not mix abi headers and public headers in the same source file. [This is QIODevice example](https://github.com/wang-bin/qtmultimedia-plugins-mdk/blob/qt5/iodevice.h).
+
+
+# Low Latency Live Stream
+
+Reduce latency:
+```
+player.setProperty("avformat.fflags", "+nobuffer"); 
+player.setProperty("avformat.fpsprobesize", "0"); 
+player.setProperty("avformat.analyzeduration", “100000”); 
+//player.setProperty("avformat.avioflags", "direct"); 
+```
+
+For rtsp, use tcp as transport layer protocol to get stable result
+
+```cpp
+player.setProperty("avformat.rtsp_transport", "tcp");
+```
+
+For live streams, we can drop outdated data and show the latest frames only(e.g. pause a while and resume, play the latest frames)
+```cpp
+player.setBufferRange(0, 1000, true); // play ASAP. and keep the latest 1s data
+```
+
+Use FFmpeg decoder if error occurs in other decoders.
+
+
+

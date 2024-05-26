@@ -269,6 +269,8 @@ Some fields can change during playback, e.g. video frame size change(via MediaEv
 
 You may get an invalid value if mediaInfo() is called immediately after `set(State::Playing)` or `prepare()` because media is still opening but not loaded , i.e. mediaStatus() has no MediaStatus::Loaded flag.
 
+A live stream's duration is 0 in `prepare()` callback or when `MediaStatus::Loaded` is added, then duration increases current read duration.
+
 ### `void setState(PlaybackState value)`
 Request a new state. It's async and may take effect later. see https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-state
 

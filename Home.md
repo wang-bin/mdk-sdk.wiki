@@ -107,12 +107,6 @@ Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for bot
     player.setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});
 ```
 
-#### Live streams (RTSP, RTMP etc.) low latency
-```cpp
-player.setProperty("avformat.fflags", "+nobuffer");
-player.setProperty("avformat.fpsprobesize", "0");
-```
-
 ## Open Source
 ### Modules and Dependencies
 - [License generator and validator](https://github.com/wang-bin/appkey)

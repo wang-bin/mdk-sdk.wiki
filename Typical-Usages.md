@@ -47,6 +47,11 @@ For live streams, we can drop outdated data and show the latest frames only(e.g.
 player.setBufferRange(0, 1000, true); // play ASAP. and keep the latest 1s data
 ```
 
+By default packets are dropped if until the 1st key-frame packet to ensure correctly initialize decoder, you can disable dropping via
+```cpp
+player.setBufferRange("reader.starts_with_key", "0");
+```
+
 Use FFmpeg decoder if error occurs in other decoders.
 
 

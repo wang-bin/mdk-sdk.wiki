@@ -439,11 +439,14 @@ Set additional properties. Can be used to store user data, or change player beha
   - "avformat.some_name": avformat option via AVOption, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option. `video_codec_id, audio_codec_id and subtitle_codec_id` are also supported even are not AVOption, value is codec name. `video_codec_id` is useful for capture devices with multiple codecs supported.
   - "avio.some_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
   - "avcodec.some_name": AVCodecContext option, will apply for all FFmpeg based video/audio/subtitle decoders. To set for a single decoder, use [setDecoders() with properties](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names).
+  - "audio.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
+  - "video.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
   - "audio.decoder": audio decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "video.decoder": video decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "decoder": video and audio decoder property, value is "key=value" or "key1=value1:key2=value2"
   - "recorder.copyts": "1" or "0"(default), use input packet timestamp, or correct packet timestamp to be continuous.
   - "reader.starts_with_key": "0" or "1"(default). if "1", video decoder starts with key-frame, and drop non-key packets before the first decode.
+  - "buffer" or "buffer.range": parameters setBufferRange(). value is "minMs", "minMs+maxMs", "minMs+maxMs-", "minMs-". the last '-' indicates drop mode
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

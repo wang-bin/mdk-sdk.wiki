@@ -1,1 +1,0 @@
-Source code: https://github.com/wang-bin/mdkSwift

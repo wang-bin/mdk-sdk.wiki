@@ -72,7 +72,7 @@ Get render api. For offscreen rendering, may only api type be valid in `setRende
 
 ### `void setBufferRange(int64_t minMs, int64_t maxMs, bool drop = false)`
 
-set duration range of buffered data.
+same as property "buffer". set duration range of buffered data.
 - **minMs**: default 1000. wait for buffered duration >= minMs when before popping a packet.
     - `minMs` < 0: `minMs`, `maxMs` and `drop` will be reset to the default value.
     - `minMs` > 0: when packets queue becomes empty, `MediaStatus::Buffering` will be set until queue duration >= `minMs`, "reader.buffering" MediaEvent will be triggered.

@@ -52,7 +52,7 @@ Optional:
 sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
 Vista~Win10.
-- vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only): required by default build, not LTL build. If not exists, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
+- vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only), msvcp140 14.40+(vs build only, std::mutex breaks): required by default build, not LTL build. If not exists or version is too low to run, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
 They can also be installed via install.bat in mdk-sdk
 - [xaudio2 driver](https://sourceforge.net/projects/mdk-sdk/files/deps/DXSDK2010_XAudio2_redist.7z/download) (windows <= 7 only) if no sound and wrong playback speed
 

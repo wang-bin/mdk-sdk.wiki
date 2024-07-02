@@ -87,6 +87,9 @@ Properties:
 
 Recommended options: `BRAW:gpu=auto:copy=1:scale=ScreenWidthxScreenHeight`
 
+## `nvjp2k`
+You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `SetGlobalOption("plugins", "mdk-nvjp2k")` before any `Player` is created, and insert `nvjp2k` before `FFmpeg` in video decoders. Requires [plugin binaries](https://github.com/wang-bin/mdk-nvjp2k/actions) and nvJPEG2000 runtime libraries(and cudart 11.0+).
+
 
 ## `VT`
 **RECOMMENDED** for apple platforms. **MDK's own implementation**. Async mode(default) has better performance than `VideoToolbox` decoder in ffmpeg. Support more codecs, for example **VP9 on macOS11+**, **10bit H264, 10bit YUV444 and H264/HEVC GBRP pixel format on M1** and **ProRes**. Support more output formats, 10~16bit yuv 422/444. Properties:

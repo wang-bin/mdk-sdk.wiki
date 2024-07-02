@@ -124,6 +124,7 @@ Predefined events are:
 - `{error, "snapshot", saved_file if no error and error string if error < 0}`: if `snapshot()` called
 - `{0, "cc"}`: the 1st closed caption data is decoded. can be used in ui to show `CC` button to enable/disable cc rendering via Player.setProperty("cc", "0" or "1")
 - `{0, "metadata"}`: metadata update. new metadata can be read from Player.mediaInfo().metadata
+- `{count, "cache.ranges"}`: buffered time ranges added, dropped or merged. count is ranges count. Only for player property "demux.buffer.ranges" is set to a positive int.
 
 
 ## struct SnapshotRequest

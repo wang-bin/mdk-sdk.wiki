@@ -436,15 +436,16 @@ Set additional properties. Can be used to store user data, or change player beha
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
-  - "avformat.$some_name": avformat option via AVOption, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option. `video_codec_id, audio_codec_id and subtitle_codec_id` are also supported even are not AVOption, value is codec name. `video_codec_id` is useful for capture devices with multiple codecs supported.
-  - "avio.$some_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
-  - "avcodec.$some_name": AVCodecContext option, will apply for all FFmpeg based video/audio/subtitle decoders. To set for a single decoder, use [setDecoders() with properties](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names).
+  - "avformat.$opt_name": avformat option via AVOption, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option. `video_codec_id, audio_codec_id and subtitle_codec_id` are also supported even are not AVOption, value is codec name. `video_codec_id` is useful for capture devices with multiple codecs supported.
+  - "avio.$opt_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
+  - "avcodec.$opt_name": AVCodecContext option, will apply for all FFmpeg based video/audio/subtitle decoders. To set for a single decoder, use [setDecoders() with properties](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names).
   - "audio.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
   - "video.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
   - "audio.decoder": audio decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "video.decoder": video decoder property, value is "key=value" or "key1=value1:key2=value2". override "decoder" property
   - "decoder": video and audio decoder property, value is "key=value" or "key1=value1:key2=value2"
-  - "recorder.copyts": "1" or "0"(default), use input packet timestamp, or correct packet timestamp to be continuous.
+  - "record.$opt_name": option for recorder's muxer or io, `opt_name` can also be an ffmpeg option, e.g. "record.avformat.$opt_name" and "record.avio.$opt_name".
+  - "recorder.copyts", "record.copyts": "1" or "0"(default), use input packet timestamp, or correct packet timestamp to be continuous.
   - "reader.starts_with_key": "0" or "1"(default). if "1", recorder and video decoder starts with key-frame, and drop non-key packets before the first decode.
   - "buffer" or "buffer.range": parameters setBufferRange(). value is "minMs", "minMs+maxMs", "minMs+maxMs-", "minMs-". the last '-' indicates drop mode
   - "demux.buffer.ranges": default "0". set a positive integer to enable demuxer's packet cache(if protocol is listed in property "demux.buffer.protocols"), the value is cache ranges count. Cache is useful for network streams, download data only once(if a cache range is not dropped), speedup seeking. Cache ranges are increased by seeking to a uncached position, decreased by merging ranges which are overlapped and LRU algorithm.

@@ -235,7 +235,7 @@ To play a media from a given position, call `prepare(ms)` then `setState(State::
 
 - **startPosition** start from position, relative to media start position(i.e. `MediaInfo.start_time`)
 - **flags** seek flag if startPosition != 0.
-- **cb**: if startPosition > 0, same as callback of `seek()`, called after the first frame is decoded or load/seek/decode error. If startPosition == 0, called when media is loaded and mediaInfo is ready or load error
+- **cb**: if startPosition > 0, same as callback of `seek()`, called after the first frame is decoded or load/seek/decode error. If startPosition == 0, called when mediaInfo is ready or load error, then onMediaStatus callback will be invoked.
     - position: seek result, < 0 is error
     - boost: in callback can be set by user(*boost = true/false) to boost the first frame rendering. default is true. example: always return false can be used as [media information reader](https://github.com/wang-bin/mdk-examples/blob/master/Native/MediaInfoReader.cpp#L23)
 

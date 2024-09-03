@@ -98,7 +98,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
      - 1: lock decoded buffers to be accessible for CPU.
      - 2: lock decoded buffers and copy to host memory. slowest.
    - `async`: can be 1(default) or 0. enable async decoding or not. Decode frame rate in async mode can be 25% higher than `async=0` and ffmpeg `VideoToolbox` decoder.
-   - `hardware`: 0 or 1(default). enable hardware decoding(1) or not(0)
+   - `hardware`: 0, 1(default) or 2. enable hardware decoding(1) or not(0). 2: force hardware decoding, may fail to open decoder if not supported
    - `realTime`: 0 or 1(default)
    - `threads`: number of decoding threads. only supported if `hardware=0` for some decoders
    - `deinterlace`: 0 or 1(default)

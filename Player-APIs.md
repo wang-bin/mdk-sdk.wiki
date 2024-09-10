@@ -434,8 +434,6 @@ Set additional properties. Can be used to store user data, or change player beha
   - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
-  - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
-  - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
   - "avformat.$opt_name": avformat option via AVOption, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option. `video_codec_id, audio_codec_id and subtitle_codec_id` are also supported even are not AVOption, value is codec name. `video_codec_id` is useful for capture devices with multiple codecs supported.
   - "avio.$opt_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
   - "avcodec.$opt_name": AVCodecContext option, will apply for all FFmpeg based video/audio/subtitle decoders. To set for a single decoder, use [setDecoders() with properties](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names).
@@ -453,11 +451,28 @@ Set additional properties. Can be used to store user data, or change player beha
   - "demux.buffer.protocols": default is "http,https". only these protocols will enable demuxer cache.
   - "demux.max_errors": continue to demux the stream if error count is less than this value. same as global option "demuxer.max_errors"
 
+#### Subtitle properties
+  - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
+  - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
 
-continue to demux the stream if error count is less than this value
-
-
-<br class="Apple-interchange-newline">
+style properties(for srt, subrip, text etc, not ass/ssa):
+  - "subtitle.font": font name
+  - "subtitle.font.size": font size, default is 22
+  - "subtitle.font.spacing": font spacing between chars, float value string. default is "0"
+  - "subtitle.bold", "subtitle.font.bold": bold, "0"(default) or "1"
+  - "subtitle.italic", "subtitle.font.italic": italic, "0"(default) or "1"
+  - "subtitle.underline", "subtitle.font.underline": underline, "0"(default) or "1"
+  - "subtitle.strikeout", "subtitle.font.strikeout": strikeout, "0"(default) or "1"
+  - "subtitle.color": font color. rgba integer value of base 10 or 16, default is "0xffffffff"
+  - "subtitle.color.outline": outline color. rgba integer value of base 10 or 16, default is "0x000000ff"
+  - "subtitle.color.background": shadow or background box color. rgba integer value of base 10 or 16, default is "0"
+  - "subtitle.border": border size, float value, default is "1.2"
+  - "subtitle.shadow": shadow size, float value, default is "0". if < 0, will show background box if "box" value >=0
+  - "subtitle.box": background box edge width, float value, default is "0". if < 0, will show shadow if "shadow" value > 0
+  - "subtitle.alignment.x": horizontal aligment, value can be "-1": left, "0": center, "1": right
+  - "subtitle.alignment.y": vertical aligment, value can be "-1": top, "0": center, "1": bottom
+  - "subtitle.margin.x": horizontal margin, int value, default "10". no effect if align to horizontal center
+  - "subtitle.margin.y": vertical margin, int value, default "10". no effect if align to vertical center
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

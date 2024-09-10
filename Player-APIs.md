@@ -456,7 +456,7 @@ Set additional properties. Can be used to store user data, or change player beha
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
 
 style properties(for srt, subrip, text etc, not ass/ssa):
-  - "subtitle.font": font name
+  - "subtitle.font": font name, can be empty(default)
   - "subtitle.font.size": font size, default is 22
   - "subtitle.font.spacing": font spacing between chars, float value string. default is "0"
   - "subtitle.bold", "subtitle.font.bold": bold, "0"(default) or "1"

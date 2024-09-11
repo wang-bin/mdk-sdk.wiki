@@ -154,12 +154,12 @@ x, y, w, h are normalized to [0, 1]
 
 ### `void setAspectRatio(float value, void* vo_opaque = nullptr)`
 Set video frame display aspect ratio.
-- **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop(mdk>0.7.0 or nightly).
+- **value**: aspect ratio. can be any, or one of predfined value. If value > 0, frame expend inside viewport. If value < 0, frame expend outside and crop
     - `IgnoreAspectRatio`: 0, ignore aspect ratio and scale to fit renderer viewport.
     - `KeepAspectRatio`: default, keep frame aspect ratio and scale as large as possible inside renderer viewport.
     - `KeepAspectRatioCrop`: keep frame aspect ratio and scale as small as possible outside renderer viewport.
     - other value > 0: like KeepAspectRatio, but keep given aspect ratio and scale as large as possible inside renderer viewport
-    - other value < 0(mdk>0.7.0 or nightly): like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
+    - other value < 0: like KeepAspectRatioCrop, but keep given aspect ratio and scale as small as possible inside renderer viewport
 
 
 ### `void rotate(int degree, void* vo_opaque = nullptr)`
@@ -427,8 +427,7 @@ Add/Remove a [MediaEvent](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-m
 
 
 ### `void setProperty(const std::string& key, const std::string& value)`
-Since 0.7.0.
-Set additional properties. Can be used to store user data, or change player behavior if the property is defined internally.
+Can be used to store user data, or change player behavior if the property is defined internally.
 
   Predefined properties are:
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback

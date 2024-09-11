@@ -1,6 +1,6 @@
 # About SDK for Raspberry Pi
 
-RECOMMEND to use generic [linux arm64 sdk](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) for rpi3/4
+RECOMMEND to use generic [linux arm64 sdk](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) for rpi3/4/5
 
 # Hardware Decoders
 - **V4L2M2M**: or "FFmpeg:hwaccel=v4l2m2m". **Supports h264**

@@ -3,7 +3,8 @@ All SDKs depends on FFmpeg 4.0+, which is included in SDK package except for lin
 ## Android
 sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-android.7z/download)
 
-API level >= 19, i.e. android 4.4+
+- 32 bit: API level >= 19, i.e. android 4.4+
+- 64 bit: API level >= 21, i.e. android 5.0+
 
 Optional:
 - libass.so: to support text subtitles. Already bundled in sdk package. You can delete libass.so from mdk-sdk to disable text subtitles.

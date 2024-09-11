@@ -194,9 +194,15 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
     - `dri3`: glx texture or egl image from x11 dri3 pixmap from drm exported from libva. requires `VAEntrypointVideoProc`(`vainfo -a`). for intel you may need to install `intel-media-va-driver-non-free`, other drivers(opensource iHD and i965) may not support VideoProc. Tested on intel, amd gpus. `dri3` may be more efficient than `x11` interop(no blit). Supports `external=1` property.
     - `drm`: legacy drm prime api from libva-drm
     - `drm2`: default for EGL. drm prime 2 api from libva-drm. will fallback to `drm` if `drm2` is not supported.
-
-- `composed`: 0(default) or 1, `drm2` interop only. 1: export composed multi-planes yuv layer. 0: export single plane multi layers, 1 layer per plane.
-- `external`: 0(default) or 1(auto detect). **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
+- `composed`: 0(default) or 1, `drm2` interop only. 
+    - 1: export a composed multi-planes yuv layer, layer format is a multi-planes format, e.g. NV12 input will export an NV12 layer
+    - 0: export multi layers, 1 layer per plane, layer format is plane format. for example NV12 input will output 2 layers: R + RG
+- `external`: 0(default) or 1(auto detect).
+    - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
+    - 0: convert to 2D textures. for both OpenGL and ES2+
+- `storage`: 0(default) or 1.
+    - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension
+    - 1: use `GL_EXT_EGL_image_storage` extension, supports OpenGL and ES3.
 
 
 For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combinations are supported.

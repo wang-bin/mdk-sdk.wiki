@@ -10,6 +10,8 @@
 | ${avmodule}_lib, e.g. avcodec_lib|string      |       |            |path or name of ffmpeg module, ${avmodule} can be avutil, avcodec, avformat, swscale, swresample, avfilter. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | ${avmodule}, e.g. avcodec |void*<br>string |       |            |handle(void*) or path(string) of ffmpeg module. See https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime|
 | avformat             |string      |key1=val1:key2=val2...|   | avformat module options, for example "fflags=nobuffer:analyzeduration=1000000" |
+|ffmpeg.configuration|const char* |       |         | Get only. The most recent loaded ffmpeg module configuration |
+|ffmpeg.version    |   int      |       |         | Get only. The most recent loaded ffmpeg major version |
 |videoout.clear_on_stop| int<br>bool  |        | true        | clear renderer if stopped by user |
 |videoout.buffer_frames| int<br>string |  Z+   |        | max buffered frames to in the renderer |
 |videoout.hdr          |int<br>string  |0,1   | 0           | 0: always tone mapping to sRGB. 1: enable hdr depdending on screen capability(metal, d3d11). overrides Player.set(ColorSpace) |
@@ -19,8 +21,6 @@
 |X11Display | Display*  |   |   | **REQUIRED** for x11. Used by VAAPI, VDPAU 0-copy rendering. May still work without it but not recommended. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does).  |
 |DRMDevice | string | | | drm device path, for vaapi|
 |DRMFd | int* | | | drm fd, for vaapi|
-|ffmpeg.configuration|const char* |       |         | Get only. The most recent loaded ffmpeg module configuration |
-|ffmpeg.version    |   int      |       |         | Get only. The most recent loaded ffmpeg major version |
 |demuxer.live_eos_timeout| int    |        | 5000       | timeout(ms) for live recorded video EOS         |
 |demuxer.io| int    | 0,1,2  | 1       | 0: demuxer internal io. 1: prefer own io module. 2: always use own io module   |
 |demuxer.max_errors| int |     | 0       | continue to demux the stream if error count is less than this value |

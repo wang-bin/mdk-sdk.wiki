@@ -24,12 +24,13 @@ If ffmpeg any module is not set manually by environment vars or `SetGlobalOption
 For example, on windows, mdk will search avutil like this
 - if build against ffmpeg 6.x headers: `ffmpeg-6.dll in mdk.dll dir`=>`avutil-58.dll in mdk.dll dir`=>`ffmpeg-7.dll in mdk.dll dir`=>`avutil-59.dll in mdk.dll dir`=>`ffmpeg-5.dll in mdk.dll dir`=>`avutil-57.dll in mdk.dll dir`=>`ffmpeg-4.dll in mdk.dll dir`=>`avutil-56.dll in mdk.dll dir`=>`ffmpeg.dll in mdk.dll dir`=>`avutil.dll in mdk.dll dir`
 
+For apple platforms, `FFmpeg.framework` will also be searched(after `libffmpeg.*.dylib` and `lib${avmodule}.*.dylib` on macOS).
+
 #### macOS
 Since macOS 10.15, dlopen is not allowed in app by default, so mdk has to (weak)link against ffmpeg and standard ffmpeg libraries. Make sure ffmpeg libs are in mdk's rpath list(@loader_path/Libraries, @loader_path, @executable_path/../Frameworks, /usr/local/lib) so they will be automatically loaded, or you can [load manually](https://github.com/wang-bin/mdk-sdk/wiki/FFmpeg-Runtime#select-ffmpeg-runtime)
 
 #### iOS, tvOS, visionOS
-FFmpeg is embeded into mdk
-
+FFmpeg is embeded into mdk. You can bundle your own `FFmpeg.framework`(add it in xcode as a dependency), then `FFmpeg.framework` will be used
 
 ### Build FFmpeg
 

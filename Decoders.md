@@ -187,7 +187,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
-- `display`: va display type, can be `x11`, `drm`
+- `display`: va display type, can be `x11`(default), `drm`
 - `x11`: x11 display ptr value as a string
 - `drm`: drm device path
 - `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.

@@ -25,8 +25,11 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
-   - `external`: 0(default) or 1(auto detect). use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
-   - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. can also use [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
+   - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`
+        - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder.
+        - 0: convert to 2D textures. for both OpenGL and ES2+
+ use drm prime as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VAAPI` and `VADRM` decoder.
+   - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
 
 
 ## `R3D`
@@ -197,10 +200,10 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `composed`: 0(default) or 1, `drm2` interop only. 
     - 1: export a composed multi-planes yuv layer, layer format is a multi-planes format, e.g. NV12 input will export an NV12 layer
     - 0: export multi layers, 1 layer per plane, layer format is plane format. for example NV12 input will output 2 layers: R + RG
-- `external`: 0(default) or 1(auto detect).
+- `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`
     - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. It's auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). Can also be tested on `VADRM` decoder.
     - 0: convert to 2D textures. for both OpenGL and ES2+
-- `storage`: 0(default) or 1.
+- `storage`: 0(default) or 1. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
     - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension
     - 1: use `GL_EXT_EGL_image_storage` extension, supports OpenGL and ES3.
 

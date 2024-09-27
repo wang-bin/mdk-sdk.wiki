@@ -42,7 +42,13 @@ For rtsp, use tcp as transport layer protocol to get stable result
 player.setProperty("avformat.rtsp_transport", "tcp");
 ```
 
-For live streams, we can drop outdated data and show the latest frames only(e.g. pause a while and resume, play the latest frames)
+For live streams, we can disable buffering
+
+```cpp
+player.setBufferRange(0); // play ASAP.
+```
+
+drop outdated data and show the latest frames only(e.g. pause a while and resume, play the latest frames)
 ```cpp
 player.setBufferRange(0, 1000, true); // play ASAP. and keep the latest 1s data
 ```

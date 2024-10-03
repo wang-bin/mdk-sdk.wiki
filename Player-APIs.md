@@ -33,7 +33,7 @@ Set an individual source as track of `type`, e.g. audio track file, external sub
 
 If url is empty, use `type` tracks in MediaType::Video url.
 
-The url can contains other track types, e.g. you can load an external audio/subtitle track from a video file, and use `setActiveTracks()` to select a track.
+The url can contains other track types although they will not used, e.g. you can load an external audio/subtitle track from a video file, and use `setActiveTracks()` to select a track.
 
 > Note: because of filesystem restrictions on some platforms(iOS, macOS, uwp), and unable to access files in a sandbox, so you have to load subtitle files manually yourself via this function.
 

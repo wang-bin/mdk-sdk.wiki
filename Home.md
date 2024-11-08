@@ -158,6 +158,8 @@ You may fail to run(or codesign) with default hardened runtime options because t
 [![](https://teleguard.com/images/logo.png)](https://teleguard.com)[!
 ![DaKanji](https://dakanji.app/wp-content/uploads/thegem-logos/logo_a496404d3d63fd29f344146e428d0992_2x.png)](https://dakanji.app)
 [![Pimosa](https://pimosa.app/_next/image?url=%2Flogo_final.png&w=64&q=75)](https://pimosa.app)
+<a href="https://stronzlabs.github.io/Stronzflix"><img src="https://stronzlabs.github.io/svg/StronzLabs.svg" alt="Stronzflix" width=120 height=120  style="background-color:black"></a>
+[![]()]()
 
 
 [金嵘达科技](http://www.kingroda.com)

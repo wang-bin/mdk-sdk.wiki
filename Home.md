@@ -155,13 +155,15 @@ You may fail to run(or codesign) with default hardened runtime options because t
 <a href="https://smartplayer.ru"><img src="https://static.tildacdn.com/tild3437-3132-4139-b365-373030343131/Group_100.svg" alt="smartplayer"  width=120 height=120  style="background-color:black"></a>
 <a href="https://smartplayer.ru"><img src="https://static.tildacdn.com/tild3730-3634-4463-a464-333634323465/Group_20.svg" alt="smartplayer"  width=400 height=120  style="background-color:black"></a>
 <!-- <a href="https://smartplayer.ru"><img src="https://static.tildacdn.com/tild3431-3533-4461-b365-386335306263/Group_101.svg" alt="smartplayer"  width=600 height=120  style="background-color:black"></a> -->
-[![](https://teleguard.com/images/logo.png)](https://teleguard.com)[!
+[![teleguard](https://teleguard.com/images/logo.png)](https://teleguard.com)[!
 ![DaKanji](https://dakanji.app/wp-content/uploads/thegem-logos/logo_a496404d3d63fd29f344146e428d0992_2x.png)](https://dakanji.app)
 [![Pimosa](https://pimosa.app/_next/image?url=%2Flogo_final.png&w=64&q=75)](https://pimosa.app)
 <a href="https://stronzlabs.github.io/Stronzflix"><img src="https://stronzlabs.github.io/svg/StronzLabs.svg" alt="Stronzflix" width=120 height=120  style="background-color:black"></a>
-[![]()]()
+<a href="https://apidash.dev"><img src="https://apidash.dev/media/apidash.png" alt="API Dash" width=120 height=120  style="background-color:black"></a>
 
 
+[easy live tv](https://github.com/aiyakuaile/easy_tv_live)
+[Kazumi](https://github.com/Predidit/Kazumi)
 [金嵘达科技](http://www.kingroda.com)
 [爱玩宝](https://www.aiwanbao.com)
 

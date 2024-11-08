@@ -61,6 +61,14 @@ Usually you can call `currentMediaChanged()` to set a callback which invokes `se
 see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
 
 
+### `bool appendBuffer(const uint8_t* data, size_t size, int options = 0)`
+When media url protocol is `stream`, i.e. `setMedia("stream:empty_or_any_string")`, then player is in stream playback mode, and user must provide data via `appendBuffer()`.
+
+`setTimeout()` can abort current playback if timedout to read data from user.
+
+[This is a websocket example](https://github.com/wang-bin/mdk-examples/blob/master/Native/stream.cpp)
+
+
 ### `RenderAPI* renderAPI(void* vo_opaque = nullptr) const`
 Get render api. For offscreen rendering, may only api type be valid in `setRenderAPI()`, and other members are filled internally, and used by user after `renderVideo()`
 

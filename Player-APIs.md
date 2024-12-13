@@ -40,7 +40,7 @@ The url can contains other track types although they will not used, e.g. you can
 
 examples:
 - set subtitle file: `setMedia("name.ass", MediaType::Subtitle)`
-- To switch back to embedded(internal) subtitle, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`
+- To switch back to embedded(internal) subtitle, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`. Other MediaTypes are similar.
 
 ### `const char* url() const`
 
@@ -227,7 +227,7 @@ Enable given tracks of a type to decode and render. The first track of each type
     - `MediaType::Video`: select video tracks
 - track: set of active track number, from 0~N. Invalid track numbers will be ignored. An empty set will disable all tracks of given type
 
-To switch back to embedded(internal) subtitle when external subtitle is used, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`
+To switch back to embedded(internal) subtitle when external subtitle is used, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`. Other MediaTypes are similar.
 
 
 ### `void setTimeout(int64_t ms, std::function<bool(int64_t ms)> cb = nullptr)`

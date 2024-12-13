@@ -37,8 +37,10 @@ The url can contains other track types although they will not used, e.g. you can
 
 > Note: because of filesystem restrictions on some platforms(iOS, macOS, uwp), and unable to access files in a sandbox, so you have to load subtitle files manually yourself via this function.
 
+
 examples:
 - set subtitle file: `setMedia("name.ass", MediaType::Subtitle)`
+- To switch back to embedded(internal) subtitle, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`
 
 ### `const char* url() const`
 
@@ -224,6 +226,9 @@ Enable given tracks of a type to decode and render. The first track of each type
     - `MediaType::Audio`: select audio tracks
     - `MediaType::Video`: select video tracks
 - track: set of active track number, from 0~N. Invalid track numbers will be ignored. An empty set will disable all tracks of given type
+
+To switch back to embedded(internal) subtitle when external subtitle is used, disable external subtitle first via `setMedia(nullptr, MediaType::Subtitle)`, then call `setActiveTracks(MediaType::Subtitle, {0})`
+
 
 ### `void setTimeout(int64_t ms, std::function<bool(int64_t ms)> cb = nullptr)`
 - ms(default 10s): timeout value in milliseconds. Negative is infinit.

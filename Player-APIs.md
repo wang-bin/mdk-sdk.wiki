@@ -472,6 +472,8 @@ Can be used to store user data, or change player behavior if the property is def
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
 
+style properties for all subtitle types(text, ass/ssa and bitmaps):
+  - "subtitle.scale": scale subtitle, default is 1, .i.e no scale.
 style properties(for srt, subrip, text etc, not ass/ssa):
   - "subtitle.font": font name, can be empty(default)
   - "subtitle.font.size": font size, default is 22
@@ -484,12 +486,13 @@ style properties(for srt, subrip, text etc, not ass/ssa):
   - "subtitle.color.outline": outline color. rgba integer value of base 10 or 16, default is "0x000000ff"
   - "subtitle.color.background": shadow or background box color. rgba integer value of base 10 or 16, default is "0"
   - "subtitle.border": border size, float value, default is "1.2"
-  - "subtitle.shadow": shadow size, float value, default is "0". if < 0, will show background box if "box" value >=0
+  - "subtitle.shadow": shadow offset, float value, default is "0". if < 0, will show background box if "box" value >=0
   - "subtitle.box": background box edge width, float value, default is "0". if < 0, will show shadow if "shadow" value > 0
   - "subtitle.alignment.x": horizontal aligment, value can be "-1": left, "0": center, "1": right
   - "subtitle.alignment.y": vertical aligment, value can be "-1": top, "0": center, "1": bottom
   - "subtitle.margin.x": horizontal margin, int value, default "10". no effect if align to horizontal center
   - "subtitle.margin.y": vertical margin, int value, default "10". no effect if align to vertical center
+  - "subtitle.blur": blur size, default 0. blur border/outline and shadow.
 
 ### `std::string property(const std::string& key, const std::string& defaultValue = std::string()) const`
 

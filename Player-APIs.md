@@ -102,6 +102,14 @@ Get buffered undecoded data duration and size.
 - **bytes**: buffered bytes
 - return: buffered data(packets) duration in milliseconds
 
+
+### `void setAudioBackends(const std::vector<std::string>& names)`
+Set a list of audio renderer implementation. available value can be:
+- Apple: AudioQueue(default), OpenAL
+- Android: OpenSL(default), AudioTrack
+- Windows: XAudio2(default), DirectSound
+- Linux: PulseAudio(default), ALSA
+
 ### `void setVolume(float value, int channel = -1)`
 Set audio volume level
 - **value**: linear volume level, >=0. 1.0 is source volume

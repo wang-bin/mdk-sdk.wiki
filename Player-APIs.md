@@ -472,7 +472,7 @@ Can be used to store user data, or change player behavior if the property is def
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
 
 #### Subtitle properties
-the following `subtitle.*` properties is applied immediately. when player is pause and you drive `renderVideo()` via `setRenderCallback()`, you can schedule a redraw event(similar to render callback) to see the changes. If `updateNativeSurface()` or `createSurface()` is used for rendering, redraw happens automatically.
+the following `subtitle.*` properties is applied immediately even if playback is paused.
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
   - "subtitle.size": non-bitmap subtitle resolution, can be "video" to use video frame size(default), otherwise use video renderer size(multiple renderers is undefined)

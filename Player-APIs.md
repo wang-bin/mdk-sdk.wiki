@@ -447,6 +447,9 @@ Can be used to store user data, or change player behavior if the property is def
 
   Predefined properties are:
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
+  - "audio.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Audio, {T1, T2, ...})`
+  - "video.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Video, {T1, T2, ...})`
+  - "subtitle.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Video, {T1, T2, ...})`
   - "audio.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
   - "video.decoders": decoder list for setDecoders(), with or without decoder properties. "name1,name2:key21=val21"
   - "audio.decoder": audio decoder properties, value is "key=value" or "key1=value1:key2=value2". override "decoder" properties. key-values can be FFmpeg options(AVOption) for ffmpeg based decoders
@@ -469,7 +472,7 @@ Can be used to store user data, or change player behavior if the property is def
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
 
 #### Subtitle properties
-`subtitle.*` properties is applied immediately. when player is pause, you can schedule a redraw event(similar to render callback) to see the changes.
+the following `subtitle.*` properties is applied immediately. when player is pause and you drive `renderVideo()` via `setRenderCallback()`, you can schedule a redraw event(similar to render callback) to see the changes. If `updateNativeSurface()` or `createSurface()` is used for rendering, redraw happens automatically.
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
   - "subtitle.size": non-bitmap subtitle resolution, can be "video" to use video frame size(default), otherwise use video renderer size(multiple renderers is undefined)

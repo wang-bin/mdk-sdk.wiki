@@ -442,6 +442,11 @@ Add/Remove a [MediaEvent](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-m
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
 
+### `std::string subtitleText(double time = -1, int style = 0) const`
+Get subtitle text. only for text based subtitle, e.g. ass, srt
+- **time**: in second. if < 0, get currently rendered text
+- **style**: ass style option. 0: no style, plain text. 1: ass style. 2: full ass style
+
 ### `void setProperty(const std::string& key, const std::string& value)`
 Can be used to store user data, or change player behavior if the property is defined internally.
 

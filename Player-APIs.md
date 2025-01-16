@@ -479,6 +479,7 @@ the following `subtitle.*` properties is applied immediately even if playback is
 
 style properties for all subtitle types(text, ass/ssa and bitmaps):
   - "subtitle.scale": scale subtitle, default is 1, .i.e no scale.
+
 style properties(for srt, subrip, text etc, not ass/ssa):
   - "subtitle.font": font name, can be empty(default)
   - "subtitle.font.size": font size, default is 22

@@ -479,7 +479,7 @@ Can be used to store user data, or change player behavior if the property is def
 #### Subtitle properties
 the following `subtitle.*` properties is applied immediately even if playback is paused.
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
-  - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only.
+  - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only. if rendering is disabled, you can still use subtitleText() to draw your self.
   - "subtitle.size": non-bitmap subtitle resolution, can be "video" to use video frame size(default), otherwise use video renderer size(multiple renderers is undefined)
 
 style properties for all subtitle types(text, ass/ssa and bitmaps):

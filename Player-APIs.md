@@ -477,13 +477,14 @@ Can be used to store user data, or change player behavior if the property is def
   - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
 
 #### Subtitle properties
-  - "subtitle.ass.regions.max": int value, default is 1.  split ASS rgb texture into several smaller textures to reduce gpu bandwidth.
-  - "subtitle.ass.regions.debug": 0(default) or 1. visualize text and ass rgb texture regions, also add more logs
+properties are applied immediately even if playback is paused.
 
-the following `subtitle.*` properties is applied immediately even if playback is paused.
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only. if rendering is disabled, you can still use subtitleText() to draw your self.
   - "subtitle.size": non-bitmap subtitle resolution, can be "video" to use video frame size(default), otherwise use video renderer size(multiple renderers is undefined)
+
+  - "subtitle.ass.regions.max": int value, default is 1.  split ASS rgb texture into several smaller textures to reduce gpu bandwidth.
+  - "subtitle.ass.regions.debug": 0(default) or 1. visualize text and ass rgb texture regions, also add more logs
 
 style properties for all subtitle types(text, ass/ssa and bitmaps):
   - "subtitle.scale": scale subtitle, default is 1, .i.e no scale.

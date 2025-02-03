@@ -17,6 +17,8 @@ Set a new media url. If url changed, will stop current playback, and reset activ
 - Android: `content`, `android.resource`, `assets`
 - iOS: `assets-library`
 - UWP/WinRT: `winrt`. It's a custom protocol, the url format is `winrt:IStorageItem@ADDRESS` and `winrt:IStorageFile@ADDRESS`, where `ADDRESS` is the object address, and the object needs to be alive before media loaded.
+- `mem`: from memory. `mem:addr+size`
+- `stream`: see https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#bool-appendbufferconst-uint8_t-data-size_t-size-int-options--0
 
 
 A url query `mdkopt=avformat&...` will be treated as ffmpeg avformat options, for example, to speedup opening rtsp the default options is not suitable. `some_url?mdkopt=avformat&fflags=+nobuffer&probesize=100&fpsprobesize=0` will set fflags option. You can also set the options globally without changing url `SetGlobalOption("avformat", "fflags=+nobuffer:analyzeduration=10000:probesize=1000:fpsprobesize=0:avioflags=direct")`, or via per player property(**recommended**)

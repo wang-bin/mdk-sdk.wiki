@@ -69,6 +69,8 @@ enum class VideoEffect {
     Contrast,     /* [-1.0f, 1.0f], default 0 */
     Hue,          /* [-1.0f, 1.0f], default 0 */
     Saturation,   /* [-1.0f, 1.0f], default 0 */
+    ScaleChannels,  /* {Sr, Sg, Sb}, Sx: [0, 1.0f]. no scale: {1.0f, 1.0f, 1.0f} */
+    ShiftChannels,  /* {Sr, Sg, Sb}, Sx: [-1.0f, 1.0f]. no shift: {.0f, .0f, .0f} */
 };
 ```
 

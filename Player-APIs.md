@@ -141,6 +141,8 @@ Set background color. r, g, b, a range is [0, 1], and default is 0. If out of ra
 ### `Player& set(VideoEffect effect, const float& values, void* vo_opaque = nullptr)`
 See https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videoeffect
 
+- **values**: effect dependent float value or float array
+
 ### `Player& set(ColorSpace value, void* vo_opaque = nullptr)`
 set output color space. 
 - **value** target [ColorSpace](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-colorspace). 

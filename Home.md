@@ -80,7 +80,7 @@ You may fail to run(or codesign) with default hardened runtime options because t
 - mdk-braw.dll/libmdk-braw.{so,dylib}: optional, for blackmagic raw videos
 - mdk-r3d.dll/libmdk-r3d.{so,dylib}: optional, for RED raw videos
 - mdk.pdb/libmdk.so*.dsym: debug symbols.
-- Add [libdav1d.dll/libdav1d.dylib/dav1d.framework/libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) from to support av1 software decoding
+- Add [libdav1d.dll/libdav1d.dylib/dav1d.framework/libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1 software decoding
 
 ## Documents
 

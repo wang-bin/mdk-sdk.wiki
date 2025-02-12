@@ -236,7 +236,14 @@ or `vdpau`. Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `kernel_driver`: NOT IMPLEMENTED
 - `driver`: NOT IMPLEMENTED
 
-You may have to set environment var `VDPAU_DRIVER` if the default does not work. For example `export VDPAU_DRIVER=radeonsi` for amd
+You may have to set environment var `VDPAU_DRIVER` if the default does not work. For example `export VDPAU_DRIVER=radeonsi` for amd.
+
+To use nv gpu on dual-GPU system, you can use switcherooctl, for example for glfwplay
+
+```
+export VDPAU_DRIVER=nvidia # usually it's the default
+switcherooctl launch -g 1 ./glfwplay -platform x11 -c:v vdpau test.mp4
+```
 
 You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt already does).
 

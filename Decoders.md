@@ -206,8 +206,8 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `storage`: 0(default) or 1. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
     - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension
     - 1: use `GL_EXT_EGL_image_storage` extension, supports OpenGL and ES3.
-
-
+- `vpp`: 0(default), 1(RGBX), or `VA_FOURCC_*` as fourcc string(e.g. "NV12", "RGBX"). force vaapi vpp to convert to a new format
+ 
 For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combinations are supported.
 
 

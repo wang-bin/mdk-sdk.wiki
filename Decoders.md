@@ -9,7 +9,7 @@ Available builtin decoder names and properties are:
 
 ## All Decoders
 Properties:
-- `alpha`: 0 or 1(default). decode vp8/9 alpha channel
+- `alpha`: 0 or 1(default). decode vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
 
  ## `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).

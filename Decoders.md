@@ -10,9 +10,11 @@ Available builtin decoder names and properties are:
 ## All Decoders
 Properties:
 - `alpha`: 0 or 1(default). decode hevc and vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
+- `alpha.decoder`: decoder name w/ or w/o properties. default is `FFmpeg`. 0-copy rendering will be disabled for hw decoders for now
+- `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.
 
  ## `FFmpeg`
-All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
+All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may  provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
 
 It's the default decoder if no name is specified. Properties(**also for ffmpeg based hw decoders**):
    - `threads`: number of decoding threads. 0: logical cpu cores+1

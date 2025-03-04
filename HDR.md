@@ -23,7 +23,7 @@ examples:
 
 `Player.set(ColorSpaceUnknown)` to detect display hdr capability and enabled automatically(on windows gfx context must be created by mdk via `updateSurface()`. `Player.set(ColorSpaceBT2100_PQ)` to force hdr metadata passthrough, SDR images will be tone mapped to HDR10 too.
 
-- [x] Metal: perfectly supported. `MetalRenderAPI.layer` must be provided. [example code](https://github.com/wang-bin/SPV/blob/main/SPV/ViewController.swift#L100)
+- [x] Metal: `MetalRenderAPI.layer` must be provided. [example code](https://github.com/wang-bin/SPV/blob/main/SPV/ViewController.swift#L100)
 - [x] D3D11/12
 - [x] Vulkan
 - [x] EGL

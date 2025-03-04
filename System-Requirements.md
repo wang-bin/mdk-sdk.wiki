@@ -14,8 +14,8 @@ sdk package: [mdk-sdk-iOS.tar.xz (including dSYMs)](https://sourceforge.net/proj
 iOS >= 8.0, arm64
 
 Optional:
-- [ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
-- [dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
+- [ass.framework or Ass.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support text subtitles. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
+- [dav1d.framework or Dav1d.framework](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/iOS` dir
 
 
 ## visionOS

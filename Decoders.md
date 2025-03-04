@@ -179,6 +179,9 @@ Recommended options: `MFT:d3d=11`
    - `mime`: 1 or 0(default), create codec by mime type or not.
 ## `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
+   - `device` or `hwdevice`: 0(default) or N.
+   - `stream`: 0 or 1(default). 1 to use stream.
+   - `pbo`: 0(default) or 1, import cuda data into OpenGL PBOs instead of textures.
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
    - `surfaces`: (default=20) number of decoder surfaces

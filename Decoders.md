@@ -8,7 +8,7 @@ To test decoder performance and options, use [DecodeFps](https://github.com/wang
 Available builtin decoder names and properties are:
 
 ## All Decoders
-Properties:
+Except BRAW, R3D, hap and nvjp2k. Properties:
 - `alpha`: 0 or 1(default). decode hevc and vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
 - `alpha.decoder`: decoder name w/ or w/o properties. default is `FFmpeg`. 0-copy rendering will be disabled for hw decoders for now
 - `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.

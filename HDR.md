@@ -26,7 +26,7 @@ examples:
 - [x] Metal: perfectly supported. `MetalRenderAPI.layer` must be provided. [example code](https://github.com/wang-bin/SPV/blob/main/SPV/ViewController.swift#L100)
 - [x] D3D11/12
 - [x] Vulkan
-- [x] EGL (tested on android, may work on linux)
+- [x] EGL
 
 examples:
 - `glfwplay.exe -d3d11 -c:v MFT:d3d=11,CUDA,FFmpeg,dav1d test.mp4`

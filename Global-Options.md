@@ -31,7 +31,7 @@
 |BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional |
 | eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver |
 | eglimage.external   |string/int  |0/1|auto detect| use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
-| eglimage.storage   |string/int  |0/1| 0 | for drm 0-copy rendering. prefer GL_OES_EGL_image if 0, GL_EXT_EGL_image_storage otherwise or no GL_OES_EGL_image. GL_OES_EGL_image is designed for ES, but desktop gl driver also implements it, so default 0 is fine. GL_EXT_EGL_image_storage can be desktop and es. |
+| eglimage.storage   |string/int  |0/1| 0 | for drm 0-copy rendering. prefer GL_OES_EGL_image if 0, GL_EXT_EGL_image_storage otherwise or no GL_OES_EGL_image. GL_OES_EGL_image is designed for ES, but desktop gl driver also implements it, so default 0 is fine. GL_EXT_EGL_image_storage can be desktop and es, external or not. |
 |sdr.white | float | | 203.0 | SDR white level. It can be a different value in some gui toolkits, e.g. Qt is 100. OBS Studio default is 300 and can be changed by user in settings dialog. |
 |hdr10.format|string |rgb10a2,rgba16f| rgba16f    | Metal only. Metal layer pixel format for HDR10 videos. Default is rgba16f can [let QtQuick apps support perfect HDR10 playback on macOS](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) |
 |d3d11.device|string/void*| 0,1,ID3D11Device* | 0 | set a global d3d11 device, shared by decoder and renderer. if value is 1, create an internal device as global device |

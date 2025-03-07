@@ -34,7 +34,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs) and if `storage` is 0. Can also be tested on `VAAPI` and `VADRM` decoder.
         - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
         - 0: convert to 2D textures. for both OpenGL and ES2+
-   - `storage`: 0(default) or 1. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
+   - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
         - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension.
         - 1: use `GL_EXT_EGL_image_storage` extension, supports desktop OpenGL and ES3. May failed for yuv plane formats(nvidia) and then rgb format will be used.
    - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
@@ -215,7 +215,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs) and if `storage` is 0. Can also be tested on `VAAPI` and `VADRM` decoder.
     - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer.
     - 0: convert to 2D textures. for both OpenGL and ES2+
-- `storage`: 0(default) or 1. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
+- `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
     - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension.
     - 1: use `GL_EXT_EGL_image_storage` extension, supports desktop OpenGL and ES3. May failed for yuv plane formats(nvidia) and then rgb format will be used.
 - `vpp`: 0(default), 1(RGBX), or `VA_FOURCC_*` as fourcc string(e.g. "NV12", "RGBX"). force vaapi vpp to convert to a new format

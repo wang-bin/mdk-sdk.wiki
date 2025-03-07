@@ -32,8 +32,8 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
    - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs) and if `storage` is 0. Can also be tested on `VAAPI` and `VADRM` decoder.
-        - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
-        - 0: convert to 2D textures. for both OpenGL and ES2+
+        - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
+        - 0: sample as 2D textures. for both OpenGL and ES2+
    - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
         - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension.
         - 1: use `GL_EXT_EGL_image_storage` extension, supports desktop OpenGL and ES3. May failed for yuv plane formats(nvidia) and then rgb format will be used.
@@ -213,8 +213,8 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
     - 1: export a composed multi-planes yuv layer, layer format is a multi-planes format, e.g. NV12 input will export an NV12 layer
     - 0: export multi layers, 1 layer per plane, layer format is plane format. for example NV12 input will output 2 layers: R + RG
 - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs) and if `storage` is 0. Can also be tested on `VAAPI` and `VADRM` decoder.
-    - 1: convert to an external texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer.
-    - 0: convert to 2D textures. for both OpenGL and ES2+
+    - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer.
+    - 0: sample as 2D textures. for both OpenGL and ES2+
 - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
     - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension.
     - 1: use `GL_EXT_EGL_image_storage` extension, supports desktop OpenGL and ES3. May failed for yuv plane formats(nvidia) and then rgb format will be used.

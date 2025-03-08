@@ -37,7 +37,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
         - 0: use `GL_OES_EGL_image` extension. Spec says it requires OpenGL ES, but in fact desktop OpenGL usually support this extension.
         - 1: use `GL_EXT_EGL_image_storage` extension, supports desktop OpenGL and ES3. May failed for yuv plane formats(nvidia) and then rgb format will be used.
-   - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
+   - `reuse`: 0(default) or 1. set 1 to reuse texture to get better performance, known to support on raspberry pi with mesa driver. also can be use with vaapi vpp=1 and 1/2 cpu load for nvidia. same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.reuse`
 
 
 ## `R3D`

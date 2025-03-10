@@ -60,7 +60,11 @@ player.setBufferRange("reader.starts_with_key", "0");
 
 Use FFmpeg decoder if error occurs in other decoders.
 
-For FFmpeg decoder, reducing threads(if using frame threading) can significantly reduce latency(because of frame reordering). Using slice threading is better if supported by the coded stream(vp8, 9 etc.)
+For FFmpeg decoder, reducing threads(if using frame threading) can significantly reduce latency(because of frame reordering).
+```cpp
+player.setProperty("video.decoder", "threads=1");
+```
+Using slice threading is better if supported by the coded stream(vp8, 9 etc.)
 ```cpp
 player.setProperty("video.decoder", "thread_type=slice");
 ```

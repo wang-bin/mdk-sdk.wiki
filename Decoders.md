@@ -28,7 +28,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
      - 1: drop non-ref frames when seeking
      - 2: drop non-ref frames
      - 3: only decode I-frames
-   - `sw_fallback`: 0(default) or 1. fallback to sw dec if hw dec error occured. Usually should be disabled, you can use a decoder list instead `Player.setDecoders(MediaType::Video, ["D3D11", "FFmpeg"])`, otherwise won't try the next decoder if failed.
+   - `sw_fallback`: 0(default) or 1. fallback to sw dec if hw dec error occured or not supported. Usually should be disabled, you can use a decoder list instead `Player.setDecoders(MediaType::Video, ["D3D11", "FFmpeg"])`, otherwise won't try the next decoder if failed.
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)

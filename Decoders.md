@@ -335,7 +335,7 @@ or nvdec. Win32 and linux hardware decoder for NVIDIA GPUs(from ffmpeg). Propert
 ## VideoToolbox
 or `videotoolbox`. macOS and iOS hardware decoder(from ffmpeg).
     
-- `format`: software pixel format. can be "nv12", "p010le", "yuv420p", "uyvy422" etc.
+- `format`: software pixel format. can be "bgra", "nv12", "p010le", "yuv420p", "uyvy422" etc.
 
 ## MediaCodec
 or `mediacodec`. Android hardware decoder(from ffmpeg) Properties:

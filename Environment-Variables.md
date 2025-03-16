@@ -44,3 +44,4 @@
 | D3D11_KMT        |  int  |    0    |   0/1 | 1: enable sync via kmt, also requires env var `D3D11_ZERO_COPY=0` |
 |GPU_OPTIMAL_UPLOAD|  int  |    1    |  0/1  | d3d11/12 only. optimize texture upload for UMA. value 2(d3d11 only) always enable optimal path, but result may be not expected |
 |GPU_OPTIMAL_DOWNLOAD|  int  |   1   |  0/1  | d3d11/12 only. optimize texture download for UMA. value 2(d3d11 only) always enable optimal path, but result may be not expected |
+|BUILD_SPV         | int    |    0   |  0/1  | 1: always build shaders to spirv. by defaut prebuilt blobs are used |

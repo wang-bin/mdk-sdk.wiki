@@ -335,6 +335,8 @@ With vo_opaque, user can know which vo/renderer is rendering, useful for multipl
 ### `double renderVideo(void* vo_opaque = nullptr)`
 Render the next or current(redraw) frame. Foreign render context only (i.e. not created by createSurface()/updateNativeSurface()).
 
+If called before the first frame is decoded, will clear render target to ensure render target has no garbage data.
+
 OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
 
 - **return**: timestamp of rendered frame, or < 0 if no frame is rendered. precision is microsecond.

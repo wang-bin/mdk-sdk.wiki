@@ -35,6 +35,8 @@
 |sdr.white | float | | 203.0 | SDR white level. It can be a different value in some gui toolkits, e.g. Qt is 100. OBS Studio default is 300 and can be changed by user in settings dialog. |
 |hdr10.format|string |rgb10a2,rgba16f| rgba16f    | Metal only. Metal layer pixel format for HDR10 videos. Default is rgba16f can [let QtQuick apps support perfect HDR10 playback on macOS](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) |
 |d3d11.device|string/void*| 0,1,ID3D11Device* | 0 | set a global d3d11 device, shared by decoder and renderer. if value is 1, create an internal device as global device |
+|d3d11.copy|int/string| 0,1,-1 | -1 | when sharing resource across different devices, copy resources via gpu or not. -1: auto, copy for amd, 0-copy otherwise. 0: always 0-copy. 1: force copy |
+|d3d11.trace|int/string| 0,1 | 0 | trace dx11/12 objects. |
 |subtitle.fonts.dir | string |  |  |extra fonts dir for subtitle renderer |
 |subtitle.fonts.file | string |  |  |default subtitle font as fallback. can be an asset path for android |
 |subtitle.fonts.family | string | | |efault subtitle font family as fallback |

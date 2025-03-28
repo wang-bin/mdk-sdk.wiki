@@ -25,6 +25,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `codec`: force a codec name
    - `hwaccel`: codec name suffix, a (hardware) decoder name is `{codec}_{suffix}` will be selected. For example `FFmpeg:hwaccel=rkmpp:hwcontext=drm`.
    - `hwcontext`: AVHWDeviceType to use. the value is `av_hwdevice_get_type_name()`. For decoding in current FFmpeg version it's cuda, drm, dxva2, d3d11va, qsv, vaapi, vdpau, videotoolbox, mediacodec. Also support for a future hardware decoder with internal hwconfig method.
+   - `format`: software pixel format. used by `videotoolbox` and hevc alpha. `format=yuva420p` will output alpha format for hevc alpha videos.
    - `drop`: 0, 1(default), 2, 3. control frame drop in decoder
      - 0: never drop
      - 1: drop non-ref frames when seeking

@@ -132,7 +132,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `activate`: activate index. default is 0. activate list with attributes can be found in the log.
    - `in_type`: input type index. default is -1, i.e. auto selected. input type list with attributes can be found in the log.
    - `out_type`: USE `format` INSTEAD. output type index. default is -1, i.e. auto selected. output type list with attributes can be found in the log.
-   - `format`: output format. for example nv12, yuyv422.
+   - `format`: output format. for example nv12, yuyv422. default is auto selected.
    - `d3d`: can be 0, 9, 11, 12.
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.

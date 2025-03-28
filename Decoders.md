@@ -157,7 +157,6 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. Set 1 to let decoder output textures can be sampled by shader directly to support 0-copy(no gpu copy) rendering and get best performance, but may result in decode error for some GPUs, see https://github.com/wang-bin/mdk-sdk/discussions/173
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
-   - `pool`: 0(default for audio) or 1(default for video). use a sample pool when possible, usually for software decoders, memory is on host.
 
 Recommended options: `MFT:d3d=11`
 

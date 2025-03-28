@@ -127,11 +127,13 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
 
 ## `MFT`
 **RECOMMENDED** for windows. Win32, UWP hardware and software decoder via Media Foundation. **MDK's own implementation**. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support VP9, [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:
-   - `hardware`: 0(default) or 1. hardware mft, for example amd mjpeg hardware decoder. hardware implies async
-   - `async`: 0(default) or 1. async decoder.
+   - `hardware`: hardware implies `async`
+       - 0(default) or 1. hardware mft, for example amd mjpeg hardware decoder. 
+       - vendor name lower case: nv, nvidia, intel, amd, qcom. select hardware mft decoder match the requrested vendor name
+   - `async`: 0(default) or 1. async decoder. may still select sync mft.
    - `activate`: activate index. default is 0. activate list with attributes can be found in the log.
    - `in_type`: input type index. default is -1, i.e. auto selected. input type list with attributes can be found in the log.
-   - `out_type`: USE `format` INSTEAD. output type index. default is -1, i.e. auto selected. output type list with attributes can be found in the log.
+   - <del>`out_type`: USE `format` INSTEAD. output type index. default is -1, i.e. auto selected. output type list with attributes can be found in the log.</del>
    - `format`: output format. for example nv12, yuyv422. default is auto selected.
    - `d3d`: can be 0, 9, 11, 12.
      - 0: not using d3d, software decoder.

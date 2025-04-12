@@ -190,8 +190,8 @@ enum class PixelFormat
 struct MediaInfo
 {
     int64_t start_time; // ms
-    int64_t duration;   // ms. 0 for live streams
-    int64_t bit_rate;   //when loaded, e.g. in prepare callback, it's the value from container. when running, it's updated to the realtime value
+    int64_t duration;   // ms. 0 for live streams. may change when playing a stream being recorded
+    int64_t bit_rate;   // when loaded, e.g. in prepare callback, it's the value from container. when running, it's updated to the realtime value
     int64_t size; // file size. IGNORE ME!
     const char* format;
     int streams;

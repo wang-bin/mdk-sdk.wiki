@@ -87,6 +87,7 @@ enum ColorSpace: uint8_t {
     ColorSpaceExtendedSRGB,
 // linear sRGB in extended component range. Display-referred white level. Can be used in OBS, macOS
     ColorSpaceExtendedLinearSRGB,
+    ColorSpaceBT2100_HLG,
 };
 ```
 
@@ -97,8 +98,8 @@ Listen events via [Player.onEvent](https://github.com/wang-bin/mdk-sdk/wiki/Play
 class MediaEvent {
 public:
     int64_t error = 0; // result <0: error code(fourcc?). >=0: special value depending on event
-    std::string category;
-    std::string detail; // if error, detail can be error string
+    string category;
+    string detail; // if error, detail can be error string
 
     union {
         struct {
@@ -180,5 +181,26 @@ enum class PixelFormat
     RGBP16,         // name: "rgbp16le"
     RGBPF32,        // name: "rgbpf32le"
     BGRAF32,        // name: "bgraf32le"
+};
+```
+
+## class MediaInfo
+
+```cpp
+struct MediaInfo
+{
+    int64_t start_time; // ms
+    int64_t duration;   // ms. 0 for live streams
+    int64_t bit_rate;   //when loaded, e.g. in prepare callback, it's the value from container. when running, it's updated to the realtime value
+    int64_t size; // file size. IGNORE ME!
+    const char* format;
+    int streams;
+
+    vector<ChapterInfo> chapters;
+    unordered_map<string, string> metadata;
+    vector<AudioStreamInfo> audio;
+    vector<VideoStreamInfo> video;
+    vector<SubtitleStreamInfo> subtitle;
+    vector<ProgramInfo> program;
 };
 ```

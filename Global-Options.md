@@ -1,4 +1,4 @@
-`SetGlobalOptions(key, value)`, `GetGlobalOption(key)`
+`SetGlobalOptions(key, value)`, `GetGlobalOption(key)`. If the value is a path, for qt users it can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()`
 
 |key                   | value type |value range|default|description |
 |----------------------|------------|-------|------------|-----------|

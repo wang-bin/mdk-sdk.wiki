@@ -25,10 +25,10 @@
 |demuxer.io| int    | 0,1,2  | 1       | 0: demuxer internal io. 1: prefer own io module. 2: always use own io module   |
 |demuxer.max_errors| int |     | 0       | continue to demux the stream if error count is less than this value |
 |profiler.gpu          |int<br>bool<br>string|0,1<br>true,false| 0 | sample the gpu time to render a frame. the value will be shown in the log if LogLevel::All is set |
-|plugins_dir, plugins.dir|string      | |             | plugins directory. MUST set before "plugins" if not in default dirs|
+|plugins_dir, plugins.dir|string      | |             | plugins directory. MUST set before "plugins" if not in default dirs. For qt users, value can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()`|
 |plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw")`, enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|
-|R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir|
-|BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional |
+|R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir. For qt users, value can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()`|
+|BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional. For qt users, value can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()` |
 | eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver |
 | eglimage.external   |string/int  |0/1|auto detect| use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
 | eglimage.storage   |string/int  |0/1| 1 | for drm 0-copy rendering. prefer GL_OES_EGL_image if 0, GL_EXT_EGL_image_storage otherwise or no GL_OES_EGL_image. GL_OES_EGL_image is designed for ES, but desktop gl driver also implements it. GL_EXT_EGL_image_storage can be desktop and es, external or not. |

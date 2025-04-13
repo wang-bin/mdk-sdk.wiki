@@ -32,6 +32,7 @@
 | GL_IMMUTABLE_TEX |  int  |    0    |  1/0  | enable immutable textures or not |
 |GL_TEXTURE16_DEPTH|  int  |   16    |  16/8 | texel depth for 16bit images |
 | GL_LEGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
+| GL_YUV_SAMPLER   |  int  |    0    |  1/0  | use GL_EXT_YUV_target when possible |
 | DRM_NUM          |  int  |    0    |  >=0  | drm device index |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |
 |USE_METADATA_PRIMARIES| int |  1    |   0/1 | use frame level mastering metadata if available |

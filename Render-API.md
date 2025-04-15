@@ -96,7 +96,7 @@ No need to call `player.setRenderAPI()`, we can obtain the implicit global comma
 
 **D3D11**
 
-To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required. For example a D3D11RenderAPI requires `rtv` from user
+To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required.
 
 ```cpp
     D3D11RenderAPI ra{};

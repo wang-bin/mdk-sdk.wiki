@@ -341,7 +341,7 @@ OpenGL: Can be called in multiple foreign contexts for the same vo_opaque.
 
 - **return**: timestamp of rendered frame, or < 0 if no frame is rendered. precision is microsecond.
 
-> NOTE: for d3d renderers, you may have to use a fence to wait for renderVideo() completed if you it renders to a texture to be further processed. [gyroflow example(you can wait on gpu when possible)](https://github.com/AdrianEddy/qml-video-rs/blob/master/src/cpp/MDKPlayer.cpp#L375-L396)
+> NOTE: for d3d renderers, you may have to use a fence to wait for renderVideo() completed if render to a texture to be further processed. [gyroflow example(you can wait on gpu when possible)](https://github.com/AdrianEddy/qml-video-rs/blob/master/src/cpp/MDKPlayer.cpp#L375-L396)
 
 ### `void enqueue(const VideoFrame& frame, void* vo_opaque = nullptr)`
 Send a user provided frame to video renderer. You must call renderVideo() later in render thread. The frame data can be in host memory, and also can be d3d11/9 and vaapi resources, for example

@@ -8,7 +8,8 @@ If an mpegts/fmp4 file is in recording
     player.setActiveTracks(MediaType::Audio, {});
     player.setActiveTracks(MediaType::Subtitle, {});
     player.setProperty("continue_at_end", "1"); // TODO: remove
-    player.setBufferRange(0);
+    player.setBufferRange(0);            // w/o buffering
+    player.onSync([]{return DBL_MAX;}); // render ASAP
 ```
 
 # Play Encoded Data While Encoding

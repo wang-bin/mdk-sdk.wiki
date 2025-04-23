@@ -7,9 +7,8 @@ You can use the bundled libffmpeg if no special demand. To use system ffmpeg(4.0
 - delete ffmpeg runtime in sdk
 - If existing ffmpeg libraries are in library loading search dirs, and their names are standard, then they will be loaded automatically.
 - Otherwise, you can choose one of 
-    - set environment vars `AVUTIL_LIB`, `AVCODEC_LIB`, `AVFORMAT_LIB`, `AVFILTER_LIB`, `SWRESAMPLE_LIB` and `SWSCALE_LIB` with ffmpeg module path.
-    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil_lib`, `avcodec_lib`, `avformat_lib`, `avfilter_lib`, `swresample_lib` and `swscale_lib`, value is corresponding path/filename. For example `SetGlobalOption("avutil_lib", "/opt/lib/libavutil.so.56")`. The `key`  can also have no **_lib** suffix since 0.16.1.
-    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `avutil`, `avcodec`, `avformat`, `avfilter`, `swresample` and `swscale`, value is corresponding module hande(from `dlopen()`, `GetModuleHandle()` or `LoadLibrary()`) of type `void*`, or library path/filename(since 0.16.1). For example `SetGlobalOption("avutil", (void*)avutil_handle)`. You may need `RTLD_NOLOAD` for macOS 10.15+ and link your own ffmpeg libs.
+    - set environment vars `LIBFFMPEG`, `LIBAVUTIL`, `LIBAVCODEC`, `LIBAVFORMAT`, `LIBAVFILTER`, `LIBSWRESAMPLE` and `LIBSWSCALE` with ffmpeg module path, var name without `LIB` prefix is ok, e.g. `AVUTIL`. `LIBFFMPEG` or `FFMPEG` tried last.
+    - call `SetGlobalOption(key, value)` once(usually before other mdk calls), where `key` is `ffmpeg`, `avutil`, `avcodec`, `avformat`, `avfilter`, `swresample` and `swscale`, value is corresponding module hande(from `dlopen()`, `GetModuleHandle()` or `LoadLibrary()`) of type `void*`, or library path/filename(since 0.16.1). For example `SetGlobalOption("avutil", (void*)avutil_handle)`. You may need `RTLD_NOLOAD` for macOS 10.15+ and link your own ffmpeg libs. `key` can also have `lib` prefix, e.g. `libavutil`. If `ffmpeg` or `libffmpeg` is set, all ffmpeg modules will be reloaded with the value.
 
 
 Once ffmpeg is loaded, `SetGlobalOption(key, value)` can be called again if you need.

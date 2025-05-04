@@ -35,6 +35,29 @@ No need to call `player.setRenderAPI()` if fbo is correct
     player.setRenderAPI(&ra);
 ```
 
+To use the texture as video encoder/processer input, must ensure current draw is completed
+```cpp
+class __declspec(uuid("1c5a6669-0875-4212-9c0f-afefb0482146"))
+IDXSync : public IUnknown
+{
+public:
+// sync to producer, wait on consumer.
+    virtual HRESULT producerReady(UINT subresource) = 0;
+    virtual HRESULT consumerWait(IUnknown* pCtxOrCmdQ, UINT subresource, DWORD cpuWaitMs = 0) = 0;
+
+// sync to consumer, wait on producer.
+    virtual HRESULT consumerRelease(IUnknown* pCtxOrCmdQ, UINT subresource) = 0;
+    virtual HRESULT producerWait(UINT subresource, DWORD cpuWaitMs = 0) = 0;
+};
+
+    ComPtr<IDXSync> s;
+    UINT size = sizeof(IDXSync*);
+    // res is ID3D11Resource
+    if (SUCCEEDED(res->GetPrivateData(__uuidof(IDXSync), &size, s.ReleaseAndGetAddressOf()))) {
+        s->consumerWait(immediateContext, subresource/* usually 0*/);
+    }
+```
+
 **D3D12**
 
 ```cpp

@@ -86,7 +86,9 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 - libwayland-client0
 - libgl1-mesa-glx, libegl1-mesa: glx, egl context
 - libxcb-dri3, libx11-xcb1
-- ffmpeg>=4.0: **system ffmpeg(recommended for raspberry pi)** or the one in sdk. **you may need to build yourself to run on old OSes because of linux dso and symbol versioning**
+- ffmpeg>=4.0: 
+    - **system ffmpeg(recommended for raspberry pi)** or the one in sdk. **you may need to build yourself to run on old OSes because of linux dso and symbol versioning**
+    - rockchip hardware decoder requires https://github.com/nyanmisaka/ffmpeg-rockchip
 
 Optional:
 - libmfx1, libvpl2: QSV decoder

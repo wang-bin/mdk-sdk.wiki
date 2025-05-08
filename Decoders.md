@@ -36,7 +36,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
-   - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
+   - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, rockchip 10bit formats, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
         - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
         - 0: sample as 2D textures. for both OpenGL and ES2+
    - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
@@ -225,7 +225,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `composed`: 0(default) or 1, `drm2` interop only. 
     - 1: export a composed multi-planes yuv layer, layer format is a multi-planes format, e.g. NV12 input will export an NV12 layer
     - 0: export multi layers, 1 layer per plane, layer format is plane format. for example NV12 input will output 2 layers: R + RG
-- `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
+- `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, rockchip 10bit formats, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
     - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer.
     - 0: sample as 2D textures. for both OpenGL and ES2+
 - `storage`: 0 or 1(when possible). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.storage`
@@ -271,6 +271,10 @@ switcherooctl launch -g 1 ./glfwplay -platform x11 -c:v vdpau test.mp4
 ```
 
 You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt already does).
+
+## `rkmpp`
+same as `FFmpeg:hwaccel=rkmpp:hwcontext=drm`. For RockChip. Tested with https://github.com/nyanmisaka/ffmpeg-rockchip
+
 
 ## `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:

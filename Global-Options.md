@@ -40,6 +40,7 @@
 |d3d11.trace|int/string| 0,1 | 0 | trace dx11/12 objects. |
 |subtitle.fonts.dir | string |  |  |extra fonts dir for subtitle renderer |
 |subtitle.fonts.file | string |  |  |default subtitle font as fallback. can be an asset path for android |
-|subtitle.fonts.family | string | | |efault subtitle font family as fallback |
+|subtitle.fonts.family | string | | |default subtitle font family as fallback |
+|gl.yuv_sampler | int/string | 0,1 | 0 |prefer yuv sampler if GL_EXT_YUV_target exists. for android and rockchip arm driver hardware decoder rendering |
 
 

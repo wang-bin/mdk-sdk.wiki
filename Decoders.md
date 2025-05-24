@@ -218,7 +218,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.
 - `DRMFd`: address of drm fd
 - `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`, `dri3`, the value is auto selected depending on current opengl context type, GLX or EGL, you can also explicitly set a value. legacy `drm` may not work on new drivers. 
-    - `x11`: default for GLX. glx texture or egl image from pixmap. requires libva-x11. may not work for some drivers/hardwares, e.g. intel iHD/i965 driver may report error in vaPutSurface, and `eglCreateImageKHR` may fail, then will fallback to `dri3` interop. Supports `external=1` property.
+    - `x11`: default for GLX. glx texture or egl image from pixmap. requires libva-x11. may not work for some drivers/hardwares, e.g. [intel iHD/i965 new drivers may not support vaPutSurface](https://github.com/intel/libva/issues/677), and `eglCreateImageKHR` may fail, then will fallback to `dri3` interop. Supports `external=1` property.
     - `dri3`: glx texture or egl image from x11 dri3 pixmap from drm exported from libva. requires `VAEntrypointVideoProc`(`vainfo -a`). for intel you may need to install `intel-media-va-driver-non-free`, other drivers(opensource iHD and i965) may not support VideoProc. Tested on intel, amd gpus. `dri3` may be more efficient than `x11` interop(no blit). Supports `external=1` property.
     - `drm`: legacy drm prime api from libva-drm
     - `drm2`: default for EGL. drm prime 2 api from libva-drm. will fallback to `drm` if `drm2` is not supported.

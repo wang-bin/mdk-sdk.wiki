@@ -207,6 +207,8 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
 
+same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`, `cuda.array`
+
 
 ## `VAAPI`
 or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
@@ -246,6 +248,8 @@ You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not 
 
 For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does). 
 
+same as global options `vaapi.composed`, `vaapi.vpp`, `vaapi.display`, `vaapi.interop`, `vaapi.device`
+
 ## `VADRM`
 almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
 
@@ -261,6 +265,8 @@ or `vdpau`. Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
 - `connection_type`: can be "drm" or "x11". NOT IMPLEMENTED
 - `kernel_driver`: NOT IMPLEMENTED
 - `driver`: NOT IMPLEMENTED
+
+same as global options `vdpau.interop`
 
 You may have to set environment var `VDPAU_DRIVER` if the default does not work. For example `export VDPAU_DRIVER=radeonsi` for amd.
 

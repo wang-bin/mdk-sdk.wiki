@@ -36,6 +36,8 @@ No need to call `player.setRenderAPI()` if fbo is correct
 ```
 
 To use the texture as video encoder/processer input, must ensure current draw is completed
+
+#### IDXSync
 ```cpp
 class __declspec(uuid("1c5a6669-0875-4212-9c0f-afefb0482146"))
 IDXSync : public IUnknown

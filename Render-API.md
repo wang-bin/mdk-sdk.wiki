@@ -16,7 +16,7 @@ OpenGL is the default api if you don't call [setRenderAPI()](https://github.com/
 Render target is set by user, we start render pass internally
 
 
-**OpenGL**
+### OpenGL
 
 No need to call `player.setRenderAPI()` if fbo is correct
 
@@ -26,7 +26,7 @@ No need to call `player.setRenderAPI()` if fbo is correct
     player.setRenderAPI(&ra, this);
 ```
 
-**D3D11**
+### D3D11
 
 ```cpp
     D3D11RenderAPI ra{};
@@ -58,7 +58,7 @@ public:
     }
 ```
 
-**D3D12**
+### D3D12
 
 ```cpp
     D3D12RenderAPI ra{};
@@ -67,7 +67,7 @@ public:
     player.setRenderAPI(&ra, this);
 ```
 
-**Vulkan**
+### Vulkan
 
 ```cpp
     VulkanRenderAPI ra{};
@@ -82,7 +82,7 @@ public:
     player.setRenderAPI(&ra, this);
 ```
 
-**Metal**
+### Metal
 
 ```cpp
     MetalRenderAPI ra{};
@@ -113,11 +113,11 @@ You need to call only
 - renderVideo(): record draw commands
 
 
-**OpenGL**
+### OpenGL
 
 No need to call `player.setRenderAPI()`, we can obtain the implicit global command queue(context)
 
-**D3D11**
+### D3D11
 
 To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object with some valid members is required.
 
@@ -138,7 +138,7 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object wit
     player.setRenderAPI(&ra, this);
 ```
 
-**Vulkan**
+### Vulkan
 
 ```cpp
     VulkanRenderAPI ra{};
@@ -159,7 +159,7 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object wit
     m_player->setRenderAPI(&ra, this);
 ```
 
-**Metal**
+### Metal
 
 ```cpp
     MetalRenderAPI ra{};

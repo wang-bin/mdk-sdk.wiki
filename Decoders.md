@@ -199,6 +199,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `stream`: 0 or 1(default). 1 to use stream.
    - `pbo`: 0(default) or 1, import cuda data into OpenGL PBOs instead of textures.
    - `array`: array size of array texture, d3d11 only. 0 or 1: not array.
+   - `persistent`: 0(default) or 1. persistent mapping gl/dx11 resource to cuda
    - `copy`: 0(default) or 1. copy to host memory or not. 0 is faster.
    - `deinterlace`: deinterlace algorithm. can be `bob`, `weave`, `adaptive`
    - `surfaces`: (default=20) number of decoder surfaces
@@ -207,7 +208,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
 
-same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`, `cuda.array`
+same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`, `cuda.array`, `cuda.persistent`
 
 
 ## `VAAPI`

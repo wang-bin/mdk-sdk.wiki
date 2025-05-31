@@ -21,6 +21,7 @@
 | GL_PROFILE       | string|         |core/compat/no| profile of opengl context to create |
 | GL_ES            |  int  |         |  0/1  | create OpenGL Desktop or ES  |
 | GL_EGL           |  int  |         |  1/0  | prefer EGL or not |
+| GL_DEBUG         |  int  |         |  1/0  | enable debug message or not |
 | EGL_LIB          | string|         |       | force libEGL path |
 | EGL_ANGLE        | string|  d3d11  |       | select ANGLE platform implementation to create an EGL context. can be d3d11, d3d11_fl9,d3d9, vulkan, opengl, opengles depends on the angle you use|
 | EGL_SURFACELESS  |  int  |    1    |  1/0  | use surfaceless context for an offscreen context and internal shared context|

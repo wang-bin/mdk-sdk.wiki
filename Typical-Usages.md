@@ -70,5 +70,10 @@ Using slice threading is better if supported by the coded stream(vp8, 9 etc.)
 player.setProperty("video.decoder", "thread_type=slice");
 ```
 
+# Transparent Window
+
+## Wayland
+
+Play a video with alpha channel: `./window -surface wayland -c:v vaapi alpha_video.mp4`
 
 

@@ -283,6 +283,12 @@ You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy r
 ## `rkmpp`
 same as `FFmpeg:hwaccel=rkmpp:hwcontext=drm`. For RockChip. Tested with https://github.com/nyanmisaka/ffmpeg-rockchip
 
+properties:
+- afbc: enable AFBC or not
+  - 0: output NV12 for 8 bit and NV15 for 10 bit
+  - 1: output `'YU08'` for 8 bit and `YU10` for 10 bit
+  - rga: output NV12 for 8 bit and NV15 for 10 bit
+
 
 ## `MMAL`
 Raspberry pi hardware decoder(from ffmpeg). Properties:

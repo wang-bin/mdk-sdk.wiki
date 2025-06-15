@@ -217,6 +217,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter
 - `display`: va display type, can be `x11`(default), `drm`
+- `shared`: 0 or 1(default). shared VADisplay. seems vaTerminate must be in the same thread as vaInitialize, otherwise may result in crash or memory leak. use shared display can avoid vaTerminate.
 - `x11`, `Display`, `Display`, `Display*`, `X11Display`: x11 display ptr value as a string.
 - `wl_display`, `wl_display*`: wayland display ptr value as a string.
 - `drm`: drm device path

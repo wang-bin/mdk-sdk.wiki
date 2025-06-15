@@ -18,7 +18,8 @@
 |videoout.flush_before_seek| int<string|0,1   | unset      | flush frames before seek. hardware decoded frames may be not ref counted, then must flush. if not set, auto detect |
 |jvm, JavaVM  | void*   |   |   | `JavaVM*` **Required by android if no System.loadLibrary("mdk")**             |
 |android.content.Context<br>android.app.Application | void*  |          |           | automatically set when setting JavaVM             |
-|X11Display | Display*  |   |   | **REQUIRED** for x11. Used by VAAPI, VDPAU 0-copy rendering. May still work without it but not recommended. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does).  |
+|X11Display, Display*, Display | Display*  |   |   | **REQUIRED** for x11. Used by VAAPI, VDPAU 0-copy rendering. May still work without it but not recommended. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does).  |
+|wl_display*, wl_display | wl_display*  |   |   | use wayland display. Used by VAAPI. May still work without it but not recommended. |
 |DRMDevice | string | | | drm device path, for vaapi|
 |DRMFd | int* | | | drm fd, for vaapi|
 |demuxer.live_eos_timeout| int    |        | 5000       | timeout(ms) for live recorded video EOS         |

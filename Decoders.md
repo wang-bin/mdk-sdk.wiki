@@ -247,11 +247,27 @@ For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combin
 |  x11          |    EGL/GLX    |       EGL      |    EGL   |
 |  drm          |               |       EGL      |    EGL   |
 
-You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
 
-For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does). 
+For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` or `SetGlobalOption("wl_display*", disp)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does). 
 
 same as global options `vaapi.composed`, `vaapi.vpp`, `vaapi.display`, `vaapi.interop`, `vaapi.device`
+
+### Drivers
+#### Intel
+You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not work. For example `export LIBVA_DRIVER_NAME=i965` for intel
+
+#### Nvidia
+https://github.com/elFarto/nvidia-vaapi-driver
+
+To use nv gpu on dual-GPU system, you can use switcherooctl to select nv gpu, then no need to set `LIBVA_DRIVER_NAME`. To enable 0-copy rendering, egl is also required
+
+```bash
+export LIBVA_DRIVER_NAME=nvidia
+switcherootctl list  # show gpus, select nvidia(assume 1 here)
+switcherootctl launch -g 1 ./glfwplay -platform wayland -c:v VAAPI:display=drm -es test.mp4
+switcherootctl launch -g 1 ./glfwplay -platform x11 -c:v VAAPI -es test.mp4
+
+```
 
 ## `VADRM`
 almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work

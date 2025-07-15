@@ -13,7 +13,7 @@ Functions with callback(s) are async.
 
 ### `void setMedia(const char* url)`
 Set a new media url. If url changed, will stop current playback, and reset active tracks, external tracks set by `setMedia(url, type)`. Supported protocols/schemes are:
-- FFmpeg protocols. For avdevice inputs, the url is `"avdevice://format:filename"`, for example `"avdevice://dshow:video=USB2.0 HD UVC WebCam"`
+- FFmpeg protocols. For avdevice inputs, the url is `"avdevice://format:filename"`, for example `"avdevice://dshow:video=USB2.0 HD UVC WebCam"`, format options can be set by `setProperty("avformat.$opt", "$val");`
 - Android: `content`, `android.resource`, `assets`
 - iOS: `assets-library`
 - UWP/WinRT: `winrt`. It's a custom protocol, the url format is `winrt:IStorageItem@ADDRESS` and `winrt:IStorageFile@ADDRESS`, where `ADDRESS` is the object address, and the object needs to be alive before media loaded.

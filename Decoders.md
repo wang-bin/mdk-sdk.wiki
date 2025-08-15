@@ -300,8 +300,30 @@ switcherooctl launch -g 1 ./glfwplay -platform x11 -c:v vdpau test.mp4
 
 You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt already does).
 
+
+## `rockchip`
+requires libmdk-rockchip.so(auto copied if using cmake). supports h264/5, vp8/9, av1, mjpeg etc.
+
+properties:
+- `buffer`: buffer type
+    - `drm`: default
+    - `ion`:
+    - `dma_heap`:
+- `flags`: buffer flags "flag1+flag2", "flag1" or "+flag1" etc.
+    - `cachable`:
+    - `secure`:
+    - `cma`:
+    - `dma32`:
+    - `wc`:
+    - `kmap`:
+- `bufs`: max buffer count. default 16
+- `deinterlace`: default 0
+- `afbc`: enable AFBC or not
+  - 0: output NV12 for 8 bit and NV15 for 10 bit
+  - 1: output `'YU08'` for 8 bit and `YU10` for 10 bit
+
 ## `rkmpp`
-same as `FFmpeg:hwaccel=rkmpp:hwcontext=drm`. For RockChip. Tested with https://github.com/nyanmisaka/ffmpeg-rockchip
+same as `FFmpeg:hwaccel=rkmpp:hwcontext=drm`. For RockChip. Tested with upstream ffmpeg and [ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip)
 
 properties:
 - afbc: enable AFBC or not

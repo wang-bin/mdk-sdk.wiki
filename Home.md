@@ -104,11 +104,11 @@ You may fail to run(or codesign) with default hardened runtime options because t
     player.setDecoders(MediaType::Video, {"V4L2M2M", "FFmpeg:hwcontext=drm", "FFmpeg"});
 ```
 
-- RockChip: use [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download), delete libffmpeg.so.* and use https://github.com/nyanmisaka/ffmpeg-rockchip to support rkmpp hardware decoders and use OpenGL ES2/3(mali driver only?) 0-copy rendering, including rendering 10bit videos w/o rga filters(the only player supports this feature!)
+- RockChip: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) contains `rockchip` decoder plugin. You can also use ffmpeg's `rkmpp` decoder: delete libffmpeg.so.* and use upstream ffmpeg with rkmppenabled or https://github.com/nyanmisaka/ffmpeg-rockchip . OpenGL ES2/3(mali driver only?) 0-copy rendering is supported, including rendering 10bit videos w/o rga filters(the only player supports this feature!)
 
 ```cpp
     SetGlobalOption("gl.ubo", "0"); // optional. required by some buggy drivers
-    player.setDecoders(MediaType::Video, {"rkmpp", "FFmpeg"});
+    player.setDecoders(MediaType::Video, {"rockchip", "rkmpp", "FFmpeg"});
 ```
 
 - Android:

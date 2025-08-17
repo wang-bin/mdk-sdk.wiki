@@ -133,7 +133,7 @@ You may fail to run(or codesign) with default hardened runtime options because t
 - [Blackmagic RAW](https://github.com/wang-bin/mdk-braw)
 - [R3D RAW](https://github.com/wang-bin/mdk-r3d)
 - [nvJPEG2000](https://github.com/wang-bin/mdk-nvjp2k)
-- [rockchip](https://github.com/wang-bin/mdk-rockchip]
+- [rockchip](https://github.com/wang-bin/mdk-rockchip)
 
 ### Examples and Plugins for Other Frameworks
 - [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)

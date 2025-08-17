@@ -104,7 +104,7 @@ You may fail to run(or codesign) with default hardened runtime options because t
     player.setDecoders(MediaType::Video, {"V4L2M2M", "FFmpeg:hwcontext=drm", "FFmpeg", "dav1d"});
 ```
 
-- RockChip: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) contains a `rockchip` decoder plugin. You can also use ffmpeg's `rkmpp` decoder: delete libffmpeg.so.* and use upstream ffmpeg or [ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip) with rkmpp enabled. OpenGL ES2/3 0-copy rendering is supported
+- RockChip: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux.tar.xz/download) contains a [rockchip decoder plugin](https://github.com/wang-bin/mdk-rockchip). You can also use ffmpeg's `rkmpp` decoder: delete libffmpeg.so.* and use upstream ffmpeg or [ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip) with rkmpp enabled. OpenGL ES2/3 0-copy rendering is supported
 
 ```cpp
     SetGlobalOption("gl.ubo", "0"); // optional. required by some buggy drivers
@@ -132,6 +132,8 @@ You may fail to run(or codesign) with default hardened runtime options because t
 - [cmake tools](https://github.com/wang-bin/cmake-tools)
 - [Blackmagic RAW](https://github.com/wang-bin/mdk-braw)
 - [R3D RAW](https://github.com/wang-bin/mdk-r3d)
+- [nvJPEG2000](https://github.com/wang-bin/mdk-nvjp2k)
+- [rockchip](https://github.com/wang-bin/mdk-rockchip]
 
 ### Examples and Plugins for Other Frameworks
 - [examples for different platforms and gui toolkits](https://github.com/wang-bin/mdk-examples)

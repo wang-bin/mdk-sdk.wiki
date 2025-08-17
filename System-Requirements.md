@@ -51,7 +51,7 @@ Optional:
 sdk package: [windows-desktop-vs2022.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows-desktop-vs2022.7z/download)
 
 Vista~Win10.
-- vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only), msvcp140 14.38+(win10 19041/22h2, vs build only, std::mutex breaks): required by default build, not LTL build. If not exists or version is too low to run, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
+- vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only), msvcp140: required by default build, not LTL build. If not exists or version is too low to run, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 
 They can also be installed via install.bat in mdk-sdk
 - [xaudio2 driver](https://sourceforge.net/projects/mdk-sdk/files/deps/DXSDK2010_XAudio2_redist.7z/download) (windows <= 7 only) if no sound and wrong playback speed
 
@@ -78,7 +78,7 @@ sdk package: [mdk-sdk-linux.tar.xz](https://sourceforge.net/projects/mdk-sdk/fil
 
 ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
-- libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~18
+- libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~22
 - libva version 2: libva2, libva-x11-2, libva-drm2. Running `apt install vainfo` will install these
 - libasound2, libpulse0: audio
 - libdrm2

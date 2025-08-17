@@ -56,11 +56,11 @@ pod 'mdk'
 Optionally you can use [mdk.xcframework](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download) directly.
 
 #### Swift Users
+Add `swift-mdk` via swift package manager, or
 ```ruby
 pod 'swift-mdk'
 ```
-
-and add
+and
 ```swift
 import swift_mdk
 ```

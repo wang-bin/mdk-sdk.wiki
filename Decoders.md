@@ -117,6 +117,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `async`: can be 1(default) or 0. enable async decoding or not. Decode frame rate in async mode can be 25% higher than `async=0` and ffmpeg `VideoToolbox` decoder.
    - `hardware`: 0, 1(default) or 2. enable hardware decoding(1) or not(0). 2: force hardware decoding, may fail to open decoder if not supported
    - `realTime`: 0 or 1(default)
+   - `efficient`: 0 or 1. maximize power efficiency
    - `threads`: number of decoding threads. only supported if `hardware=0` for some decoders
    - `deinterlace`: 0 or 1(default)
    - `width`: desired output width in pixels

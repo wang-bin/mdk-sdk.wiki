@@ -222,6 +222,8 @@ Try decoders by name(case sensitive) in the given order and select it if works f
 
 Decoder properties can also be set via `Player.setProperty("video.decoder", "key1=val1:key2=val2")` or `Player.setProperty("audio.decoder", "key1=val1:key2=val2")`, then properties apply for all video or audio decoders, and can set multiple times.
 
+If a decoder is not found, (since v0.34.0) then will try to load a dynamic plugin whose name ends with decoder name in lower case: `mdk-$name`, e.g. on windows it's `mdk-$name.dll`, on linux it's `libmdk-$name.so`. Currently official prebuilt decoder plugins are `mdk-braw`, `mdk-r3d`, `mdk-nvjp2k` and `mdk-rockchip`.
+
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 
 #### Examples

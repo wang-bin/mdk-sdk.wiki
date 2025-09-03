@@ -112,6 +112,12 @@ Set a list of audio renderer implementation. available value can be:
 - Windows: XAudio2(default), DirectSound
 - Linux: PulseAudio(default), ALSA
 
+### `void setAudioMix(const float* mat, int rows, int cols)`
+Audio channel map or remix.
+- **mat**: map or mix coefficients matrix. matrix[i + cols * o] is the weight of input channel i in output channel o.
+- **rows**: mat rows, output channel count
+- **cols**: mat colums, input channel count to use
+
 ### `void setVolume(float value, int channel = -1)`
 Set audio volume level
 - **value**: linear volume level, >=0. 1.0 is source volume

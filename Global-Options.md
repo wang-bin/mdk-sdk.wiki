@@ -37,7 +37,7 @@
 |hdr10.format|string |rgb10a2,rgba16f| rgba16f    | Metal only. Metal layer pixel format for HDR10 videos. Default is rgba16f can [let QtQuick apps support perfect HDR10 playback on macOS](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePriv.cpp) |
 |d3d11.device|string/void*| 0,1,ID3D11Device* | 0 | set a global d3d11 device if not null, shared by decoder and renderer. if value is 1, create an internal device as global device. global device can ensure d3d11 decoded frame rendered in 0-copy mode in d3d11 renderer. |
 |d3d11.copy|int/string| 0,1,-1 | -1 | when sharing resource across different devices, copy resources via gpu or not.<br>-1: auto, copy for amd(**TODO: amd 0-copy seems good for some drivers**), 0-copy otherwise.<br>0: always 0-copy.<br>1: force copy, higher copy/3d load. 0-copy mode has better performance, especially when playing multiple videos at the same time |
-|d3d11.sync.kmt|int/string| 0,1 | 1 | 1: if texture copy is required for d3d11 renderer, use keyed mutex to sync resource. 0: use fence > Map > Query |
+|d3d11.sync.kmt|int/string| 0,1 | 1 | 1: if texture copy is required for d3d11 renderer or enabled by `d3d11.copy=1`, use keyed mutex to sync resource. 0: use fence > Map > Query |
 |d3d11.trace|int/string| 0,1 | 0 | trace dx11/12 objects. |
 |subtitle.fonts.dir | string |  |  |extra fonts dir for subtitle renderer |
 |subtitle.fonts.file | string |  |  |default subtitle font as fallback. can be an asset path for android |

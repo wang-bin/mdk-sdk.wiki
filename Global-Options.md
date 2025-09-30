@@ -43,5 +43,6 @@
 |subtitle.fonts.file | string |  |  |default subtitle font as fallback. can be an asset path for android |
 |subtitle.fonts.family | string | | |default subtitle font family as fallback |
 |gl.yuv_sampler | int/string | 0,1 | 0 |prefer yuv sampler if GL_EXT_YUV_target exists. for android and rockchip arm driver hardware decoder rendering |
+|video.decoders.hint | string | readonly| | a decoder list for each platform, hardware decoders are preferred. `player.setProperty("video.decoders", GetGlobalOption("video.decoders.hint"))` to use the value |
 
 

@@ -127,6 +127,8 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `alpha`: 1(default) or 0, 2 to force 'muxa' codec(not necessary to output alpha). Enable hevc with alpha channel decoding.
    - `scale`: can be 1, 1/2, 1/4, 1/8. Decode in a lower resolution when possible. The value will be applied immediately even when decoding. Supported by prores and prores raw.
    - `print_properties`: print VT Session properties. May crash on macOS 15 with M1 Max and M3 
+   - `only`: only these frames, can be "key", "i", "ref", "all"
+   - `delivery`: delivery rate, 0.0 ~ 1.0. known to work with jpeg
 
 ## `MFT`
 **RECOMMENDED** for windows. Win32, UWP hardware and software decoder via Media Foundation. **MDK's own implementation**. Performance is better than D3D11 decoder in ffmpeg. Plugins from microsoft store is required to support VP9, [HEVC](https://www.microsoft.com/en-us/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq?irgwc=1&OCID=AID681541_aff_7593_159229&tduid=(ir_wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0)(7593)(159229)()(UUwpUdUnU56397YYwYd)&irclickid=wJC0gNTClQca0BAzqwxkEXPhUkjTGXQhW1412Y0) and [AV1](https://www.microsoft.com/en-us/p/av1-video-extension/9mvzqvxjbq9v). [Source Code](https://github.com/wang-bin/mdk-mft). Properties:

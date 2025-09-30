@@ -456,6 +456,8 @@ Add/Remove a [MediaEvent](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-m
 - **cb**: the callback. return true if event is processed and should stop dispatching.
 - **token**: see https://github.com/wang-bin/mdk-sdk/wiki/Types#callbacktoken
 
+### `Player& onSubtitleText(const std::function<void(double start, double end, const std::vector<std::string>& text)>& cb, bool plainText = true)`
+Subtitle text callback invoked when new text is ready to render
 
 ### `std::string subtitleText(double time = -1, int style = 0) const`
 Get subtitle text. only for text based subtitle, e.g. ass, srt

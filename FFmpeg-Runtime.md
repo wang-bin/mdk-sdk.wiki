@@ -33,4 +33,4 @@ FFmpeg is embeded into mdk. You can bundle your own `FFmpeg.framework`(add it in
 
 ### Build FFmpeg
 
-https://github.com/wang-bin/avbuild
+FFmpeg used by libmdk is built from https://github.com/wang-bin/avbuild

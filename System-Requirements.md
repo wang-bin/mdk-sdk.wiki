@@ -80,6 +80,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
 
 - libc++1, libc++abi1: not using gnu stl because libc++ has better compatibility, tested with libc++ 3~22
 - libva version 2: libva2, libva-x11-2, libva-drm2, libva-wayland2. Running `apt install vainfo` will install these
+- vaapi drivers: for example i965-va-driver, mesa-va-driver, intel-media-va-driver(-non-free)
 - libasound2, libpulse0: audio
 - libdrm2
 - libgbm1: gbm surface for egl context

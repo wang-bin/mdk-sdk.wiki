@@ -306,7 +306,7 @@ You **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` to enable 0-copy r
 
 
 ## `rockchip`
-requires libmdk-rockchip.so(auto copied if using cmake). supports h264/5, vp8/9, av1, mjpeg etc.
+requires libmdk-rockchip.so(auto copied if using cmake). supports h264/5, vp8/9, av1, mjpeg, avs1, avs+, avs2 etc.
 
 properties:
 - `buffer`: buffer type

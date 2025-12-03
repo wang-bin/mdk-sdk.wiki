@@ -48,7 +48,7 @@ Optional:
 - X11(xquartz), pulseaudio: test only, x86_64 only
 
 ## Windows Desktop
-sdk package: [mdk-sdk-window.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-window.7z/download)
+sdk package: [mdk-sdk-windows.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-windows.7z/download)
 
 Vista~Win10.
 - vcrt 14.0+, ucrt, vcruntime140_1.dll(x64 only), msvcp140: required by default build, not LTL build. If not exists or version is too low to run, [download and install](https://aka.ms/vs/16/release/VC_redist.x64.exe) 

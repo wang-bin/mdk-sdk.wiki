@@ -174,6 +174,7 @@ Since 0.35.0, `player.setProperty("video.decoders", GetGlobalOption("video.decod
 <a href="https://app.nextv.fr"><img src="https://app.nextv.fr/images/nextv-logo.svg" alt="NexTv" width=180 height=180  style="background-color:black"></a>
 [![onbon thinkshow](https://www.onbonbx.com/templates/default/images/xylogo.png)](https://www.onbonbx.com/download/software/ThinkShow)
 
+[Q-SYS UCI Viewer](https://help.q-sys.com/Content/Schematic_Library/uci_viewer.htm)
 [Diem](https://www.downloaddiem.com)
 [easy live tv](https://github.com/aiyakuaile/easy_tv_live)
 [Kazumi](https://github.com/Predidit/Kazumi)

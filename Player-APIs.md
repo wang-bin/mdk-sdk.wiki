@@ -450,6 +450,7 @@ Example:
   });
 ```
 
+If a video decoder has property "sei=1", e.g. set by `Player.setProperty("video.decoder", "sei=1")`, then `frame.metadata(".sei.$type")` returns rbsp data of SEI type if exists, for example user data unregistered SEI message type 5 is ".sei.5".
 
 ### `Player& onEvent(std::function<bool(const MediaEvent&)> cb, CallbackToken* token = nullptr)`
 Add/Remove a [MediaEvent](https://github.com/wang-bin/mdk-sdk/wiki/Types#class-mediaevent) listener, or remove listeners.

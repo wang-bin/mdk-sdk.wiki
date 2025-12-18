@@ -16,6 +16,7 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
 - `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.
 - `dovi`, `dolbyvision`, `rpu`: 0 or 1(default). passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
 - `cc`: 0 or 1(default). decode closed caption from h264 and hevc streams.
+- `sei`: parse SEI messages, attach rbsp of each SEI type `VideoFrame` metadata. `VideoFrame.metadata(".sei.$type")` returns it's rbsp data, e.g. user data unregistered SEI message type 5 is ".sei.5"
 
  ## `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may  provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).

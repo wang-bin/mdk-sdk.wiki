@@ -115,6 +115,10 @@ Predefined events are:
 - `{error, "decoder.audio", "open", stream}`: decoder of a stream open error.
 - `{error, "decoder.video", "open", stream}`: decoder of a stream open error.
 - `{error, "decoder.subtitle", "open", stream}`: decoder of a stream open error.
+- `{data_remain, "decoder.audio", "decode error", stream}`: failed to decode a frame
+- `{data_remain, "decoder.video", "decode error", stream}`: failed to decode a frame
+- `{error, "decoder.video", "braw read error"}`: braw failed to read a raw frame, e.g. file is corrupt. should stop playback
+- `{data_remain, "decoder.subtitle", "decode error", stream}`: failed to decode a frame
 - `{0, "decoder.audio", DecoderName, stream}`: decoder of a stream is open or changed
 - `{0, "decoder.video", DecoderName, stream}`: decoder of a stream is open or changed
 - `{track, "decoder.video", "size", {width, height}}`: video decoder output size change. `MediaInfo.video[track].codec.width/height` also changes.
@@ -128,6 +132,8 @@ Predefined events are:
 - `{0, "cc"}`: the 1st closed caption data is decoded. can be used in ui to show `CC` button to enable/disable cc rendering via Player.setProperty("cc", "0" or "1")
 - `{0, "metadata"}`: metadata update. new metadata can be read from Player.mediaInfo().metadata
 - `{count, "cache.ranges"}`: buffered time ranges added, dropped or merged. count is ranges count. Only for player property "demux.buffer.ranges" is set to a positive int.
+- `{0/-1, "record", "start"}`: when `record()` start recording. 0: ok, -1: failed.
+- `{-1, "record", "write"}`: when `record()` failed to write a packet, and will stop recording later
 
 
 ## struct SnapshotRequest

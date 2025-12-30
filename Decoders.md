@@ -229,6 +229,7 @@ or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also su
 - `wl_display`, `wl_display*`: wayland display ptr value as a string.
 - `drm`: drm device path
 - `device`: drm device path on linux(same as `drm`). adapter index or vendor name(case insensitive substring) on windows, e.g. `device=nv` or `device=amd`.
+- `vendor`: drm vendor name(case insensitive substring), e.g. can be "nv", "intel", "amd" etc.
 - `DRMFd`: address of drm fd
 - `interop`: interop method for 0-copy rendering. can be `x11`, `drm`, `drm2`, `dri3`, the value is auto selected depending on current opengl context type, GLX or EGL, you can also explicitly set a value. legacy `drm` may not work on new drivers. 
     - `x11`: default for GLX. glx texture or egl image from pixmap. requires libva-x11. may not work for some drivers/hardwares, e.g. [intel iHD/i965 new drivers may not support vaPutSurface](https://github.com/intel/libva/issues/677), and `eglCreateImageKHR` may fail, then will fallback to `dri3` interop. Supports `external=1` property. You can use environment variables `export LIBVA_DRI3_DISABLE=1` to use dri2 then may work.

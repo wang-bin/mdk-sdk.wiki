@@ -26,6 +26,8 @@
 | EGL_ANGLE        | string|  d3d11  |       | select ANGLE platform implementation to create an EGL context. can be d3d11, d3d11_fl9,d3d9, vulkan, opengl, opengles depends on the angle you use|
 | EGL_SURFACELESS  |  int  |    1    |  1/0  | use surfaceless context for an offscreen context and internal shared context|
 | EGL_HDR_METADATA |  int  |    1    |  1/0  | enable hdr metadata pass through |
+| EGL_SDR_DEPTH    |  int  |   10    |  8/10 | try to use given r/g/b channel depth for sdr content. will fallback to 8 if not supported |
+| GL_DEPTH, GL_BPC |  int  |   -1    |-1/8/10| force r/g/b channel depth to create gl context. currently only used by egl. -1 or 0: auto |
 | GL_TONE_MAP      |  int  |    1    |  1/0  | enable hdr tone map or not. can disable for hdr devices |
 | GL_VAO           |  int  |    1    |  1/0  | enable vao or not |
 | GL_VBO           |  int  |    1    |  1/0  | enable vbo or not |

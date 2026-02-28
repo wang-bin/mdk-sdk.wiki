@@ -8,6 +8,10 @@ Optional:
 - libass.so: to support text subtitles. Already bundled in sdk package. You can delete libass.so from mdk-sdk to disable text subtitles.
 - [libdav1d.so](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/android` dir
 
+## OpenHarmony
+sdk package: [mdk-sdk-ohos.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-ohos.7z/download)
+
+
 ## iOS
 sdk package: [mdk-sdk-iOS.tar.xz (including dSYMs)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-iOS.tar.xz/download) or [mdk-sdk-apple.tar.xz (contains all apple platforms)](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-apple.tar.xz/download)
 

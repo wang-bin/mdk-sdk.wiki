@@ -219,7 +219,7 @@ same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`
 
 
 ## `VAAPI`
-or `vaapi`. Linux hardware decoder for intel and AMD GPUs(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
+or `vaapi`. Hardware decoder widely used on linux(from ffmpeg). [Also supported on windows](https://devblogs.microsoft.com/directx/video-acceleration-api-va-api-now-available-on-windows). Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: drm fd device path, or `XOpenDisplay()` parameter

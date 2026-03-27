@@ -43,6 +43,13 @@ For rtsp, use tcp as transport layer protocol to get stable result
 player.setProperty("avformat.rtsp_transport", "tcp");
 ```
 
+To skipping codec probing when it's known
+
+```cpp
+player.setProperty("avformat.video_codec_id", "hevc"); // ffmpeg codec name
+// same for audio
+```
+
 For live streams, we can disable buffering
 
 ```cpp

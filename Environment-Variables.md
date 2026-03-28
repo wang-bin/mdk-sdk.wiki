@@ -36,6 +36,7 @@
 |GL_TEXTURE16_DEPTH|  int  |   16    |  16/8 | texel depth for 16bit images |
 | GL_LEGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
 | GL_YUV_SAMPLER   |  int  |    0    |  1/0  | use GL_EXT_YUV_target when possible |
+| GL_TEX_UI        |  int  |    0    |  1/0  | use unsigned int texture format instead of unorm. for testing |
 | DRM_CARD         |  int  |    0    |  >=0  | drm device index |
 |DRM_FORMAT_DETAIL |  int  |    0    |  0/1  | show drm format modifiers details |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |

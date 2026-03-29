@@ -182,12 +182,17 @@ Recommended options: `MFT:d3d=11`
      - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
    - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
    - `image`:
-     - 0: use SurfaceTexture or user provided surface
-     - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
-     - N (>1): use AImageReader to provide Surface, and image queue size is N. Required by Vulkan(WIP). Best performance. NDK mode only
+     - 0: use SurfaceTexture or user provided Surface/ANativeWindow
+     - 1: use AImageReader to provide Surface/ANativeWindow. Required by Vulkan(WIP). Best performance. NDK mode only
+   - `images`: image queue size when using AImageReader
    - `acquire`: when using AImageReader
      - `latest`: always acquire the latest image
      - `next`: default. acquire the next image.
+     - contains `async`: async acquire. otherwise if contains `sync`: sync acquire.
+   - `reuse`: reuse egl image
+   - `glcontext`: 0(default) or 1. create a glcontext when creating SurfaceTexture w/o a valid current context
+   - `lazy_tex`: 0 or 1(default). delay texture creation when creating SurfaceTexture w/o a valid current context
+   - `attach_once`: 0 or 1(default). attach to gl context only once
    - `copy`: can be 0(default) or 1
      - 0: no copy. faster
      - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored

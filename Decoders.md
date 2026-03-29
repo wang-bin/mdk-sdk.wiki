@@ -186,8 +186,8 @@ Recommended options: `MFT:d3d=11`
      - 1: use AImageReader to provide Surface/ANativeWindow. Required by Vulkan(WIP). Best performance. NDK mode only
    - `images`: image queue size when using AImageReader
    - `acquire`: when using AImageReader
-     - `latest`: always acquire the latest image
-     - `next`: default. acquire the next image.
+     - `latest`: default. always acquire the latest image
+     - `next`: acquire the next image.
      - contains `async`: async acquire. otherwise if contains `sync`: sync acquire.
    - `reuse`: reuse egl image
    - `glcontext`: 0(default) or 1. create a glcontext when creating SurfaceTexture w/o a valid current context

@@ -205,6 +205,16 @@ Recommended options: `MFT:d3d=11`
      - -1: always use dolby vision decoder to process color
    - `name`: force a codec name, e.g. `c2.dolby.decoder.hevc`. only for testing
    - `mime`: 1 or 0(default), create codec by mime type or not.
+## `OH`
+ohos hardware decoder. Properties:
+- `name`: specify codec name. otherwise find codec by mime type.
+- `copy`: 0(default) or 1
+   - `0`: decode to surface, or direct upload decoded buffer
+   - `1`: decode to buffer and copy out
+- `sw`: 
+   - `0`: hardware only
+   - `1`: software only
+   - `-1`: prefer hardware, fallback to software
 ## `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `device` or `hwdevice`: 0(default) or N.

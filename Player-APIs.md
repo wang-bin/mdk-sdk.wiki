@@ -108,7 +108,8 @@ Get buffered undecoded data duration and size.
 ### `void setAudioBackends(const std::vector<std::string>& names)`
 Set a list of audio renderer implementation. available value can be:
 - Apple: AudioQueue(default), OpenAL
-- Android: OpenSL(default), AudioTrack
+- Android: AAudio(default since 0.36.0), OpenSL, AudioTrack
+- OHOS: OHAudio(default), OpenSL
 - Windows: XAudio2(default), DirectSound
 - Linux: PulseAudio(default), ALSA
 
@@ -227,17 +228,14 @@ If a decoder is not found, (since v0.34.0) then will try to load a dynamic plugi
 Decoder name and properties are listed here: https://github.com/wang-bin/mdk-sdk/wiki/Decoders#video-decoders
 
 #### Examples
-- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "hap", "D3D11", "DXVA", "CUDA", "FFmpeg", "dav1d"});`
-- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"hap", "VAAPI", "CUDA", "VDPAU", "FFmpeg", "dav1d"});`
+- Recommended for all: `player.setProperty("video.decoders", GetGlobalOption("video.decoders.hint"))`
+- Recommended decoders for win32: `player->setDecoders(MediaType::Video, {"MFT:d3d=11", "hap", "D3D11", "DXVA", "CUDA", "vulkan", "FFmpeg", "dav1d"});`
+- Recommended decoders for linux desktop: `player->setDecoders(MediaType::Video, {"hap", "VAAPI", "CUDA", "VDPAU", "vulkan", "FFmpeg", "dav1d"});`
 - Recommended decoders for macOS and iOS: `player->setDecoders(MediaType::Video, {"VT", "hap", "FFmpeg", "dav1d"});`
 - Recommended decoders for android: `player->setDecoders(MediaType::Video, {"AMediaCodec", "FFmpeg", "dav1d"});`
+- Recommended decoders for OHOS: `player->setDecoders(MediaType::Video, {"OH", "ohcodec:copy=1", "FFmpeg", "dav1d"});`
 - Recommended decoders for raspberry pi: `player->setDecoders(MediaType::Video, {"MMAL", "FFmpeg", "dav1d"});`
-
-### `void setVideoDecoders(const std::vector<std::string>& names)`
-_**Deprecated since 0.11.0, use [`setDecoders(MediaType::Video, names)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names) instead**_
-
-### `setAudioDecoders(const std::vector<std::string>& names)`
-_**Deprecated since 0.11.0, use [`setDecoders(MediaType::Audio, names)`](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names) instead**_
+- Recommended decoders for rockchip: `player->setDecoders(MediaType::Video, {"rockchip", "rkmpp", "hap", "FFmpeg", "dav1d"});`
 
 ### `void setActiveTracks(MediaType type, const std::set<int>& tracks)`
 Enable given tracks of a type to decode and render. The first track of each type is active by default.

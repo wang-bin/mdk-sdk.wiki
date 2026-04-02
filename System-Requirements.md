@@ -10,6 +10,7 @@ Optional:
 
 ## OpenHarmony
 sdk package: [mdk-sdk-ohos.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-ohos.7z/download)
+- API >= 12, i.e. system version >= 5.0.0
 
 
 ## iOS

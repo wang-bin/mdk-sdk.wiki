@@ -461,6 +461,8 @@ Available builtin decoder names and properties are:
 
 ## `AMediaCodec`
 
+## `OH`
+
 # Comparisions
 
 ## MFT and FFmpeg D3D Decoders

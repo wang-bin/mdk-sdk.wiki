@@ -209,6 +209,7 @@ Recommended options: `MFT:d3d=11`
 ## `OH`
 ohos hardware decoder. Properties:
 - `name`: specify codec name. otherwise find codec by mime type.
+- `mime`: 0(default) or 1, create decoder by mime type or not.
 - `copy`: 0(default) or 1
    - `0`: decode to surface, or direct upload decoded buffer
    - `1`: decode to buffer and copy out
@@ -216,6 +217,11 @@ ohos hardware decoder. Properties:
    - `0`: hardware only
    - `1`: software only
    - `-1`: prefer hardware, fallback to software
+- `low_latency`: 0 or 1
+- `surface`: 0, 1(default) or surface id. decode to internally created `OHNativeWindow*`, or user provided surface id.
+- `window`: 0(default) or `OHNativeWindow*`, decode to user provided `OHNativeWindow*` or not
+- `nativebuffer`: 0 or 1(default, implies `surface=1`), create EGLImage from `OH_NativeBuffer`, supports yuv sampler.
+
 ## `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
    - `device` or `hwdevice`: 0(default) or N.
@@ -230,6 +236,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `lock`: (default=0) use cuvid lock or not
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
+   - `extMem.dedicated`: 0(default) or 1, d3d12 external memory dedicated allocation
 
 same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`, `cuda.array`, `cuda.persistent`
 

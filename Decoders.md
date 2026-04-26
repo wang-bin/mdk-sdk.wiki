@@ -176,6 +176,7 @@ Recommended options: `MFT:d3d=11`
    - `java`: can be 0(default) or 1. Use java or NDK api. DO NOT set both 0 and 1 for multiple decoders at the same time
      - 0: prefer NDK C API if available. the default and recommended. ndk api is available since android 5.0(api level 21).
      - 1: always use java API. NOT RECOMMENDED.
+   - `tunnel`: 0(default) or 1. tunneled playback. also requires `window` to be an  ANativeWindow ptr. 
    - `surface`:
      - 0: decode to host memory(ByteBuffer). slower
      - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.

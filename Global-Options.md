@@ -31,7 +31,7 @@
 |plugins               |string      |name1:name2:...|             | enable plugins, for example enable braw `SetGlobalOption("plugins", "mdk-braw")`, enable both braw and r3d `SetGlobalOption("plugins", "mdk-braw:mdk-r3d")`|
 |R3DSDK_DIR           |string      | |             | R3D dlls dir. default dir is working dir. For qt users, value can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()`|
 |BRAWSDK_DIR          |string      | |             | BRAW dlls dir, optional. For qt users, value can be `QString::fromUtf8("u8 dir").toLocal8bit().toStdString()` |
-| eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver, and android AImage |
+| eglimage.reuse      |string/int  |0/1|  0        | reuse eglimage to improve performance. currently only works for raspberry pi mesa driver, ohos, and android AImage |
 | eglimage.external   |string/int  |0/1|auto detect| use eglimage as external texture. auto enabled when required(e.g. RaspberryPi OS hevc hardware decoder). otherwise you can set 0 or 1 |
 | eglimage.storage   |string/int  |0/1| 1 | for drm 0-copy rendering. prefer GL_OES_EGL_image if 0, GL_EXT_EGL_image_storage otherwise or no GL_OES_EGL_image. GL_OES_EGL_image is designed for ES, but desktop gl driver also implements it. GL_EXT_EGL_image_storage can be desktop and es, external or not. |
 |sdr.white | float | | 203.0 | SDR white level. It can be a different value in some gui toolkits, e.g. Qt is 100. OBS Studio default is 300 and can be changed by user in settings dialog. |
@@ -46,7 +46,9 @@
 |gl.yuv_sampler | int/string | 0,1 | 0 |prefer yuv sampler if GL_EXT_YUV_target exists. for android and rockchip arm driver hardware decoder rendering |
 |video.decoders.hint | string | readonly| | a decoder list for each platform, hardware decoders are preferred. `player.setProperty("video.decoders", GetGlobalOption("video.decoders.hint"))` to use the value |
 |avsync.audio.duration_diff |int| |800| sync to audio clock if video.duration - audio.duration <= this value |
+|aimage.acquire | string | | | when using OHNativeBuffer for ohos. `latest`: default, always acquire the latest image. `next`: acquire the next image. |
 |aimage.acquire | string | | | when using AImage for android. `latest`: default, always acquire the latest image. `next`: acquire the next image. contains `async`: async acquire. otherwise if contains `sync`: sync acquire. |
+|aimage.async | int | 0,1 | 1 | when using AImage for android. async acquire the next/lastet image |
 |aimage.images | int | | | when using AImage for android. image queue size |
 |surfacetexture.glcontext| int | 0,1| 0 | create a glcontext when creating SurfaceTexture w/o a valid current context |
 |surfacetexture.lazy_tex| int | 0,1 | 1   | delay texture creation when creating SurfaceTexture w/o a valid current context|

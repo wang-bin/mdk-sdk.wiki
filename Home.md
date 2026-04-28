@@ -69,6 +69,10 @@ import swift_mdk
 
 Install via [NuGet](https://www.nuget.org/packages/mdk) in Visual Studio for both Windows desktop and UWP
 
+### OpenHarmony
+
+`ohpm install @mediadevkit/libmdk-napi`
+
 ## macOS Hardened Runtime
 You may fail to run(or codesign) with default hardened runtime options because there are some dylib files in mdk.framework not signed correctly. You can either select `Disable Library Validation` in `Hardened Runtime` options, or sign dylib(**RECOMMENDED**): In `Build Phase`, add a `New Run Script Phase` with content
 ```bash

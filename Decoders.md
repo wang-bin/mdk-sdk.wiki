@@ -237,6 +237,7 @@ Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. 
    - `padding`: 0(default) or 1. Output has padding data.(test only)
    - `map`: (default 8) Maximum number of output surfaces simultaneously mapped.
    - `extMem.dedicated`: 0(default) or 1, d3d12 external memory dedicated allocation
+   - `primaryCtx`: prefer primary context instead of creating a new context
 
 same as global options `cuda.device`, `cuda.hwdevice`, `cuda.stream`, `cuda.pbo`, `cuda.array`, `cuda.persistent`
 

@@ -53,5 +53,6 @@
 |surfacetexture.glcontext| int | 0,1| 0 | create a glcontext when creating SurfaceTexture w/o a valid current context |
 |surfacetexture.lazy_tex| int | 0,1 | 1   | delay texture creation when creating SurfaceTexture w/o a valid current context|
 |surfacetexture.attach_once| int | 0,1| 1 | when using SurfaceTexture for android. attach to gl context only once|
+|resourceManager| void* | |  | ohos `NativeResourceManager*`, required by `rawfile:` protocol|
 
 

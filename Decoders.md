@@ -32,7 +32,7 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
      - `0`, `no`, `none`: never drop
      - `nonref`: drop non-ref frames
      - `bidir`: drop bidirectional frames
-     - `noni`: drop non-intra frames
+     - `nonintra`: drop non-intra frames
      - `nonkey`: drop non-key frames
      - otherwise: auto, drop non-ref frames when seeking
    - `sw_fallback`: 0(default) or 1. fallback to sw dec if hw dec error occured or not supported. Usually should be disabled, you can use a decoder list instead `Player.setDecoders(MediaType::Video, ["D3D11", "FFmpeg"])`, otherwise won't try the next decoder if failed.

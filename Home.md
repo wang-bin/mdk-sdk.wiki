@@ -180,6 +180,9 @@ Since 0.35.0, `player.setProperty("video.decoders", GetGlobalOption("video.decod
 [![NovaStar](https://www.novastar.tech/static/img/01index/logo01.png)](https://novastar-led.cn/index/downloadcenter/downloaddatacontent/cateID/38/type/software/catename/%E5%B1%8F%E7%B2%BE%E7%81%B5+%E6%A1%8C%E9%9D%A2%E7%AB%AF%EF%BC%88%E5%8E%9FViPlex+Express%EF%BC%89.html)
 [![digibird XStar CX1](https://www.digibird.com.cn/images/logo.png)](https://www.digibird.com.cn)
 [![onbon thinkshow](https://www.onbonbx.com/templates/default/images/xylogo.png)](https://www.onbonbx.com/download/software/ThinkShow)
+[![NeoStation](https://neostation.dev/neostation-logo-dark-v2.webp)](https://neostation.dev)
+<a href="http://www.dtrktech.com"><img src="http://www.dtrktech.com/images/logo.png" alt="DTRK" width=120 height=120  style="background-color:black"></a>
+
 
 [Q-SYS UCI Viewer](https://help.q-sys.com/Content/Schematic_Library/uci_viewer.htm)
 [Diem](https://www.downloaddiem.com)

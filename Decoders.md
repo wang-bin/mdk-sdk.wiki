@@ -17,7 +17,10 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
 - `dovi`, `dolbyvision`, `rpu`: 0 or 1(default). passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
 - `cc`: 0 or 1(default). decode closed caption from h264 and hevc streams.
 - `sei`: parse SEI messages, attach rbsp of each SEI type `VideoFrame` metadata. `VideoFrame.metadata(".sei.$type")` returns it's rbsp data, e.g. user data unregistered SEI message type 5 is ".sei.5"
-- `raw`: 0 or 1(default). parse raw metadata(currently prores raw). used by renderer.
+- `raw`: attach raw metadata. currently only support prores raw 
+  - 1: parse bitstream
+  - 0: disable raw metadata 
+  - -1(default): decoder determined, e.g. `VT` decoder supports raw metadata w/o parsing bitstream.
 
  ## `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may  provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).

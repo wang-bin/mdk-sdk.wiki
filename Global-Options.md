@@ -55,4 +55,9 @@
 |surfacetexture.attach_once| int | 0,1| 1 | when using SurfaceTexture for android. attach to gl context only once|
 |resourceManager| void* | |  | ohos `NativeResourceManager*`, required by `rawfile:` protocol|
 |audio.xa2.persistent| int | 0,1 | 0 | 1: do not destroy master voice and xaudio2 engine when stopped to avoid leaking audiodg handles, also speed up device switching, but will break system hibernation |
+|cache.disk.io| int | 0,1 | 0 | enable disk cache |
+|cache.disk.io.protocols| string |  | "http,https" | enable disk cache only for given protocols |
+|cache.disk.io.dir| string |  | ${OS or app cache dir}/mdk/io | disk cache root dir |
+|cache.disk.io.trunk| int |  | 256*1024 | update cache metadata if reach written bytes this size |
+
 

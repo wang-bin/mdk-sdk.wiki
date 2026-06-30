@@ -7,6 +7,7 @@
 |      VO_DROP     | float |    0    | [0,1] | frame drop rate on video output|
 |ALSA_DEVICE       | int   |         |  0/1  | alsa device name               |
 |CUDA_DEVICE       | int   |         | >0    | cuda device index              |
+|CUDA_PRIMARY_CTX  | int   |    1    |  0/1  | use primary context(requires cuda 7.0+) or create an internal context |
 |CUDA_STREAM       | int   |    1    |  0/1  | use cuda stream or not         |
 |CUDA_PBO          | int   |    0    |  0/1  | use pbo to interop cuda with gl|
 |MMAL_EGLIMAGE_POOL| int   |    0    |  >0   | use eglimage pool for mmal rendering |

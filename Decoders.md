@@ -21,6 +21,13 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
   - 1: parse bitstream
   - 0: disable raw metadata 
   - -1(default): decoder determined, e.g. `VT` decoder supports raw metadata w/o parsing bitstream.
+- `drop`: control frame drop in decoder
+  - `0`, `no`, `none`: never drop
+  - `nonref`: drop non-ref frames
+  - `bidir`: drop bidirectional frames
+  - `noni`: drop non-intra frames
+  - `nonkey`: drop non-key frames
+  - otherwise: auto, drop non-ref frames when seeking
 
  ## `FFmpeg`
 All platforms. Provides software decoding if no property is specified. You can use **system ffmpeg if version >= 4.0** because it may  provide more features, for example ffmpeg in **RaspberryPi OS** supports hevc hardware acceleteration and v4l2m2m drm prime output, mdk can benefit from it with OpenGLES(desktop GL is not suitable for hevc) contexts created by EGL(`glfwplay -gl -c:v V4L2M2M,FFmpeg:hwcontext=drm`).
@@ -32,13 +39,6 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `hwaccel`: codec name suffix, a (hardware) decoder name is `{codec}_{suffix}` will be selected. For example `FFmpeg:hwaccel=rkmpp:hwcontext=drm`.
    - `hwcontext`: AVHWDeviceType to use. the value is `av_hwdevice_get_type_name()`. For decoding in current FFmpeg version it's cuda, drm, dxva2, d3d11va, qsv, vaapi, vdpau, videotoolbox, mediacodec. Also support for a future hardware decoder with internal hwconfig method.
    - `format`: software pixel format. used by `videotoolbox` and hevc alpha. `format=yuva420p` will output alpha format for hevc alpha videos.
-   - `drop`: control frame drop in decoder
-     - `0`, `no`, `none`: never drop
-     - `nonref`: drop non-ref frames
-     - `bidir`: drop bidirectional frames
-     - `nonintra`: drop non-intra frames
-     - `nonkey`: drop non-key frames
-     - otherwise: auto, drop non-ref frames when seeking
    - `sw_fallback`: 0(default) or 1. fallback to sw dec if hw dec error occured or not supported. Usually should be disabled, you can use a decoder list instead `Player.setDecoders(MediaType::Video, ["D3D11", "FFmpeg"])`, otherwise won't try the next decoder if failed.
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
@@ -137,14 +137,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
         - 1, 1/2, 1/4, 1/8 etc.
         - `${w}x${h}`
    - `print_properties`: print VT Session properties. May crash on macOS 15 with M1 Max and M3 
-   - `only`: only these frames, can be "key", "i", "ref", "all"
-   - `drop`: control frame drop in decoder. like only
-     - `0`, `no`, `none`: never drop
-     - `nonref`: drop non-ref frames
-     - `bidir`: drop bidirectional frames
-     - `noni`: drop non-intra frames
-     - `nonkey`: drop non-key frames
-     - otherwise: auto, drop non-ref frames when seeking
+   - `only`: only these frames, can be "key", "i", "ref", "all". see `drop` property
    - `delivery`: delivery rate, 0.0 ~ 1.0. known to work with jpeg
 
 ## `MFT`

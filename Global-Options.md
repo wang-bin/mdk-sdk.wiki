@@ -46,6 +46,7 @@
 |gl.yuv_sampler | int/string | 0,1 | 0 |prefer yuv sampler if GL_EXT_YUV_target exists. for android and rockchip arm driver hardware decoder rendering |
 |video.decoders.hint | string | readonly| | a decoder list for each platform, hardware decoders are preferred. `player.setProperty("video.decoders", GetGlobalOption("video.decoders.hint"))` to use the value |
 |avsync.audio.duration_diff |int| |800| sync to audio clock if video.duration - audio.duration <= this value |
+|avsync.audio.adaptive |int| 0,1 |0| slow down audio speed if video is falling behind |
 |aimage.acquire | string | | | when using OHNativeBuffer for ohos. `latest`: default, always acquire the latest image. `next`: acquire the next image. |
 |aimage.acquire | string | | | when using AImage for android. `latest`: default, always acquire the latest image. `next`: acquire the next image. contains `async`: async acquire. otherwise if contains `sync`: sync acquire. |
 |aimage.async | int | 0,1 | 1 | when using AImage for android. async acquire the next/lastet image |

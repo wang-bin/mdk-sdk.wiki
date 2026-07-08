@@ -491,6 +491,7 @@ Can be used to store user data, or change player behavior if the property is def
   - "demux.buffer.protocols": default is "http,https". only these protocols will enable demuxer cache.
   - "demux.max_errors": continue to demux the stream if error count is less than this value. same as global option "demuxer.max_errors"
   - "avsync.audio": set "false" to sync video to a steady clock
+  - "audio.device": windows XAudio2 only. switch audio device when playing or not. value is a device id string from win api, e.g. `{0.0.0.00000000} {8923d495-2903-4e0b-aad8-11f0f6c8d0b8}`. If global option `audio.xaudio2.persistent` or env var `XA2_SHARED` is 1, then device switching can be very fast. 
 
 #### FFmpeg properties
   - "avformat.input": force input format. useful for h264 raw streams over udp

@@ -76,7 +76,3 @@ SetGlobalOption("cache.disk.io.expire", 7 * 24 * 3600);
 - **Seekable when cached** — once a cache file is available, seeking can use cached ranges even when the network path would otherwise be limited.
 - **Manual cleanup** — delete files under `cache.disk.io.dir` to clear the cache; expired entries are also removed when a matching URL is opened again (if expiry is enabled).
 
-## Related
-
-- Demuxer / packet-range prefetch is separate; see [Cache.md](Cache.md).
-- Internal design: [DiskCacheIO.md](DiskCacheIO.md).

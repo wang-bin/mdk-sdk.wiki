@@ -474,6 +474,7 @@ Can be used to store user data, or change player behavior if the property is def
   - "volume": same as `setVolume()`
   - "mute": same as `setMute()`
   - "continue_at_end" or "keep_open": do not stop playback when decode and render to end of stream. Useful for [timeline preview](https://github.com/wang-bin/mdk-sdk/wiki/Typical-Usage#timeline-preview). only setState(State::Stopped) can stop playback
+  - "audio.renderer": audio renderer backend list "A1,A2,...", same as `setAudioBackends({A1, A2, ...})`
   - "audio.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Audio, {T1, T2, ...})`
   - "video.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Video, {T1, T2, ...})`
   - "subtitle.tracks": track list "T1,T2,...", same as `setActiveTracks(MediaType::Video, {T1, T2, ...})`

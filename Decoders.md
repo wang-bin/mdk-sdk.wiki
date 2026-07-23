@@ -14,7 +14,10 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
     - `right` or `bottom`: software decoders and hardware decoders with copy mode only. some non-standard videos put alpha data at right or bottom, this value can output frames in yuv with alpha formats(yuva420p, nv12a etc.)
 - `alpha.decoder`: decoder name w/ or w/o properties. default is `FFmpeg`. 0-copy rendering will be disabled for hw decoders for now
 - `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.
-- `dovi`, `dolbyvision`, `rpu`: 0 or 1(default). passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
+- `dovi`, `dolbyvision`, `rpu`: parse and passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
+  - 0: disable
+  - 1: enable only when dvvC exists, or for mpegts
+  - 2(default): always enable
 - `cc`: 0 or 1(default). decode closed caption from h264 and hevc streams.
 - `sei`: parse SEI messages, attach rbsp of each SEI type `VideoFrame` metadata. `VideoFrame.metadata(".sei.$type")` returns it's rbsp data, e.g. user data unregistered SEI message type 5 is ".sei.5"
 - `raw`: attach raw metadata. currently only support prores raw 

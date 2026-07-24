@@ -499,8 +499,8 @@ Can be used to store user data, or change player behavior if the property is def
   - "avformat.$opt_name": AVFormatContext (de)muxer option via AVOption, e.g. {"avformat.fpsprobesize": "0"}. if global option "demuxer.io=0", it also can be AVIOContext/URLProtocol option. `video_codec_id, audio_codec_id and subtitle_codec_id` are also supported even are not AVOption, value is codec name. `video_codec_id` is useful for capture devices with multiple codecs supported.
   - "avio.$opt_name": AVIOContext/URLProtocol option, e.g. `avio.user_agent` for UA, `avio.headers` for http headers.
   - "avcodec.$opt_name": AVCodecContext option, will apply for all FFmpeg based video/audio/subtitle decoders. To set for a single decoder, use [setDecoders() with properties](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#void-setdecodersmediatype-type-const-stdvectorstdstring-names).
-  - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**
-  - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused).
+  - "video.avfilter": ffmpeg avfilter filter graph string for video track. take effect immediately when playing(not paused). **ONLY WORKS WITH SOFTWARE DECODERS**. Input link labels ending with digits map to track index (e.g. `[in0]`/`[vi0]`/`[v:0]`); bare `[in]` → track 0. Single output: any label or unlabeled (e.g. `[out]`/`[vo]`). Multi-input example: setActiveTracks(Video,{0,1}) and `[vi0][vi1]vstack=inputs=2[vo]`. Trailing digits are track indices. Extra active tracks not named in the graph are not presented; missing labeled inputs fail graph init.
+  - "audio.avfilter": ffmpeg avfilter filter graph string for audio track. take effect immediately when playing(not paused). Same pad rules as video (`[in0]`/`[ai0]`/`[a:0]`, output `[out]`/`[ao]`/…). Multi-input example: setActiveTracks(Audio,{0,1}) and `[ai0][ai1]amix=inputs=2:duration=longest[ao]` or `[a:0][a:1]amix=inputs=2:duration=longest[out]`.
 
 #### Subtitle properties
 properties are applied immediately even if playback is paused.

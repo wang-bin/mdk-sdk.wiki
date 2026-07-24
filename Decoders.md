@@ -191,8 +191,8 @@ Recommended options: `MFT:d3d=11`
    - `surface`:
      - 0: decode to host memory(ByteBuffer). slower
      - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
-     - jni surface ptr(jobject): decode to provided surface, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()` 
-   - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
+     - jni surface ptr(jobject): decode to provided surface, usually from a SurfaceView, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()`. When surface changes, call `setDecoders(mdk::MediaType::Video, {"AMediaCodec:dv=1:image=0:surface=" + std::to_string((intptr_t)player->surface)})`.
+   - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode. Usage is similar to decoding to surface.
    - `image`:
      - 0: use SurfaceTexture or user provided Surface/ANativeWindow
      - 1: use AImageReader to provide Surface/ANativeWindow. Required by Vulkan(WIP). Best performance. NDK mode only

@@ -10,7 +10,8 @@ Available builtin decoder names and properties are:
 ## All Decoders
 Except BRAW, R3D, hap and nvjp2k. Properties:
 - `alpha`: 
-    - 0 or 1(default). decode hevc and vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
+    - 0: disable hevc and vp8/9 alpha channel decoding even if supported by decoder. 
+    - 1: decode hevc and vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
     - 2 or < 0: output format is decoder dependent, for example FFmpeg may output yuva420p if supported and recoginzed and yuv420p otherwise.
     - `right` or `bottom`: software decoders and hardware decoders with copy mode only. some non-standard videos put alpha data at right or bottom, this value can output frames in yuv with alpha formats(yuva420p, nv12a etc.)
 - `alpha.decoder`: decoder name w/ or w/o properties. default is `FFmpeg`. 0-copy rendering will be disabled for hw decoders for now

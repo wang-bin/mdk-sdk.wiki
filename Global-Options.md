@@ -62,5 +62,6 @@
 |cache.disk.io.protocols| string |  | "http,https" | enable disk cache only for given protocols |
 |cache.disk.io.dir| string |  | ${OS or app cache dir}/mdk/io | disk cache root dir |
 |cache.disk.io.trunk| int |  | 256*1024 | update cache metadata if reach written bytes this size |
+|gpu.gainmap.sdr | int | 0,1 | 0 | 0: apply gainmap only for hdr display. 1: always apply gainmap even for sdr display |
 
 

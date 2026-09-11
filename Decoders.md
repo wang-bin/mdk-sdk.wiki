@@ -13,7 +13,7 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
     - 0, 1, 2: same as `el` property.
     - `right` or `bottom`: software decoders and hardware decoders with copy mode only. some non-standard videos put alpha data at right or bottom, this value can output frames in yuv with alpha formats(yuva420p, nv12a etc.)
 - `el`: enable enhancement layer decoding, including alpha layer(hevc, vp8/9), gain map and dolby vision fel.
-  - -1(default): prefer the decoder backend, fall back to the bitstream parser and/or a secondary EL decoder
+  - -1(default): prefer the decoder backend, fall back to the builtin bitstream parser and/or a secondary EL decoder
   - 0: disable
   - 1: decoder backend only. no dual-decoder fallback. output format is decoder dependent, for example FFmpeg may output yuva420p if supported and recoginzed and yuv420p otherwise.
   - 2: dual decoder only
@@ -28,9 +28,10 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
 - `cc`: 0 or 1(default). decode closed caption from h264 and hevc streams.
 - `sei`: parse SEI messages, attach rbsp of each SEI type `VideoFrame` metadata. `VideoFrame.metadata(".sei.$type")` returns it's rbsp data, e.g. user data unregistered SEI message type 5 is ".sei.5"
 - `raw`: attach raw metadata. currently only support prores raw 
-  - 1: parse bitstream
-  - 0: disable raw metadata 
-  - -1(default): decoder determined, e.g. `VT` decoder supports raw metadata w/o parsing bitstream.
+  - -1(default): prefer the decoder backend, fall back to the builtin bitstream parser
+  - 1: parse raw metadata by decoder backend only, e.g. `VT` decoder supports raw metadata w/o parsing bitstream
+  - 0: disable raw metadata
+  - 2: builtin bitstream parser
 - `drop`: control frame drop in decoder
   - `0`, `no`, `none`: never drop
   - `nonref`: drop non-ref frames

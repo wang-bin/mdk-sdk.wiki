@@ -491,6 +491,8 @@ Can be used to store user data, or change player behavior if the property is def
   - "demux.buffer.ranges": default "0". set a positive integer to enable demuxer's packet cache(if protocol is listed in property "demux.buffer.protocols"), the value is cache ranges count. Cache is useful for network streams, download data only once(if a cache range is not dropped), speedup seeking. Cache ranges are increased by seeking to a uncached position, decreased by merging ranges which are overlapped and LRU algorithm.
   - "demux.buffer.protocols": default is "http,https". only these protocols will enable demuxer cache.
   - "demux.max_errors": continue to demux the stream if error count is less than this value. same as global option "demuxer.max_errors"
+  - "demux.el.attach": "0" or "1"(default). for multi-track Dolby Vision (separate base and enhancement tracks), attach enhancement-layer packets to the matching base-layer packets by timestamp so dual decode can use them together.
+  - "demux.el.pass": "0" or "1"(default). if "1", also keep emitting the original enhancement-layer packets (e.g. to decode or inspect that track alone).
   - "avsync.audio": set "false" to sync video to a steady clock
   - "audio.device": windows XAudio2 only. switch audio device when playing or not. value is a device id string from win api, e.g. `{0.0.0.00000000} {8923d495-2903-4e0b-aad8-11f0f6c8d0b8}`. If global option `audio.xaudio2.persistent` or env var `XA2_SHARED` is 1, then device switching can be very fast. 
 

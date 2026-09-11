@@ -10,13 +10,18 @@ Available builtin decoder names and properties are:
 ## All Decoders
 Except BRAW, R3D, hap and nvjp2k. Properties:
 - `alpha`: 
-    - 0: disable hevc and vp8/9 alpha channel decoding even if supported by decoder. 
-    - 1: decode hevc and vp8/9 alpha channel. slice threading is enabled for sw alpha decoder by default to speedup decoding and reduce latency.
-    - 2 or < 0: output format is decoder dependent, for example FFmpeg may output yuva420p if supported and recoginzed and yuv420p otherwise.
+    - 0, 1, 2: same as `el` property.
     - `right` or `bottom`: software decoders and hardware decoders with copy mode only. some non-standard videos put alpha data at right or bottom, this value can output frames in yuv with alpha formats(yuva420p, nv12a etc.)
-- `alpha.decoder`: decoder name w/ or w/o properties. default is `FFmpeg`. 0-copy rendering will be disabled for hw decoders for now
+- `el`: enable enhancement layer decoding, including alpha layer(hevc, vp8/9), gain map and dolby vision fel.
+  - -1(default): prefer the decoder backend, fall back to the bitstream parser and/or a secondary EL decoder
+  - 0: disable
+  - 1: decoder backend only. no dual-decoder fallback. output format is decoder dependent, for example FFmpeg may output yuva420p if supported and recoginzed and yuv420p otherwise.
+  - 2: dual decoder only
+- `el.decoder`: enhancement layer decoder name if dual-decoder is used. default is `FFmpeg`. slice threading is enabled for sw el decoder by default to speedup decoding and reduce latency.
+- `el.$prop_name`: apply `$prop_name` for el decoder.
+- `alpha.decoder`, `fel.decoder`, `gainmap.decoder`, `mpf.decoder`: same as `el.decoder`
 - `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.
-- `dovi`, `dolbyvision`, `rpu`: parse and passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
+- `dovi`, `rpu`: parse and passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
   - 0: disable
   - 1: enable only when dvvC exists, or for mpegts
   - 2(default): always enable

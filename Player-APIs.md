@@ -160,6 +160,20 @@ set output color space.
 To render multiple HDR and SDR videos(on the same device) at the same time, choose `ColorSpaceBT2100_PQ` and make sure your gui toolkit is running in hdr10 colorspace.
 
 
+### `Player& setLayers(VideoLayers layers, void* vo_opaque = nullptr)`
+Select which video layers to render for the given renderer (`vo_opaque`). Default is `VideoLayers::All`. C API: `setVideoLayers()`.
+
+See [VideoLayers](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videolayers).
+
+- **layers**:
+    - `NoLayer`: clear output / render nothing
+    - `Base`: base layer only (no enhancement layer composition)
+    - `Enhancement`: enhancement layer alone (alpha, HDR gain map, Dolby Vision FEL residual, etc.)
+    - `All`: full frame (base + enhancement). Default
+
+Useful to inspect EL alone, or to disable EL composition without changing decoder options.
+
+
 ### `void setVideoSurfaceSize(int width, int height, void* vo_opaque = nullptr)`
 Window size, surface size or drawable size. Render callback(if exists) will be invoked if width and height > 0.
 

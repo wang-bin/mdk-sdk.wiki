@@ -74,6 +74,17 @@ enum class VideoEffect {
 };
 ```
 
+## enum VideoLayers
+Select which video layers to render via [Player.setLayers()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setlayersvideolayers-layers-void-vo_opaque--nullptr). Enhancement layer may be alpha, HDR gain map or Dolby Vision FEL residual.
+```cpp
+enum class VideoLayers : uint8_t {
+    NoLayer = 0,
+    Base = 1,
+    Enhancement = 2,
+    All = 3, // default
+};
+```
+
 ## enum ColorSpace
 ```cpp
 enum ColorSpace: uint8_t {

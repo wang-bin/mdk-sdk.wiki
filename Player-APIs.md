@@ -524,6 +524,7 @@ properties are applied immediately even if playback is paused.
 
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only. if rendering is disabled, you can still use subtitleText() to draw your self.
+  - "subtitle.delay": subtitle delay in floating-point seconds. Positive values display subtitles later; negative values display them earlier.
   - "subtitle.size": non-bitmap subtitle resolution
       - `video`: default, use video frame size
       - `fit`: keep aspect ratio and scale to video renderer size, draw in video frame region, but higher resolution if video renderer size > frame size. 

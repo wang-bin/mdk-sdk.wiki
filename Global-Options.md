@@ -45,6 +45,7 @@
 |subtitle.fonts.dir | string |  |  |extra fonts dir for subtitle renderer |
 |subtitle.fonts.file | string |  |  |default subtitle font as fallback. can be an asset path for android |
 |subtitle.fonts.family | string | | |default subtitle font family as fallback |
+|subtitle.seek_on_switch | int/bool | 0,1 | 1 | seek to current position when switching embedded subtitle tracks |
 |gl.yuv_sampler | int/string | 0,1 | 0 |prefer yuv sampler if GL_EXT_YUV_target exists. for android and rockchip arm driver hardware decoder rendering |
 |video.decoders.hint | string | readonly| | a decoder list for each platform, hardware decoders are preferred. `player.setProperty("video.decoders", GetGlobalOption("video.decoders.hint"))` to use the value |
 |avsync.audio.duration_diff |int| |800| sync to audio clock if video.duration - audio.duration <= this value |

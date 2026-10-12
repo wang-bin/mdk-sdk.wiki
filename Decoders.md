@@ -54,6 +54,9 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
+   - `scale`: decode at a lower resolution via FFmpeg `lowres` when the codec supports it (e.g. jpeg2000, mjpeg, mpeg*, dv, h263). value can be
+        - `1/2`, `1/4`, `1/8`, …: maps to `lowres=N` (`1/2^N`)
+        - `${w}x${h}`: choose the closest `lowres` for the target size (applied when the video resolution is known)
    - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
    - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, rockchip 10bit formats, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
         - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
@@ -90,7 +93,7 @@ Properties:
      - `gpu`: currently macOS only. `gpu` must be `metal`, `format` must be `rgb48le`. lower cpu load, very high gpu load. fps does not increase if scale to a lower resolution than 1/4.
 
 ## `BRAW`
-Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/). You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
+Full featured and high performance Blackmagic RAW decoder via [Blackmagic RAW SDK](https://www.blackmagicdesign.com/developer/) **6.0**. You have to enable the [plugin](https://github.com/wang-bin/mdk-braw) via `SetGlobalOption("plugins", "mdk-braw")` before any `Player` is created, and put BlackmacgicRawAPI runtime(from sdk or download from [here](https://sourceforge.net/projects/mdk-sdk/files/deps/braw/)) `BlackmagicRawAPI.dll`(windows x64 / arm64)/`BlackmagicRawAPI.framework`(mac)/`libBlackmagicRawAPI.so`(linux x64) to the location can be loaded. `mdk-braw` plugin must be in the path can be dynamically loaded, for macOS, main bundle's `PlugIns/mdk` and `PlugIns` dir are searched first. To enable multiple plugins, `SetGlobalOption("plugins", "mdk-r3d:mdk-braw")`
 
 Properties:
    - `gpu` or `pipeline`:
@@ -147,6 +150,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `scale`: Decode in a lower resolution when possible, the closest supported output size is selected. The value will be applied immediately even when decoding. Supported by prores and prores raw. value can be
         - 1, 1/2, 1/4, 1/8 etc.
         - `${w}x${h}`
+   - `verbose`: 0, 1(default) or >1. log decoded frame attachment dictionaries. `1` logs the first frame only; `>1` logs every frame.
    - `print_properties`: print VT Session properties. May crash on macOS 15 with M1 Max and M3 
    - `only`: only these frames, can be "key", "i", "ref", "all". see `drop` property
    - `delivery`: delivery rate, 0.0 ~ 1.0. known to work with jpeg
@@ -187,6 +191,9 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
    - `shader_resource`: 0(default) or 1. d3d=11 and win8+ only. Set 1 to let decoder output textures can be sampled by shader directly to support 0-copy(no gpu copy) rendering and get best performance, but may result in decode error for some GPUs, see https://github.com/wang-bin/mdk-sdk/discussions/173
    - `blacklist`: codec blacklist because of poor support. string, "codec1codec2..." or "codec1+codec2+...", default is "mpeg4".
    - `debug`: 0(default) or 1. enable d3d11 debug layer
+   - `buffers`: minimum output sample count (`MF_SA_MINIMUM_OUTPUT_SAMPLE_COUNT`). default 0 (unset). positive values request a larger D3D texture array / sample pool; actual `ArraySize` is GPU/stream dependent (e.g. AMD may add overhead or ignore small values; some NVIDIA HEVC/DV paths stay at 1).
+   - `progressive_buffers`: minimum progressive output sample count (`MF_SA_MINIMUM_OUTPUT_SAMPLE_COUNT_PROGRESSIVE`). default is the same as `buffers`. set both when you need them independently.
+   - `verbose`: 0(default when opening), 1 or >1. dump output sample attributes (and related D3D texture array size). `1` logs the first output only; `>1` logs every output.
 
 Recommended options: `MFT:d3d=11`
 

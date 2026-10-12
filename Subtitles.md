@@ -4,4 +4,6 @@ If a required subtitle font is not found in the system(e.g. android), you can ad
 
 # Custom Style
 
-See [subtitle options for player](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#subtitle-properties)
+See [subtitle options for player](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#subtitle-properties), including `subtitle.delay` (seconds; positive = later) and style/size options.
+
+Switching embedded subtitle tracks seeks to the current position by default; disable with `SetGlobalOption("subtitle.seek_on_switch", 0)`.

@@ -183,7 +183,7 @@ Since 0.35.0, `player.setProperty("video.decoders", GetGlobalOption("video.decod
 [![onbon thinkshow](https://www.onbonbx.com/templates/default/images/xylogo.png)](https://www.onbonbx.com/download/software/ThinkShow)
 [![NeoStation](https://neostation.dev/neostation-logo-dark-v2.webp)](https://neostation.dev)
 <a href="http://www.dtrktech.com"><img src="http://www.dtrktech.com/images/logo.png" alt="DTRK" width=120 height=120  style="background-color:black"></a>
-
+<a href="https://codenestduo.com/apps/aurelia-tv"><img src="https://codenestduo.com/apps/aurelia-tv/icon.webp" alt="Aurelia TV" width=120 height=120  style="background-color:black"></a>
 
 [Q-SYS UCI Viewer](https://help.q-sys.com/Content/Schematic_Library/uci_viewer.htm)
 [Diem](https://www.downloaddiem.com)

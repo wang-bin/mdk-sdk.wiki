@@ -9,7 +9,7 @@ Available builtin decoder names and properties are:
 
 ## All Decoders
 Except BRAW, R3D, hap and nvjp2k. Properties:
-- `el`: enable enhancement layer decoding, including alpha layer(hevc, vp8/9), gain map and dolby vision fel.
+- `el`: enable enhancement layer decoding, including alpha layer (HEVC, VP8/9 and independent alpha streams), gain map and Dolby Vision FEL.
   - -1(default): prefer the decoder backend, fall back to the builtin bitstream parser and/or a secondary EL decoder
   - 0: disable
   - 1: decoder backend only. no dual-decoder fallback. output format is decoder dependent, for example FFmpeg may output yuva420p if supported and recoginzed and yuv420p otherwise.
@@ -20,6 +20,8 @@ Except BRAW, R3D, hap and nvjp2k. Properties:
 - `alpha`: 
     - 0, 1, 2: same as `el` property.
     - `right` or `bottom`: software decoders and hardware decoders with copy mode only. some non-standard videos put alpha data at right or bottom, this value can output frames in yuv with alpha formats(yuva420p, nv12a etc.)
+- `gainmap`, `mpf`: same values as `el`, for HDR gain maps only. See [HDR Gain Maps](https://github.com/wang-bin/mdk-sdk/wiki/HDR#hdr-gain-maps).
+- Independent alpha streams in HEIF/HEIC are supported with FFmpeg with alpha stream group support (libavformat 63.14.100+). Enabled by default, set `alpha=0` to disable.
 - `base`: 0 or 1, decoder dependent. some decoders only accept base layer packets, e.g. MFT, then `base` is 1 by default. some decoders for exampe `CUDA` and `cuvid` will decode all layers(HEVC alpha, MV-HEVC) by default, this property for `CUDA` decoder is 1 by default too.
 - `dovi`, `rpu`: parse and passthrough dolby vision metadata from hevc and av1 bitstream to video renderers. content color is wrong without metadata.
   - 0: disable
@@ -54,10 +56,8 @@ It's the default decoder if no name is specified. Properties(**also for ffmpeg b
    - `pool`: frame pool for direct rendering. Currently it can be "CVPixelBuffer" for Apple OSes.
    - `ignore_profile`: 0(default) or 1. ignore codec profile. may result in incorrect result(d3d11/dxva hevc) if turned on
    - `error`: int, default -1. number of decode errors allowed. -1 means unlimited. if decode error count < this value, continue to decode. decoder error usually appears when seeking mpegts(it's a bug in ffmpeg, avbuild fixed the bug, but here we set error to -1 to be compatible with official ffmpeg's bug)
-   - `scale`: decode at a lower resolution via FFmpeg `lowres` when the codec supports it (e.g. jpeg2000, mjpeg, mpeg*, dv, h263). value can be
-        - `1/2`, `1/4`, `1/8`, …: maps to `lowres=N` (`1/2^N`)
-        - `${w}x${h}`: choose the closest `lowres` for the target size (applied when the video resolution is known)
-   - other ffmpeg avcodec properties. for example `lowres=N` for jpeg2000.
+   - `lowres=N`: decode at 1/2^N of the original resolution if the codec supports it (e.g. jpeg2000, mjpeg, mpeg*, dv, h263). Set this before opening the decoder, e.g. `FFmpeg:lowres=1`. Since 0.41.0, FFmpeg decoders ignore the `scale` property and keep their decode resolution independent of the renderer size.
+   - other ffmpeg avcodec properties.
    - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, rockchip 10bit formats, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
         - 1: sample as an external (rgb) texture. **OpenGLES** is required. Use drm prime or x11/dri3 pixmap as an rgb texture in renderer. 
         - 0: sample as 2D textures. for both OpenGL and ES2+
@@ -169,7 +169,7 @@ You have to enable the [plugin](https://github.com/wang-bin/mdk-nvjp2k) via `Set
      - 0: not using d3d, software decoder.
      - 9: (win32) use d3d9 device, i.e. DXVA2 hardware accelerated.
      - 11: default. (win7+,UWP) use d3d11 device, i.e. d3d11 hardware accelerated.
-     - 12: use d3d12 device, hardware accelerated. currently 0-copy is only supported by d3d12 renderer. **Lowest memory load**, about 1/4 lower than MFT:d3d=11, also lower than FFmpeg d3d11va and d3d12va.
+     - 12: use d3d12 device, hardware accelerated. 0-copy is supported by the d3d12 renderer. Since 0.41.0, CPU mapping is available as a fallback if native rendering fails. **Lowest memory load**, about 1/4 lower than MFT:d3d=11, also lower than FFmpeg d3d11va and d3d12va.
    - `fallback`:
      - 1: default. fallback to lower d3d version if specified version is unsupported. will not fallback to `d3d=0`
      - 0: returns error if failed to use given d3d version
@@ -204,25 +204,26 @@ Recommended options: `MFT:d3d=11`
      - 1: always use java API. NOT RECOMMENDED.
    - `tunnel`: 0(default) or 1. tunneled playback. also requires `window` to be an  ANativeWindow ptr. 
    - `surface`:
-     - 0: decode to host memory(ByteBuffer). slower
+     - 0: decode to host memory(ByteBuffer) with `image=0`. Slower.
      - 1: default. decode to a surface provided by SurfaceTexture, AImage or user. Better performance.
      - jni surface ptr(jobject): decode to provided surface, usually from a SurfaceView, video tunnel mode. Usually you have to use the return value of `NewGlobalRef()`. When surface changes, call `setDecoders(mdk::MediaType::Video, {"AMediaCodec:dv=1:image=0:surface=" + std::to_string((intptr_t)player->surface)})`.
    - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode. Usage is similar to decoding to surface.
    - `image`:
      - 0: use SurfaceTexture or user provided Surface/ANativeWindow
-     - 1: use AImageReader to provide Surface/ANativeWindow. Required by Vulkan(WIP). Best performance. NDK mode only
-   - `images`: image queue size when using AImageReader
+     - 1(default): use AImageReader to provide Surface/ANativeWindow when available (Android API 26+). Required for Vulkan 0-copy rendering.
+   - `images`: maximum number of acquired images held by AImageReader, default 32.
    - `acquire`: when using AImageReader
-     - `latest`: default. always acquire the latest image
+     - `latest`: default, acquire the latest image asynchronously.
      - `next`: acquire the next image.
-     - contains `async`: async acquire. otherwise if contains `sync`: sync acquire.
+     - `next_async` or `next_sync`: explicitly select asynchronous or synchronous sequential acquisition.
    - `reuse`: reuse egl image
    - `glcontext`: 0(default) or 1. create a glcontext when creating SurfaceTexture w/o a valid current context
    - `lazy_tex`: 0 or 1(default). delay texture creation when creating SurfaceTexture w/o a valid current context
    - `attach_once`: 0 or 1(default). attach to gl context only once
    - `copy`: can be 0(default) or 1
      - 0: no copy. faster
-     - 1: copy from decoded ByteBuffer. Conflicts with `surface=1` and will be ignored
+     - 1: copy from decoded ByteBuffer. Overrides Surface output.
+   - `format`: request a 10-bit ByteBuffer output format, e.g. `AMediaCodec:surface=0:image=0:format=p010le` (API 33+) or `p210le` (API 36+), subject to codec support.
    - `async`: can be 0 or 1(default).
      - 0: sync mode
      - 1: async mode if available. API 28(android P) and `java=0` is required.
@@ -246,7 +247,8 @@ ohos hardware decoder. Properties:
 - `low_latency`: 0 or 1
 - `surface`: 0, 1(default) or surface id. decode to internally created `OHNativeWindow*`, or user provided surface id.
 - `window`: 0(default) or `OHNativeWindow*`, decode to user provided `OHNativeWindow*` or not
-- `nativebuffer`: 0 or 1(default, implies `surface=1`), create EGLImage from `OH_NativeBuffer`, supports yuv sampler.
+- `nativebuffer`: 0 or 1(default, implies `surface=1`), use `OH_NativeBuffer` for 0-copy OpenGL ES or Vulkan rendering (subject to driver support). Supports YUV sampling.
+- `acquire`: `latest` (default on API 22+) or `next`. On older versions buffers are acquired in sequence.
 
 ## `CUDA`
 Win32 and linux hardware decoder for NVIDIA GPUs. **MDK's own implementation**. Properties:
@@ -286,7 +288,7 @@ or `vaapi`. Hardware decoder widely used on linux(from ffmpeg). [Also supported 
     - `dri3`: glx texture or egl image from x11 dri3 pixmap from drm exported from libva. [dri3 is used since libva2.17 and may break va-x11](https://github.com/intel/libva/issues/677), then dri3 interop is the only option for GLX. also can be used by EGL. requires `VAEntrypointVideoProc`(`vainfo -a`). for intel you may need to install `intel-media-va-driver-non-free`, other drivers(opensource iHD and i965) may not support VideoProc. Tested on intel, amd gpus. `dri3` may be more efficient than `x11` interop(no blit). Supports `external=1` property.
     - `drm`: legacy drm prime api from libva-drm
     - `drm2`: default for EGL. drm prime 2 api from libva-drm. will fallback to `drm` if `drm2` is not supported.
-- `composed`: 0(default) or 1, `drm2` interop only. 
+- `composed`: 0(default) or 1, for DRM PRIME 2 export (OpenGL drm2 and Vulkan interop).
     - 1: export a composed multi-planes yuv layer, layer format is a multi-planes format, e.g. NV12 input will export an NV12 layer
     - 0: export multi layers, 1 layer per plane, layer format is plane format. for example NV12 input will output 2 layers: R + RG
 - `external`: 0(default) or 1(auto detect). same as [global option](https://github.com/wang-bin/mdk-sdk/wiki/Global-Options) `eglimage.external`. It's auto enabled when required(external only formats, e.g. RaspberryPi OS hevc hardware decoder, rockchip 10bit formats, mjpeg YUYV output, all NVIDIA outputs). Can also be tested on `VAAPI` and `VADRM` decoder.
@@ -307,7 +309,7 @@ For drm/drm2 interop, all `display`, `interop`, `composed` and `external` combin
 |  drm          |               |       EGL      |    EGL   |
 
 
-For x11, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)` or `SetGlobalOption("wl_display*", disp)` to enable 0-copy rendering, otherwise **may** fail. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThread()` is called before any x11 call(Qt, glfw already does). 
+For X11 OpenGL interop, you **MUST** call `SetGlobalOption("X11Display", DisplayPtr)`. For external Wayland windows, set `SetGlobalOption("wl_display*", disp)` using the display that owns the window. [Qt example](https://github.com/wang-bin/mdk-examples/blob/632aff39d485b26af4f70646395c48a6ca8a0505/Qt/qmlrhi/VideoTextureItem.cpp#L22). You also have to ensure `XInitThreads()` is called before any X11 call (Qt and GLFW already do).
 
 same as global options `vaapi.composed`, `vaapi.vpp`, `vaapi.display`, `vaapi.interop`, `vaapi.device`
 
@@ -318,7 +320,7 @@ You may have to set environment var `LIBVA_DRIVER_NAME` if the default does not 
 #### Nvidia
 https://github.com/elFarto/nvidia-vaapi-driver
 
-To use nv gpu on dual-GPU system, you can use switcherooctl to select nv gpu, then no need to set `LIBVA_DRIVER_NAME`. To enable 0-copy rendering, egl is also required
+To use nv gpu on dual-GPU system, you can use switcherooctl to select nv gpu, then no need to set `LIBVA_DRIVER_NAME`. For OpenGL 0-copy rendering, EGL is also required
 
 ```bash
 export LIBVA_DRIVER_NAME=nvidia
@@ -329,7 +331,7 @@ switcherootctl launch -g 1 ./glfwplay -platform x11 -c:v VAAPI -es test.mp4
 ```
 
 ## `VADRM`
-almost the same as `VAAPI` except the output is drm prime instead of vaapi surface. May not work
+Almost the same as `VAAPI` except the output is DRM PRIME instead of a VAAPI surface. Since 0.41.0, Vulkan supports 0-copy rendering of both VAAPI and VADRM frames via DMA-BUF on supported devices. VAAPI also recognizes NVIDIA Q416 (YUV444P16LE) surfaces. See [Zero Copy Renderer](https://github.com/wang-bin/mdk-sdk/wiki/Zero-Copy-Renderer#vulkan).
 
 ## `VDPAU`
 or `vdpau`. Linux hardware decoder for NVIDIA GPUs(from ffmpeg). Properties:
@@ -425,7 +427,7 @@ _NOTE_: if `setDecoders(MediaType::Video,...)` is not called, `hap` will be auto
 
 
 ## D3D12
-or `d3d12va`. Win32, UWP hardware decoder(from ffmpeg). Properties:
+or `d3d12va`. Win32, UWP hardware decoder(from ffmpeg). Since 0.41.0, supports FFmpeg 8.1+ frame layout changes and on-demand CPU download if native rendering fails with copy=0. Properties:
 - `copy`: 0(default) or 1
 - `threads`: number of decoding threads. 0: logical cpu cores+1
 - `hwdevice`: dxgi adapter index
@@ -476,11 +478,11 @@ or `mediacodec`. Android hardware decoder(from ffmpeg) Properties:
 - `window`: ANativeWindow ptr value, decode to provided ANativeWindow, video tunnel mode.
 - `image`:
     - 0: use SurfaceTexture or user provided surface
-    - 1: use AImageReader to provide Surface. Required by Vulkan(WIP). Best performance. NDK mode only
-    - N (>1): use AImageReader to provide Surface, and image queue size is N. Required by Vulkan(WIP). Best performance. NDK mode only
+    - 1(default where available): use AImageReader to provide Surface (Android API 26+). Required for Vulkan 0-copy rendering.
+- `images`: maximum number of acquired images held by AImageReader, default 32.
 - `acquire`: when using AImageReader
-    - `latest`: always acquire the latest image
-    - `next`: default. acquire the next image.
+    - `latest`: default. acquire the latest image.
+    - `next`: acquire the next image.
 
 
 # Audio Decoders

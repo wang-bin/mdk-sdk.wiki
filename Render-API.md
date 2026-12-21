@@ -1,6 +1,6 @@
-MDK supports rendering video via OpenGL, D3D11/12, Vulkan and Metal. You can choose which api to use at runtime via `Player.setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr)`. Set null api to release renderer resources.
+MDK supports rendering video via OpenGL, D3D11/12, Vulkan and Metal. You can choose which api to use at runtime via `Player.setRenderAPI(const RenderAPI* api, void* vo_opaque = nullptr)`. Set null api in the rendering thread/context to release renderer resources before destroying an external graphics device (required for Vulkan).
 
-OpenGL is the default api if you don't call [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapirenderapi-api-void-vo_opaque--nullptr). To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
+OpenGL is the default api if you don't call [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapiconst-renderapi-api-void-vo_opaque--nullptr). To use another api, a concrete `RenderAPI` subclass object is required. For example to use d3d11
 
 ```cpp
     D3D11RenderAPI ra;
@@ -9,6 +9,32 @@ OpenGL is the default api if you don't call [setRenderAPI()](https://github.com/
 ```
 
 
+
+# Vulkan Devices and Extensions
+
+Since 0.41.0, Vulkan contexts created by MDK (via `updateNativeSurface()` or `createSurface()`) always create and own their instance and device. Configure them through the Render Context Creation Options in `VulkanRenderAPI`, e.g. `device_index`, `max_version`, and `debug`. MDK handles extension and feature negotiation for these contexts.
+
+When rendering with an application-provided Vulkan device, set `instance`, `phy_device` and `device` in `VulkanRenderAPI`. To enable native frame import, also supply the enabled extension names, API version and graphics queue family:
+
+```cpp
+VulkanRenderAPI ra{};
+ra.instance = instance;
+ra.phy_device = physicalDevice;
+ra.device = device;
+ra.graphics_family = graphicsFamily;
+ra.graphics_queue = graphicsQueue;
+ra.max_version = instanceApiVersion; // VkApplicationInfo::apiVersion used to create the instance
+ra.instance_extension_count = instanceExtensionCount;
+ra.instance_extensions = instanceExtensions; // const char* const*
+ra.device_extension_count = deviceExtensionCount;
+ra.device_extensions = deviceExtensions; // const char* const*
+// Set render target and callbacks as shown below.
+player.setRenderAPI(&ra, vo_opaque);
+```
+
+The extension lists are inputs to `setRenderAPI()`. Declare the extension names enabled when creating the supplied instance and device, and enable the required features at device creation. A max_version of 0 indicates an unknown version and disables import paths that require Vulkan 1.1+, such as DMA-BUF. See [0-copy Vulkan rendering requirements](https://github.com/wang-bin/mdk-sdk/wiki/Zero-Copy-Renderer#vulkan) for the platform-specific extensions.
+
+For Android, OHOS and Linux native buffer imports, MDK must be able to record synchronization commands before and after the render pass. Provide a valid graphics queue family and let MDK begin/end the render pass (e.g. Render To Texture). A render pass already begun by the application cannot be used for these imports.
 
 # 4 Rendering Modes in MDK
 
@@ -73,10 +99,13 @@ public:
 
 ```cpp
     VulkanRenderAPI ra{};
-    ra.device = ;
-    ra.phy_device = ;
+    ra.instance = instance;
+    ra.device = device;
+    ra.phy_device = physicalDevice;
+    ra.graphics_family = graphicsFamily;
+    // Set max_version and enabled extension lists as above for 0-copy rendering.
     ra.opaque = this;
-    ra.rt = ;
+    ra.rt = renderTargetImage;
     ra.renderTargetInfo = [](void* opaque, int* w, int* h, VkFormat* fmt, VkImageLayout* layout) {
         return 1;
     };
@@ -144,10 +173,12 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` subclass object wit
 
 ```cpp
     VulkanRenderAPI ra{};
-    ra.device = ;
-    ra.phy_device = ;
-    ra.graphics_family = ;
-    ra.graphics_queue = ; // optional but recommended
+    ra.instance = instance;
+    ra.device = device;
+    ra.phy_device = physicalDevice;
+    ra.graphics_family = graphicsFamily;
+    ra.graphics_queue = graphicsQueue; // optional but recommended
+    // Set max_version and extension lists as above.
     ra.opaque = this;
     ra.render_pass = vkrpnat->renderPass;
     ra.renderTargetInfo = [](void* opaque, int* w, int* h, VkFormat* fmt, VkImageLayout* layout) {
@@ -193,7 +224,9 @@ MDK use another project [UGS](https://github.com/wang-bin/ugs) to create and dri
 
 No need to call `setRenderCallback()` and `renderVideo()`.
 
-To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is enough. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. But you can also set RenderAPI `Render Context Creation Options` fields(see RenderAPI.h comments). And [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapirenderapi-api-void-vo_opaque--nullptr) MUST be called before the first `Player.updateNativeSurface()`
+On Linux, pass the correct native surface type when using an external X11 or Wayland window. For the window-only API, supply `SetGlobalOption("X11Display", display)` for X11 or `SetGlobalOption("wl_display*", display)` for Wayland. The Wayland display must own the window. For Vulkan on Wayland, pass a `wl_surface*`.
+
+To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initialized members is enough. For example a D3D11RenderAPI requires `context` and `rtv` member can be null. But you can also set RenderAPI `Render Context Creation Options` fields(see RenderAPI.h comments). And [setRenderAPI()](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#player-setrenderapiconst-renderapi-api-void-vo_opaque--nullptr) MUST be called before the first `Player.updateNativeSurface()`
 
 ```cpp
     D3D11RenderAPI ra;
@@ -204,7 +237,7 @@ To use a RenderAPI other than OpenGL, a concrete `RenderAPI` with default initia
 
 Examples:
 - [X11 Window + OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/Native/x11play.cpp)
-- [GLFW window + D3D11/Metal/OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp)
+- [GLFW window + D3D11/Metal/OpenGL/Vulkan](https://github.com/wang-bin/mdk-examples/blob/master/GLFW/glfwplay.cpp)
 - [macOS NSView OpenGL](https://github.com/wang-bin/mdk-examples/blob/master/macOS/Player/AppDelegate.mm)
 - [UWP XAML SwapChainPanel](https://github.com/wang-bin/mdk-examples/tree/master/WindowsStore/XamlCx)
 - [Android Surface from SurfaceTexture in Flutter](https://github.com/wang-bin/fvp/blob/master/android/fvp_plugin.cpp)

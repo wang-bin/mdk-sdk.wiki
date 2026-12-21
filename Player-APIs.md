@@ -61,8 +61,10 @@ setState(State::Stopped) only stops current media. Call setNextMedia(nullptr, -1
 
 Usually you can call `currentMediaChanged()` to set a callback which invokes `setNextMedia()`, then call `setMedia()`.
 
-### `Player& setRenderAPI(RenderAPI* api, void* vo_opaque = nullptr`
-see [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API)
+<a name="player-setrenderapirenderapi-api-void-vo_opaque--nullptr"></a>
+
+### `Player& setRenderAPI(const RenderAPI* api, void* vo_opaque = nullptr)`
+See [Render API](https://github.com/wang-bin/mdk-sdk/wiki/Render-API). Call `setRenderAPI(nullptr, vo_opaque)` in the rendering thread/context to release renderer resources before destroying a supplied graphics device. Required for Vulkan.
 
 
 ### `bool appendBuffer(const uint8_t* data, size_t size, int options = 0)`
@@ -153,12 +155,19 @@ See https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-videoeffect
 ### `Player& set(ColorSpace value, void* vo_opaque = nullptr)`
 set output color space. 
 - **value** target [ColorSpace](https://github.com/wang-bin/mdk-sdk/wiki/Types#enum-colorspace). 
-    - If invalid(`ColorSpaceUnknown`), the renderer will try to use the value of decoded frame, and will send hdr10 metadata when possible([example](https://github.com/wang-bin/SPV/blob/main/SPV/MTLVideoView.swift#L18)). Currently only supported by metal, and `MetalRenderAPI.layer` must be a `CAMetalLayer` ([example](https://github.com/wang-bin/swift-mdk/blob/master/Player.swift#L184))
-    - If target color space is hdr(for example `ColorSpaceBT2100_PQ`), no hdr metadata will be sent to the display, sdr will map to hdr. Can be used by the gui toolkits which support hdr swapchain but no api to change swapchain colorspace and format on the fly, see [Qt example](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePub.cpp#L83)
+    - If invalid (`ColorSpaceUnknown`), the renderer tries to select the output color space from the decoded frame and display capabilities. Automatic HDR output and HDR10 metadata passthrough are supported when MDK manages the target graphics context or `MetalRenderAPI.layer` supplies a `CAMetalLayer`. See [HDR](https://github.com/wang-bin/mdk-sdk/wiki/HDR#hdr10-metadata-passthrough).
+    - If the target color space is HDR (e.g. `ColorSpaceBT2100_PQ`), SDR maps to HDR. This can be used by GUI toolkits with a fixed HDR swapchain format/color space. For other application-managed swapchains, the application sets its color space and HDR metadata. See [Qt example](https://github.com/wang-bin/mdk-examples/blob/master/Qt/qmlrhi/VideoTextureNodePub.cpp#L83).
     - The default target color space is sdr `ColorSpaceBT709`
 
 To render multiple HDR and SDR videos(on the same device) at the same time, choose `ColorSpaceBT2100_PQ` and make sure your gui toolkit is running in hdr10 colorspace.
 
+### `Player& setMaxLuma(float nits, void* vo_opaque = nullptr)`
+Set the target peak luminance in nits for one PQ, HLG or extended-range video output (including scRGB). Available since 0.41.0. C API: `setMaxLuma()`.
+
+- **nits**: a finite positive value overrides the global option `gpu.target_peak`. 0 clears the override. Negative values are ignored.
+- **vo_opaque**: identifies the video output, as in `set(ColorSpace, vo_opaque)`.
+
+Changes take effect on the next draw, including when paused. For multiple outputs, set the desired value for each output after creating them. Applies to shader rendering. Hardware VideoProcessor conversions do not use this setting. See [HDR target luminance](https://github.com/wang-bin/mdk-sdk/wiki/HDR#hdr-target-luminance).
 
 ### `Player& setLayers(VideoLayers layers, void* vo_opaque = nullptr)`
 Select which video layers to render for the given renderer (`vo_opaque`). Default is `VideoLayers::All`. C API: `setVideoLayers()`.
@@ -505,7 +514,7 @@ Can be used to store user data, or change player behavior if the property is def
   - "demux.buffer.ranges": default "0". set a positive integer to enable demuxer's packet cache(if protocol is listed in property "demux.buffer.protocols"), the value is cache ranges count. Cache is useful for network streams, download data only once(if a cache range is not dropped), speedup seeking. Cache ranges are increased by seeking to a uncached position, decreased by merging ranges which are overlapped and LRU algorithm.
   - "demux.buffer.protocols": default is "http,https". only these protocols will enable demuxer cache.
   - "demux.max_errors": continue to demux the stream if error count is less than this value. same as global option "demuxer.max_errors"
-  - "demux.el.attach": "0" or "1"(default). for multi-track Dolby Vision (separate base and enhancement tracks), attach enhancement-layer packets to the matching base-layer packets by timestamp so dual decode can use them together.
+  - "demux.el.attach": "0" or "1"(default). for separate base and enhancement tracks (e.g. Dolby Vision FEL, gain map or alpha), attach enhancement-layer packets to the matching base-layer packets by timestamp so dual decode can use them together.
   - "demux.el.pass": "0" or "1"(default). if "1", also keep emitting the original enhancement-layer packets (e.g. to decode or inspect that track alone).
   - "avsync.audio": set "false" to sync video to a steady clock
   - "audio.device": windows XAudio2 only. switch audio device when playing or not. value is a device id string from win api, e.g. `{0.0.0.00000000} {8923d495-2903-4e0b-aad8-11f0f6c8d0b8}`. If global option `audio.xaudio2.persistent` or env var `XA2_SHARED` is 1, then device switching can be very fast. 
@@ -525,6 +534,7 @@ properties are applied immediately even if playback is paused.
   - "cc": "0" or "1"(default). enable closed caption decoding and rendering.
   - "subtitle": "0" or "1"(default). enable subtitle(including cc) rendering. `setActiveTracks(MediaType::Subtitle, {...})` enables decoding only. if rendering is disabled, you can still use subtitleText() to draw your self.
   - "subtitle.delay": subtitle delay in floating-point seconds. Positive values display subtitles later; negative values display them earlier.
+  - "subtitle.bitmap.cache.max": maximum converted bitmap subtitle cues cached per track, default "4". "0" disables cache insertion, a negative value allows an unlimited cache.
   - "subtitle.size": non-bitmap subtitle resolution
       - `video`: default, use video frame size
       - `fit`: keep aspect ratio and scale to video renderer size, draw in video frame region, but higher resolution if video renderer size > frame size. 
@@ -533,7 +543,7 @@ properties are applied immediately even if playback is paused.
   - "subtitle.ass.regions.debug": 0(default) or 1. visualize text and ass rgb texture regions, also add more logs
 
 style properties for all subtitle types(text, ass/ssa and bitmaps):
-  - "subtitle.scale": scale subtitle, default is 1, .i.e no scale.
+  - "subtitle.scale": scale subtitle, default is 1, i.e. no scale. Bitmap subtitles are scaled around the center of each image by the GPU.
 
 style properties(for srt, subrip, text etc, not ass/ssa):
   - "subtitle.font": font name, can be empty(default)

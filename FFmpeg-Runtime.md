@@ -3,7 +3,13 @@ FFmpeg is heavily used in some mdk modules, for example demuxer, muxer and softw
 
 ### Select FFmpeg Runtime
 
-You can use the bundled libffmpeg if no special demand. To use system ffmpeg(4.0 or later) libraries or the ones in your app:
+You can use the bundled libffmpeg if no special demand. Some features depend on the FFmpeg runtime version:
+
+- Dolby Vision FEL with separate tracks requires Dolby Vision stream group support (libavformat 62.19.100+).
+- FFmpeg gain map stream groups require libavformat 63.8.100+. Independent alpha streams in HEIF/HEIC require libavformat 63.14.100+.
+- MDK 0.41.0 supports the changed D3D12VA frame layout in FFmpeg 8.1 (libavutil 60.12.100+) and later.
+
+To use system ffmpeg(4.0 or later) libraries or the ones in your app:
 - delete ffmpeg runtime in sdk
 - If existing ffmpeg libraries are in library loading search dirs, and their names are standard, then they will be loaded automatically.
 - Otherwise, you can choose one of 

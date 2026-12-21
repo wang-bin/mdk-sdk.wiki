@@ -4,6 +4,10 @@ If a required subtitle font is not found in the system(e.g. android), you can ad
 
 # Custom Style
 
-See [subtitle options for player](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#subtitle-properties), including `subtitle.delay` (seconds; positive = later) and style/size options.
+See [subtitle options for player](https://github.com/wang-bin/mdk-sdk/wiki/Player-APIs#subtitle-properties), including `subtitle.delay` (seconds; positive values display subtitles later), `subtitle.scale` and style/size options.
 
 Switching embedded subtitle tracks seeks to the current position by default; disable with `SetGlobalOption("subtitle.seek_on_switch", 0)`.
+
+# Bitmap Subtitles
+
+Bitmap subtitles (e.g. PGS and VobSub) are scaled on the GPU since 0.41.0. Use the player property `subtitle.bitmap.cache.max` to control the converted bitmap cache per track (default 4 cues). Set it to "0" to disable cache insertion or a negative value for an unlimited cache.

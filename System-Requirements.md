@@ -3,6 +3,7 @@ All SDKs depends on FFmpeg 4.0+, which is included in SDK package except for lin
 ## Android
 sdk package: [mdk-sdk-android.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-android.7z/download)
 - API level >= 21, i.e. android 5.0+. <del> 32 bit: API level >= 19, i.e. android 4.4+ </del>
+- Vulkan 0-copy rendering requires API level >= 26 and a device with the [required Vulkan extensions](https://github.com/wang-bin/mdk-sdk/wiki/Zero-Copy-Renderer#vulkan).
 
 Optional:
 - libass.so: to support text subtitles. Already bundled in sdk package. You can delete libass.so from mdk-sdk to disable text subtitles.
@@ -11,6 +12,7 @@ Optional:
 ## OpenHarmony
 sdk package: [mdk-sdk-ohos.7z](https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-ohos.7z/download)
 - API >= 12, i.e. system version >= 5.0.0
+- Vulkan 0-copy rendering requires the [native buffer import extensions](https://github.com/wang-bin/mdk-sdk/wiki/Zero-Copy-Renderer#vulkan).
 
 
 ## iOS
@@ -47,7 +49,7 @@ sdk package: [mdk-sdk-macOS.tar.xz (including dSYMs)](https://sourceforge.net/pr
 x86_64 macOS 10.9+, arm64 macOS 11.0+
 
 Optional:
-- MoltenVK or Vulkan SDK
+- MoltenVK or Vulkan SDK. IOSurface 0-copy rendering requires VK_EXT_metal_objects.
 - libass.9.dylib or libass.dylib: to support text subtitles. already bundled in sdk package.
 - [libdav1d.dylib, libdav1d.[5-7].dylib](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download): to support av1. You can download from https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download and it's in `dep/lib/macOS` dir
 - X11(xquartz), pulseaudio: test only, x86_64 only
@@ -96,6 +98,7 @@ ubuntu>=14.04(or glibc >= 2.14). may run on ubuntu12.04(glibc 2.15)
     - **system ffmpeg(recommended for raspberry pi)** or the one in sdk. **you may need to build yourself to run on old OSes because of linux dso and symbol versioning**
 
 Optional:
+- Vulkan loader and driver for Vulkan rendering. [DMA-BUF import requirements](https://github.com/wang-bin/mdk-sdk/wiki/Zero-Copy-Renderer#vulkan) for 0-copy rendering.
 - libmfx1, libvpl2: QSV decoder
 - **libvdpau1: vdpau rendering. (and required by ffmpeg decoder)**
 - libwayland-egl1: wayland surface and egl context support

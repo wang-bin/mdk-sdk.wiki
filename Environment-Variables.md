@@ -36,13 +36,13 @@
 | GL_IMMUTABLE_TEX |  int  |    0    |  1/0  | enable immutable textures or not |
 |GL_TEXTURE16_DEPTH|  int  |   16    |  16/8 | texel depth for 16bit images |
 | GL_LEGACY        |  int  |    0    |  1/0  | use legacy es2 textures for old devices|
-| GL_YUV_SAMPLER   |  int  |    0    |  1/0  | use GL_EXT_YUV_target when possible |
+| GL_YUV_SAMPLER   |  int  |    1    |  1/0  | same as global option gl.yuv_sampler, prefer raw YUV sampling in OpenGL ES and Vulkan when supported |
 | GL_TEX_UI        |  int  |    0    |  1/0  | use unsigned int texture format instead of unorm. for testing |
 | DRM_CARD         |  int  |    0    |  >=0  | drm device index |
 |DRM_FORMAT_DETAIL |  int  |    0    |  0/1  | show drm format modifiers details |
 | DISPMANX_ID      |  int  |         |  >=0  | rpi dispmanx id to create a rendering surface |
 |USE_METADATA_PRIMARIES| int |  1    |   0/1 | use frame level mastering metadata if available |
-| GPU_TONE_MAP     |string | 2390    | 2390/hable | hdr tone map curve |
+| GPU_TONE_MAP     |string | BT2390  | No/BT2390/Hable/ACES | same as global option gpu.tmo, shader tone mapping curve |
 |MIN_SEEK_FREQUENCY|  int  |    1    |   0/1 | enable frequently seek optimizations or not |
 | KEY_FRAMES_ONLY  |  int  |    0    |   0/1 | decode only key-frames or not |
 | D3D_SYNC         |string |  fence  |fence,map,query,none| d3d11 resource sync |
